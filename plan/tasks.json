@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "project": "civic-safelab",
+  "contractVersion": "initial-2026-09-07",
+  "stateAuthority": "../STATUS.md",
+  "tasks": [
+    {
+      "id": "CS-001",
+      "wave": 1,
+      "title": "Define emergencies and benign confounders",
+      "status": "PLANNED",
+      "dependsOn": [],
+      "ownedPaths": [
+        "docs/benchmarks/"
+      ],
+      "acceptance": "Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels."
+    },
+    {
+      "id": "CS-002",
+      "wave": 1,
+      "title": "Write the privacy threat model",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-001"
+      ],
+      "ownedPaths": [
+        "docs/privacy/"
+      ],
+      "acceptance": "Define allowed features, retention limits, evaluator-only truth and reconstruction/linkability adversaries."
+    },
+    {
+      "id": "CS-003",
+      "wave": 1,
+      "title": "Build a synthetic scenario skeleton",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-001",
+        "CS-002"
+      ],
+      "ownedPaths": [
+        "src/",
+        "tests/",
+        "scenarios/"
+      ],
+      "acceptance": "Reject real media and identity fields; a tiny deterministic scene has known event times and no external sensor access."
+    },
+    {
+      "id": "CS-004",
+      "wave": 2,
+      "title": "Implement fictional actor motion",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "ownedPaths": [
+        "src/world/"
+      ],
+      "acceptance": "Generate reproducible motion and accessibility variation in fictional geometry without demographic crime priors."
+    },
+    {
+      "id": "CS-005",
+      "wave": 2,
+      "title": "Implement synthetic acoustic observations",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "ownedPaths": [
+        "adapters/acoustics/"
+      ],
+      "acceptance": "Model impulses, confounders, noise and echoes with explicit assumptions; preserve uncertainty rather than asserting realistic weapon signatures."
+    },
+    {
+      "id": "CS-006",
+      "wave": 2,
+      "title": "Implement minimal visual features",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "ownedPaths": [
+        "adapters/vision/"
+      ],
+      "acceptance": "Produce occupancy/motion features and synthetic raw baselines; detector inputs exclude scenario labels and persistent IDs."
+    },
+    {
+      "id": "CS-007",
+      "wave": 3,
+      "title": "Build transparent event detectors",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-004",
+        "CS-005",
+        "CS-006"
+      ],
+      "ownedPaths": [
+        "src/detectors/"
+      ],
+      "acceptance": "Evaluate rule-based acoustic/visual baselines including no-event cases and an abstention path."
+    },
+    {
+      "id": "CS-008",
+      "wave": 3,
+      "title": "Add event-only fusion",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-004",
+        "CS-005",
+        "CS-006",
+        "CS-007"
+      ],
+      "ownedPaths": [
+        "src/fusion/"
+      ],
+      "acceptance": "Fuse uncertainty and timing without retaining person histories; ambiguous conflicts produce review-needed events."
+    },
+    {
+      "id": "CS-009",
+      "wave": 3,
+      "title": "Report utility and privacy together",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-004",
+        "CS-005",
+        "CS-006",
+        "CS-008"
+      ],
+      "ownedPaths": [
+        "src/reports/"
+      ],
+      "acceptance": "Show false alarms per hour, misses, retention and base-rate-sensitive precision for raw, coarse and fused policies."
+    },
+    {
+      "id": "CS-010",
+      "wave": 4,
+      "title": "Test label leakage and privacy attacks",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-007",
+        "CS-008",
+        "CS-009"
+      ],
+      "ownedPaths": [
+        "tests/privacy/"
+      ],
+      "acceptance": "Prove detectors cannot read evaluator truth; probe feature reconstruction and cross-event linkability with negative controls."
+    },
+    {
+      "id": "CS-011",
+      "wave": 4,
+      "title": "Create confounder and condition holdouts",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-007",
+        "CS-008",
+        "CS-009"
+      ],
+      "ownedPaths": [
+        "benchmarks/"
+      ],
+      "acceptance": "Separate optimization scenes from unseen weather, crowd density and harmless impulse events."
+    },
+    {
+      "id": "CS-012",
+      "wave": 4,
+      "title": "Test error disparities and abstention",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-007",
+        "CS-008",
+        "CS-009"
+      ],
+      "ownedPaths": [
+        "src/evaluation/"
+      ],
+      "acceptance": "Report worst-condition and synthetic accessibility-group errors with sample sizes; reject unsupported fairness claims."
+    },
+    {
+      "id": "CS-013",
+      "wave": 5,
+      "title": "Add transport and crowd interactions",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-010",
+        "CS-011",
+        "CS-012"
+      ],
+      "ownedPaths": [
+        "adapters/mobility/"
+      ],
+      "acceptance": "Validate synthetic movement and crowd-density behavior against an appropriate public reference, not crime records."
+    },
+    {
+      "id": "CS-014",
+      "wave": 5,
+      "title": "Add fall/collision/pressure scenarios",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-010",
+        "CS-011",
+        "CS-012"
+      ],
+      "ownedPaths": [
+        "scenarios/events/"
+      ],
+      "acceptance": "Define observable event ground truth and representative benign near-misses; no intention classification."
+    },
+    {
+      "id": "CS-015",
+      "wave": 5,
+      "title": "Compare simulated sensor placement",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-010",
+        "CS-011",
+        "CS-012"
+      ],
+      "ownedPaths": [
+        "src/placement/"
+      ],
+      "acceptance": "Optimize coverage, false alarms and privacy on fictional maps; do not reveal real infrastructure blind spots."
+    },
+    {
+      "id": "CS-016",
+      "wave": 6,
+      "title": "Implement privacy-aware hypotheses",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-013",
+        "CS-014",
+        "CS-015"
+      ],
+      "ownedPaths": [
+        "src/agents/"
+      ],
+      "acceptance": "Proposals state the physical event, minimal features, expected benefit and privacy cost."
+    },
+    {
+      "id": "CS-017",
+      "wave": 6,
+      "title": "Compare equal-budget search",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-013",
+        "CS-014",
+        "CS-015"
+      ],
+      "ownedPaths": [
+        "src/search/"
+      ],
+      "acceptance": "Agent search and fixed baselines use the same scenes and query budgets; policy violations terminate a candidate."
+    },
+    {
+      "id": "CS-018",
+      "wave": 6,
+      "title": "Independently confirm selected policies",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-013",
+        "CS-014",
+        "CS-015"
+      ],
+      "ownedPaths": [
+        "src/evaluation/"
+      ],
+      "acceptance": "Retest on unseen scenarios and privacy attacks; retain failed replications and avoid universal privacy claims."
+    },
+    {
+      "id": "CS-019",
+      "wave": 7,
+      "title": "Build an accessible synthetic replay view",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-016",
+        "CS-017",
+        "CS-018"
+      ],
+      "ownedPaths": [
+        "apps/workbench/"
+      ],
+      "acceptance": "Clearly label fictional people, simulated sensors, uncertainty and event review; no live capture controls exist."
+    },
+    {
+      "id": "CS-020",
+      "wave": 7,
+      "title": "Add isolated batch workers",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-016",
+        "CS-017",
+        "CS-018"
+      ],
+      "ownedPaths": [
+        "src/workers/"
+      ],
+      "acceptance": "Deny camera/microphone/network device access and enforce compute, retention and cancellation limits."
+    },
+    {
+      "id": "CS-021",
+      "wave": 7,
+      "title": "Export minimal research bundles",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-016",
+        "CS-017",
+        "CS-018"
+      ],
+      "ownedPaths": [
+        "src/export/"
+      ],
+      "acceptance": "Exports contain only approved synthetic artifacts; retention/deletion tests include caches and logs."
+    },
+    {
+      "id": "CS-022",
+      "wave": 8,
+      "title": "Replicate two unseen synthetic scenarios",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-019",
+        "CS-020",
+        "CS-021"
+      ],
+      "ownedPaths": [
+        "benchmarks/replication/"
+      ],
+      "acceptance": "Independent contributors reproduce event and privacy metrics without privileged ground truth in detector code."
+    },
+    {
+      "id": "CS-023",
+      "wave": 8,
+      "title": "Review privacy, harms and usefulness",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-019",
+        "CS-020",
+        "CS-021"
+      ],
+      "ownedPaths": [
+        "docs/review/"
+      ],
+      "acceptance": "Independent privacy and sensing reviewers test threat assumptions and the research workflow."
+    },
+    {
+      "id": "CS-024",
+      "wave": 8,
+      "title": "Prepare the simulation-only preview",
+      "status": "PLANNED",
+      "dependsOn": [
+        "CS-019",
+        "CS-020",
+        "CS-021"
+      ],
+      "ownedPaths": [
+        "docs/releases/"
+      ],
+      "acceptance": "Release notes expose synthetic-to-real gaps and exclusions; no surveillance deployment or emergency-response claim."
+    }
+  ]
+}
