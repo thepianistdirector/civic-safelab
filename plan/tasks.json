@@ -1,15 +1,63 @@
 {
   "schemaVersion": 1,
   "project": "civic-safelab",
-  "contractVersion": "initial-2026-09-07",
+  "contractVersion": "foundation-2026-09-07",
   "stateAuthority": "../STATUS.md",
   "tasks": [
+    {
+      "id": "CS-F01",
+      "wave": 0,
+      "title": "Establish the architecture contract",
+      "status": "DONE",
+      "dependsOn": [],
+      "ownedPaths": [
+        "README.md",
+        "ARCHITECTURE.md",
+        "EXPERIMENTS.md",
+        "SOURCES.md"
+      ],
+      "acceptance": "Define a simulation-only architecture that separates evaluator-only world/event truth from detector-readable observations; covers occlusion/noise/bias/fidelity gaps, temporal/geometric contracts, generator reproducibility, evaluator leakage protection, observable privacy properties/threats, aggregate event metrics without individual scoring, versioned provenance/negative results, trust boundaries, local-first modules, recovery/resource control and gated scaling."
+    },
+    {
+      "id": "CS-F02",
+      "wave": 0,
+      "title": "Establish the outcome/dependency roadmap",
+      "status": "DONE",
+      "dependsOn": [
+        "CS-F01"
+      ],
+      "ownedPaths": [
+        "ROADMAP.md",
+        "TASKS.md",
+        "plan/tasks.json"
+      ],
+      "acceptance": "Add Wave 0 without renumbering or weakening original Waves 1\u20138; retain all original task IDs, acceptance statements, scientific gates and dependencies except the permitted `CS-001 -> CS-F03` entry gate; define critical/near-critical dependencies, resource decisions, cut order, stop/replan outcomes and evidence-triggered scaling."
+    },
+    {
+      "id": "CS-F03",
+      "wave": 0,
+      "title": "Establish the executable next-work packet and repository-plan validation",
+      "status": "DONE",
+      "dependsOn": [
+        "CS-F02"
+      ],
+      "ownedPaths": [
+        "TASKS.md",
+        "ROADMAP.md",
+        "STATUS.md",
+        "plan/tasks.json",
+        "tools/validate_plan.py"
+      ],
+      "acceptance": "Make `CS-001` the next eligible build packet after foundation acceptance; specify exact outputs, evidence, authority and stop conditions without guessing rights or thresholds; provide a standard-library check for plan parsing, task IDs/statuses/waves, dependency existence/order/cycles and required document navigation."
+    },
     {
       "id": "CS-001",
       "wave": 1,
       "title": "Define emergencies and benign confounders",
       "status": "PLANNED",
-      "dependsOn": [],
+      "dependsOn": [
+        "CS-F03"
+      ],
       "ownedPaths": [
         "docs/benchmarks/"
       ],

@@ -4,7 +4,9 @@ Read [README.md](README.md), [STATUS.md](STATUS.md), the relevant [task](TASKS.m
 
 Choose one bounded task whose prerequisites are accepted. Before implementation, agree the actual base branch/commit, owned files, acceptance evidence, available commands and resource/permission limits. One primary owner handles a coherent change. Preserve other contributors' files and avoid speculative shared infrastructure.
 
-The first implementation task creates the runnable skeleton and documents real setup/test commands. Until then, there is nothing to install or run. Referenced engines are candidates; do not install dependencies, download model weights or datasets, or start paid experiments without the corresponding task authority and exact dependency/data review.
+The repository has one runnable foundation check: `python3 tools/validate_plan.py` validates the documentation task graph and local links using the Python standard library. It is not a simulator, detector, scientific evaluator or product runtime. The first implementation task creates the simulation skeleton and documents its setup/test commands; until then, there is no simulation to install or run. Referenced engines are candidates; do not install dependencies, download model weights or datasets, or start paid experiments without the corresponding task authority and exact dependency/data review.
+
+Single-account local work is limited to reviewed built-ins and development fixtures. Do not execute untrusted candidate/agent code or protected-confirmation cases until the architecture's enforced filesystem, credential, device, network and resource-isolation gate has passed.
 
 A contribution should contain a focused change, why it addresses the task, actual checks and failures, reproduction inputs, source/license notices and honest limitations. Unit checks prove local behavior; benchmark agreement and independent scientific interpretation require their own evidence. Never weaken a metric, tolerance, holdout or privacy boundary to make a result pass.
 

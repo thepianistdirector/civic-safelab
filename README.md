@@ -1,86 +1,83 @@
 # Civic Safelab
 
-**Test public-safety sensing in synthetic worlds while measuring privacy and false alarms.**
+**A simulation-only research programme for measuring the privacy–utility tradeoffs of aggregate public-space hazard sensing.**
 
-Build a simulation-only testbed for safer public spaces that evaluates whether minimal, privacy-preserving signals can detect concrete emergencies. Simulated cameras, acoustic sensors and fictional people let researchers measure utility, false alarms and information leakage before anyone considers a real deployment.
+Civic Safelab is intended to test whether deliberately minimal, non-identifying synthetic sensor signals can detect physical events such as collisions, falls, crowd pressure and acoustic incidents in wholly fictional worlds. It studies event-level evidence, false alarms, missed events, uncertainty, retained information and abuse resistance. It does not study people, intent, criminality or real places.
 
 Created and maintained by **Lucas Santana** ([thepianistdirector](https://github.com/thepianistdirector)). [Tanduna project](https://tanduna.com/p/civic-safelab) · [Public repository](https://github.com/thepianistdirector/civic-safelab)
 
-> **Starting from zero.** This repository currently contains project design, architecture and a contributor plan. No simulator, application, autonomous research system or benchmark result has been implemented here. All 24 build tasks are planned. Proposed capabilities below describe what we want to build.
+> **Architecture foundation completed.** The three Wave 0 tasks are **DONE**: the architecture contract, outcome/dependency roadmap, and executable next-work packet with a standard-library plan validator. The original 24 scientific/build tasks remain **PLANNED**. No simulator, model integration, application, autonomous research runtime or scientific result is implemented. Acceptance and reproduced checks are recorded in [STATUS.md](STATUS.md).
 
-## Who this is for
+## Product promise and boundary
 
-Privacy researchers, responsible sensing engineers, public-interest technology teams and independent safety evaluators.
+The intended product is a local, reproducible synthetic laboratory for privacy researchers, responsible sensing engineers, public-interest technology teams and independent safety evaluators. A mature lab could support large scenario libraries and independent experiment programmes, but scale follows measured need and passed recovery, isolation and evaluation gates.
 
-## First useful experiment
+The product boundary is structural:
 
-Simulate a fictional plaza with abstract moving actors and synthetic acoustic impulses. Compare raw-feature, coarse-event and fused-event detectors across emergency-like events and benign confounders. Measure false alarms per simulated hour, missed events, localization uncertainty and information retention. No camera or microphone captures a real person.
+- every world, actor, sensor and event is generated inside a fictional coordinate system;
+- detectors receive only versioned sensor observations, never world truth, scenario labels or actor identifiers;
+- outputs concern aggregate event episodes and bounded space-time cells, never people or individual risk scores;
+- the repository contains no real camera or microphone adapter, media-ingestion path, face/person identifier, watchlist, persistent tracklet, targeting logic, policing recommendation or dispatch integration;
+- synthetic privacy measurements are scoped tests of the designed information flow, not anonymity guarantees and not evidence for real-world effectiveness.
 
-Software experiments make it possible to compare ideas repeatedly, inspect failures and share reproducible evidence without operating physical systems. They remain bounded by the quality and applicability of their models. A convincing visualization or agent report is not independent validation.
+Requests that cross this boundary require a different project and are rejected here rather than placed on a future backlog.
 
-## What we want to build
+## First useful benchmark
 
-### Synthetic public-space generator
+The next build packet is documentation-only `CS-001`: define an observable event ontology and benign-confounder contract for a fictional plaza. It uses no external dataset, downloaded media, model or paid service. It must define event episodes, no-event scenes, an unknown/abstain outcome, matching rules, base-rate assumptions and error-cost categories without identity or intent labels. Numeric thresholds remain unset until that task supplies a stated rationale and maintainer review; no experiment may silently invent them.
 
-Fictional geometry, procedurally generated people, accessibility variation, weather, lighting and density; ground-truth IDs remain inside the evaluator.
+After Waves 1–3, the first integrated experiment is intended to compare three policies on paired synthetic scenarios:
 
-### Acoustic event laboratory
+1. a controlled high-information synthetic baseline;
+2. coarse occupancy/motion and acoustic-event features;
+3. event-only multimodal fusion.
 
-Synthetic gunshot-like impulses versus construction, fireworks-like and vehicle-like confounders, with echoes and sensor noise; study event evidence and uncertainty, not weapon capability.
-
-### Privacy-preserving visual sensing
-
-Compare silhouettes, occupancy grids and coarse motion/event features; raw rendering is a controlled synthetic baseline, not a product retention default.
-
-### Event fusion and assistance
-
-Study falls, collisions, crowd pressure and acoustic incidents with abstention and human-review simulation. Never infer criminal intent or individual suspiciousness.
-
-### Privacy and fairness evaluation
-
-Threat models, reconstruction/linkability probes, confounder coverage and worst-group synthetic error reporting. No identity database or cross-camera tracking.
+The evaluator would report event-level false alarms per simulated sensor-hour, misses, latency, aggregate localization uncertainty, abstention, retained bytes and duration, linkability/reconstruction probes and performance by declared synthetic conditions. It would report an error-cost vector and tradeoff frontier unless stakeholders later approve weights; it would not collapse harms into an invented universal score.
 
 ## Architecture in one paragraph
 
-Use a headless synthetic world and event clock, independent visual/acoustic renderers, simulated edge processors, an event-only message bus and an evaluator. The detector receives only its allowed sensor view; the evaluator alone sees synthetic truth and scenario labels. Ephemeral tracklets may support immediate event localization inside one scene but must expire and must not become persistent person identities. A policy gateway constrains storage and export. Begin with simple 2D geometry and analytic noise; add photorealistic rendering only when it changes a measured question.
+A versioned scenario generator creates evaluator-only `WorldTruth`. Independent sensor models transform that truth through geometry, occlusion, noise, quantization, latency and missingness into detector-readable `SensorObservation` bundles. Detectors emit aggregate `EventCandidate` records without actor identifiers. A protected evaluator alone joins candidates to truth, applies predeclared episode-matching and privacy probes, and publishes append-only result bundles that include failures and negative results. Agents may propose experiments but cannot read confirmation holdouts, edit accepted specifications or evaluators, extend resource limits, or publish findings. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Agents propose and interpret experiments; numerical engines and protected evaluators determine results. Every experiment retains its inputs, assumptions, source version, environment, resource budget and failure state.
+## Programme
 
-## Build plan
-
-| Wave | Outcome | Gate |
+| Wave | Outcome | Current state |
 | --- | --- | --- |
-| 1 | Event and privacy contract | The lab has measurable events and explicit prohibited data. |
-| 2 | World and sensor models | Synthetic observations can be generated without exposing ground truth. |
-| 3 | First privacy-utility comparison | One end-to-end experiment compares three sensing policies. |
-| 4 | Adversarial evaluation | The system exposes privacy leaks and brittle safety claims. |
-| 5 | Richer synthetic public spaces | Extensions add value without expanding surveillance scope. |
-| 6 | Bounded experiment agents | Agents search sensing designs inside fixed privacy rules. |
-| 7 | Local lab and safe execution | Researchers can inspect and reproduce results without capture capability. |
-| 8 | Independent research preview | A privacy-focused testbed is ready for bounded research use. |
+| 0 | Architecture and research-programme foundation | `DONE` |
+| 1 | Event and privacy contract | `PLANNED` |
+| 2 | World and sensor models | `PLANNED` |
+| 3 | First privacy–utility comparison | `PLANNED` |
+| 4 | Adversarial evaluation | `PLANNED` |
+| 5 | Richer synthetic public spaces | `PLANNED` |
+| 6 | Bounded experiment agents | `PLANNED` |
+| 7 | Local lab and safe execution | `PLANNED` |
+| 8 | Independent research preview | `PLANNED` |
 
-Read the [roadmap](ROADMAP.md), [24 contributor tasks](TASKS.md), [architecture](ARCHITECTURE.md), [experiment and evaluation contract](EXPERIMENTS.md), [sources and data policy](SOURCES.md) and [current state](STATUS.md). All waves are future work; a plan is not execution authorization.
+Read the [architecture](ARCHITECTURE.md), [outcome roadmap](ROADMAP.md), [27 task contracts](TASKS.md), [experiment and evaluation contract](EXPERIMENTS.md), [primary sources and data policy](SOURCES.md) and [current state](STATUS.md). The machine-readable graph is [plan/tasks.json](plan/tasks.json). Validate navigation, IDs and dependency integrity with:
 
-## Scientific and operating boundaries
+```bash
+python3 tools/validate_plan.py
+```
 
-Synthetic people and sensors only. No real camera/microphone ingestion, face recognition, biometric templates, identity search, cross-camera person tracking, protected-trait inference, predictive policing, crime-risk scores or profiling of protests. Define physical events instead of vague strange behavior. No automated police dispatch or enforcement. Synthetic privacy tests support scoped claims only, never a guarantee of anonymity in reality.
+That command validates the plan; it does not run a simulation or establish scientific evidence.
 
-Stop promotion if benign behavior causes disproportionate false alarms, privacy attacks recover disallowed information, or results rely on evaluator labels leaking into the detector. If synthetic-to-real validity is unknown, keep the result simulation-only. Reject requests to add real surveillance or individual suspicion scoring.
+## Scientific stop rules
+
+Hold or terminate promotion when evaluator truth reaches a detector, confirmation cases have influenced candidate selection, prohibited fields appear, privacy probes exceed a predeclared boundary, benign confounders dominate false alarms, resource/provenance records are incomplete, or a result depends on an unsupported fidelity assumption. Preserve the failed or negative run as evidence. Domain randomization, photorealism or a successful synthetic benchmark does not close the synthetic-to-real gap.
 
 ## Contribute
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). The next eligible work is the first benchmark/contract task. Implementation follows review of exact dependency choices and a maintainer-accepted bounded task. There are no install or runtime commands yet; do not interpret proposed paths or commands as an existing application.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Work only on an eligible task whose dependencies and authority are satisfied. Dependency adoption, data acquisition, paid compute, external review, publication, deployment and any physical-system connection remain separate decisions.
 
 ## Related independent projects
 
-- [Vital Rehearsal](https://github.com/thepianistdirector/vital-rehearsal): An open simulation laboratory for physiology, disease research and safer care workflows.
-- [Grid Horizons](https://github.com/thepianistdirector/grid-horizons): Simulate better grids, transformers and energy systems before proposing physical changes.
-- [Earth Rehearsal](https://github.com/thepianistdirector/earth-rehearsal): A software laboratory for cleaner water, less pollution and testable climate interventions.
-- [Lean Model Lab](https://github.com/thepianistdirector/lean-model-lab): Find reproducible training and inference efficiency gains without hiding quality tradeoffs.
-- [Research Continuum](https://github.com/thepianistdirector/research-continuum): A reproducible autonomous research system that turns hypotheses into independently checked experiments.
+- [Vital Rehearsal](https://github.com/thepianistdirector/vital-rehearsal)
+- [Grid Horizons](https://github.com/thepianistdirector/grid-horizons)
+- [Earth Rehearsal](https://github.com/thepianistdirector/earth-rehearsal)
+- [Lean Model Lab](https://github.com/thepianistdirector/lean-model-lab)
+- [Research Continuum](https://github.com/thepianistdirector/research-continuum)
 
-These repositories are independently buildable. Shared experiment formats are a design intention; there is no shared service or integration implemented today. Extract a common library only after two real implementations demonstrate the need.
+These repositories are independently buildable. Shared experiment formats are an architectural option, not an implemented service. Extract a shared library only after multiple implementations demonstrate a stable common contract.
 
 ## License
 
-Original repository content is licensed under **AGPL-3.0-only**; see [LICENSE](LICENSE). Third-party data, models, papers and code retain their own terms and are not relicensed by this repository. No third-party dataset, model weights or upstream implementation is bundled in this initial planning release.
+Original repository content is licensed under **AGPL-3.0-only**; see [LICENSE](LICENSE). Third-party data, models, papers and code retain their own terms. None is bundled in this foundation candidate.

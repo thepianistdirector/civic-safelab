@@ -1,6 +1,6 @@
 # Civic Safelab roadmap
 
-All eight waves and 24 tasks are **PLANNED**. No delivery date, compute allocation or completed research is promised.
+Wave 0 is **DONE**: its three architecture-foundation tasks were accepted by the authorized root after independent review and reproduced checks. All 24 original scientific/build tasks remain **PLANNED** across Waves 1–8. The programme now contains nine waves and 27 tasks; no scientific result or runtime is claimed.
 
 ## Product objective
 
@@ -10,21 +10,40 @@ Build a simulation-only testbed for safer public spaces that evaluates whether m
 
 Simulate a fictional plaza with abstract moving actors and synthetic acoustic impulses. Compare raw-feature, coarse-event and fused-event detectors across emergency-like events and benign confounders. Measure false alarms per simulated hour, missed events, localization uncertainty and information retention. No camera or microphone captures a real person.
 
-Waves 1–3 establish the first integrated experiment. Wave 4 tests whether its evidence is robust. Later waves expand domains, add agents, improve collaboration and prepare an independently reproduced research preview. Wave order is an integration dependency, not a calendar. The explicit task dependencies are in [TASKS.md](TASKS.md).
+Wave 0 makes the research programme executable without implementing the product. Waves 1–3 establish the first integrated experiment. Wave 4 tests whether its evidence is robust. Later waves expand domains, add agents, improve collaboration and prepare an independently reproduced research preview. Wave order is an integration dependency, not a calendar. The explicit task dependencies are in [TASKS.md](TASKS.md).
 
 ## Capacity and next planning window
 
 Assume one maintainer and one implementation owner per coherent surface. Human reviewer availability, hardware and paid-compute budget are currently unallocated. Plan the next one or two weeks around Waves 1–2 only after measuring the first task's throughput; later tasks are outcome packages to split when prerequisites exist. The conservative dependency graph waits for the previous wave's accepted gate. Within a wave, use disjoint work only when dependencies and shared resources permit it.
 
-Proposed initial experiment ceiling for future approval: one local worker, at most 20 trial runs, at most two elapsed compute hours and 5 GiB of new artifacts per campaign. Agent inference costs count toward an explicitly approved budget. These are draft limits, not permission to start or spend. Reduce the workload if the first benchmark cannot fit. GPU, cloud, domain-review time and additional workers need an explicit allocation before execution.
+No numeric experiment ceiling is inferred at foundation time. Each execution packet must declare and obtain the applicable local worker count, CPU/GPU, memory, elapsed-time, disk, subprocess and agent-inference envelope before launch; an unallocated value blocks the run. Measure the first accepted local run before sizing later packets. GPU, cloud, domain-review time and additional workers need explicit allocation.
+
+## Dependency, capacity and decision logic
+
+The current critical path is `CS-F01 -> CS-F02 -> CS-F03 -> CS-001 -> CS-002 -> CS-003`, followed by the Wave 2 and Wave 3 integration chain. Wave 4 is the first adversarial evidence gate and must pass before richer scenarios. The near-critical dependency is availability of an independent privacy/sensing reviewer before Wave 4 or any public research claim. Runtime and dependency selection, reviewer latency, source rights for any future external reference, and resource allocation are unresolved constraints rather than schedule assumptions.
+
+One owner may prepare disjoint documents or tests in parallel, but evaluator/holdout work and producer work remain separate. Batch or distributed execution is not used to compensate for an unresolved scientific contract. Reforecast after `CS-003` yields a runnable skeleton and after the first complete Wave 3 experiment supplies measured cycle time, defect/rework rate, artifact volume and review latency.
+
+At each wave gate choose one outcome: `CONTINUE`, `REPAIR`, `REDIRECT`, `DESCOPE`, `HOLD` or `TERMINATE`. A lower score is not a reason to rerun; a compromised evaluator, missing provenance, exhausted resource envelope or violated safety boundary stops the affected campaign. Cut polished UI, photorealism, distributed execution, learned policies and extra event domains in that order before weakening truth separation, synthetic-only scope, privacy observability or independent evaluation.
 
 ## Waves and tasks
+
+## Wave 0: Architecture and research-programme foundation
+
+Outcome/gate: The programme has a coherent technical contract, dependency-aware roadmap and an executable next packet whose plan integrity can be checked locally.
+
+Entry: Documentation-only repository at commit `4346e0cf83eb36861085b82ee884c3a9174cbbe7`; no simulator, dependency or dataset prerequisite.
+- **CS-F01: Establish the architecture contract.** Separate evaluator-only world/event truth from detector-readable observations; define fidelity, time/geometry, privacy, evaluation, provenance, trust and execution boundaries.
+- **CS-F02: Establish the outcome/dependency roadmap.** Connect the product contract to outcome gates, critical dependencies, resource decisions, cut order, stop/replan triggers and the preserved Waves 1–8.
+- **CS-F03: Establish the executable next-work packet and repository-plan validation.** Bind `CS-001` to exact documentation outputs, acceptance evidence and prohibitions; provide a standard-library DAG/navigation/consistency validator.
+
+Dependency chain: `CS-F01 -> CS-F02 -> CS-F03`. Current disposition: all three are `DONE`; authorized root acceptance is recorded in [STATUS.md](STATUS.md). Gate decision: accept when the changed documents and validator evidence match all three contracts, otherwise return a bounded correction to the same owner.
 
 ## Wave 1: Event and privacy contract
 
 Outcome/gate: The lab has measurable events and explicit prohibited data.
 
-Entry: No implementation prerequisite; inspect the initial plan.
+Entry: `CS-F03` accepted as `DONE`; inspect the accepted foundation and bind the task to its actual source revision.
 - **CS-001: Define emergencies and benign confounders.** Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels.
 - **CS-002: Write the privacy threat model.** Define allowed features, retention limits, evaluator-only truth and reconstruction/linkability adversaries.
 - **CS-003: Build a synthetic scenario skeleton.** Reject real media and identity fields; a tiny deterministic scene has known event times and no external sensor access.
@@ -51,6 +70,8 @@ Entry: Wave 2 accepted with its evidence recorded.
 
 Gate decision: continue when the outcome is reproduced and reviewed at its appropriate evidence level; otherwise repair, reduce scope or hold. No later wave may weaken this gate.
 ## Wave 4: Adversarial evaluation
+
+Isolation entry gate: before Wave 4 reads a protected confirmation partition, enforce and test candidate separation from truth/holdouts, credentials, host devices, network and unrelated filesystem state, plus bounded CPU/GPU, memory, elapsed time, disk and subprocess use. Until that gate passes, evaluation is limited to reviewed built-ins on development fixtures and cannot make a hostile-code-containment or protected-confirmation claim.
 
 Outcome/gate: The system exposes privacy leaks and brittle safety claims.
 
@@ -80,6 +101,8 @@ Entry: Wave 5 accepted with its evidence recorded.
 - **CS-018: Independently confirm selected policies.** Retest on unseen scenarios and privacy attacks; retain failed replications and avoid universal privacy claims.
 
 Gate decision: continue when the outcome is reproduced and reviewed at its appropriate evidence level; otherwise repair, reduce scope or hold. No later wave may weaken this gate.
+
+Agent execution gate: `CS-016` and `CS-017` may design schemas and reviewed proposals before isolation exists, but no untrusted agent-generated code executes until the same enforced isolation profile passes. Agent access never includes confirmation contents or evaluator authority.
 ## Wave 7: Local lab and safe execution
 
 Outcome/gate: Researchers can inspect and reproduce results without capture capability.
@@ -106,7 +129,11 @@ Gate decision: continue when the outcome is reproduced and reviewed at its appro
 
 Numerical benchmarks, source rights, failure behavior and an end-to-end reproduction take precedence over task counts. Scientific extensions need their own applicability evidence; domain reviewer availability is a real dependency. High-risk interpretations require an independent qualified reviewer. A software preview can pass without demonstrating a novel scientific improvement; state the distinction explicitly.
 
-All source and clinical/environmental/privacy/performance claims stay within [EXPERIMENTS.md](EXPERIMENTS.md). A final release needs the exact candidate, clean reproducibility instructions, lawful inputs, resolved material defects and maintainer approval. No production deploy, physical action or unrestricted autonomous execution is included.
+All source, privacy, sensing and performance claims stay within [EXPERIMENTS.md](EXPERIMENTS.md). A final release needs the exact candidate, clean reproducibility instructions, lawful inputs, resolved material defects and maintainer approval. No production deploy, physical action or unrestricted autonomous execution is included.
+
+## Next concrete packet after foundation acceptance
+
+`CS-001` is a documentation-only benchmark-contract packet. It owns `docs/benchmarks/plaza-event-contract-v0.1.md` and may add machine-readable synthetic fixtures only if their schema is documented and no dependency is introduced. It must define observable physical event episodes, benign confounders, no-event exposure, `UNKNOWN`/abstention, base-rate assumptions, temporal/spatial matching fields, error-cost categories and invalid cases. It uses wholly synthetic examples and no external data or media. Threshold values must have a stated source or modeling rationale and maintainer review; unresolved values remain visibly `UNSET` and block experiments rather than being guessed. The packet ends with document review and `python3 tools/validate_plan.py`; it does not run a detector or authorize deployment.
 
 ## Stop and reduce-scope rules
 

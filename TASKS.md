@@ -1,15 +1,49 @@
 # Civic Safelab contributor tasks
 
-All 24 tasks start **PLANNED**. [STATUS.md](STATUS.md) is the mutable progress authority; this file is the initial task contract. [plan/tasks.json](plan/tasks.json) is the machine-readable copy of that initial contract. Update both task descriptions together when scope changes. Tanduna publication/review and task execution are separate operations.
+The three Wave 0 foundation tasks are **DONE**; the original 24 tasks remain **PLANNED**. [STATUS.md](STATUS.md) is the mutable progress authority; this file and [plan/tasks.json](plan/tasks.json) are synchronized contract views. Update both task descriptions together when scope changes. Tanduna publication/review and task execution are separate operations.
 
 Before an implementation task starts, bind it to an actual repository branch/commit, inspect existing paths and dependencies, identify one primary owner and record the exact verification commands available in that checkout. Proposed directory names below are ownership boundaries to establish, not claims of existing modules. Later outcome packages may need decomposition at their wave gate; do not treat all 24 as one autonomous job.
 
 Protected across every task: evaluator/holdouts outside the task's authority, accepted evidence, unrelated source, credentials, data rights, domain safety rules and resource ceilings. No production deploy, physical system connection, external outreach or paid compute is authorized by a task description. Do not commit, push or publish unless the specific contribution task authorizes it. The maintainer reviews source contributions and scientific claims separately.
 
+Foundation status may move from `READY_FOR_REVIEW` to `DONE` only after root/maintainer review and evidence are recorded in [STATUS.md](STATUS.md). The repository validator accepts both coherent foundation states so that acceptance does not require editing validation code.
+## Wave 0 — Architecture and research-programme foundation
+
+## CS-F01 — Establish the architecture contract
+
+- Wave: 0; status: **DONE**; review owner: Lucas/root.
+- Dependencies: none.
+- Owned scope: `README.md`, `ARCHITECTURE.md`, `EXPERIMENTS.md`, `SOURCES.md`.
+- Acceptance: Define a simulation-only architecture that separates evaluator-only world/event truth from detector-readable observations; covers occlusion/noise/bias/fidelity gaps, temporal/geometric contracts, generator reproducibility, evaluator leakage protection, observable privacy properties/threats, aggregate event metrics without individual scoring, versioned provenance/negative results, trust boundaries, local-first modules, recovery/resource control and gated scaling.
+- Evidence candidate: the named documents contain explicit contracts, failure modes, nonclaims and primary-source limits; no simulator, dependency or external system is represented as implemented.
+- Prohibitions: no real sensor/media ingestion, identity/person tracking, targeting, policing/dispatch advice, privacy guarantee or synthetic-to-real deployment claim.
+
+## CS-F02 — Establish the outcome/dependency roadmap
+
+- Wave: 0; status: **DONE**; review owner: Lucas/root.
+- Dependencies: CS-F01.
+- Owned scope: `ROADMAP.md`, `TASKS.md`, `plan/tasks.json`.
+- Acceptance: Add Wave 0 without renumbering or weakening original Waves 1–8; retain all original task IDs, acceptance statements, scientific gates and dependencies except the permitted `CS-001 -> CS-F03` entry gate; define critical/near-critical dependencies, resource decisions, cut order, stop/replan outcomes and evidence-triggered scaling.
+- Evidence candidate: the machine-readable graph has 27 unique tasks, the foundation chain is acyclic, every dependency resolves and the original 24 tasks remain `PLANNED` in Waves 1–8.
+- Prohibitions: no invented delivery date, capacity, rights, review availability or numeric research threshold.
+
+## CS-F03 — Establish the executable next-work packet and repository-plan validation
+
+- Wave: 0; status: **DONE**; review owner: Lucas/root.
+- Dependencies: CS-F02.
+- Owned scope: `TASKS.md`, `ROADMAP.md`, `STATUS.md`, `plan/tasks.json`, `tools/validate_plan.py`.
+- Acceptance: Make `CS-001` the next eligible build packet after foundation acceptance; specify exact outputs, evidence, authority and stop conditions without guessing rights or thresholds; provide a standard-library check for plan parsing, task IDs/statuses/waves, dependency existence/order/cycles and required document navigation.
+- Evidence candidate: `python3 tools/validate_plan.py` exits zero on the foundation candidate and reports the task/wave counts; a deliberately invalid in-memory graph is rejected by the validator self-check.
+- Prohibitions: validation is not simulation, scientific evaluation, root acceptance, commit/push/publication or deployment authority.
+
+## Next eligible build packet after Wave 0 acceptance
+
+`CS-001` owns `docs/benchmarks/plaza-event-contract-v0.1.md`. It may add a documented machine-readable schema and wholly synthetic examples under `docs/benchmarks/`, without dependencies. Required sections are scope/non-goals; event episode records; observable physical criteria; benign confounders and no-event exposure; `UNKNOWN`/abstention; overlap and matching rules; base-rate assumptions; error-cost categories; invalid cases; evaluator-only fields; and unresolved decisions. Thresholds require a stated source or modeling rationale and maintainer review. If the rationale is unavailable, mark the value `UNSET`, stop before experiment execution and report the decision needed. Acceptance evidence is document review plus `python3 tools/validate_plan.py`; no simulator or detector run is claimed.
+
 ## CS-001 — Define emergencies and benign confounders
 
 - Wave: 1; status: **PLANNED**; owner: unassigned until accepted by Lucas Santana.
-- Dependencies: none.
+- Dependencies: CS-F03.
 - Owned scope: `docs/benchmarks/`.
 - Acceptance: Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels.
 - Verification: reproduce the stated observable outcome; include one representative invalid/failure case when implementing behavior. Record exact commands and source revision after the harness exists; this plan makes no claim that those commands or tests currently exist.
