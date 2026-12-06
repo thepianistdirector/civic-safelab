@@ -66,7 +66,8 @@ def require(condition: bool, message: str) -> None:
 def load_plan() -> dict[str, Any]:
     try:
         value = json.loads(PLAN_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, ValueError, RecursionError) as error:
+        # ValueError covers JSON syntax and invalid UTF-8; deep nesting raises RecursionError.
         raise PlanError(f"cannot parse {PLAN_PATH.relative_to(ROOT)}: {error}") from error
     require(isinstance(value, dict), "plan root must be an object")
     return value
@@ -161,11 +162,13 @@ def parse_tasks_markdown(content: str) -> dict[str, dict[str, Any]]:
         section_end = headings[index + 1].start() if index + 1 < len(headings) else len(content)
         section = content[heading.end() : section_end]
 
-        wave_status = re.findall(r"^- Wave: ([0-9]+); status: \*\*([^*]+)\*\*; .+$", section, re.MULTILINE)
+        wave_status = re.findall(r"^- Wave: ([0-9]{1,9}); status: \*\*([^*]+)\*\*; .+$", section, re.MULTILINE)
         dependencies = re.findall(r"^- Dependencies: (.+)\.$", section, re.MULTILINE)
+        owned_scopes = re.findall(r"^- Owned scope: (.+)$", section, re.MULTILINE)
         acceptances = re.findall(r"^- Acceptance: (.+)$", section, re.MULTILINE)
         require(len(wave_status) == 1, f"TASKS needs one exact wave/status line for {task_id}")
         require(len(dependencies) == 1, f"TASKS needs one exact dependency line for {task_id}")
+        require(len(owned_scopes) == 1, f"TASKS needs one exact owned-scope line for {task_id}")
         require(len(acceptances) == 1, f"TASKS needs one exact acceptance line for {task_id}")
 
         dependency_text = dependencies[0]
@@ -181,6 +184,7 @@ def parse_tasks_markdown(content: str) -> dict[str, dict[str, Any]]:
             "wave": int(wave_status[0][0]),
             "status": wave_status[0][1],
             "dependsOn": parsed_dependencies,
+            "ownedPaths": re.findall(r"`([^`]+)`", owned_scopes[0]),
             "acceptance": acceptances[0],
         }
 
@@ -195,7 +199,7 @@ def validate_tasks_markdown(tasks: list[dict[str, Any]], content: str) -> None:
     for task in tasks:
         task_id = task["id"]
         prose = parsed[task_id]
-        for field in ("title", "wave", "status", "dependsOn", "acceptance"):
+        for field in ("title", "wave", "status", "dependsOn", "ownedPaths", "acceptance"):
             require(
                 prose[field] == task[field],
                 f"TASKS {field} differs from plan/tasks.json for {task_id}",
@@ -207,7 +211,10 @@ def validate_documents(tasks: list[dict[str, Any]], foundation_state: str) -> No
     for relative in REQUIRED_DOCUMENTS:
         path = ROOT / relative
         require(path.is_file(), f"missing required document {relative}")
-        texts[relative] = path.read_text(encoding="utf-8")
+        try:
+            texts[relative] = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as error:
+            raise PlanError(f"cannot read required document {relative}: {error}") from error
 
     readme_targets = (
         "(ARCHITECTURE.md)",
@@ -226,10 +233,19 @@ def validate_documents(tasks: list[dict[str, Any]], foundation_state: str) -> No
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             target_path = target.split("#", 1)[0]
-            resolved = (ROOT / relative).parent / target_path
-            require(resolved.exists(), f"{relative} links to missing local target {target}")
+            try:
+                resolved = ((ROOT / relative).parent / target_path).resolve()
+                present = resolved.exists()
+            except (OSError, ValueError):
+                # For example a name too long for the filesystem: not a usable target.
+                resolved, present = None, False
+            require(present, f"{relative} links to missing local target {target[:120]}")
+            require(
+                resolved == ROOT or ROOT in resolved.parents,
+                f"{relative} links outside the repository: {target[:120]}",
+            )
 
-    roadmap_wave_headers = re.findall(r"^## Wave ([0-9]+): [^\n]+$", texts["ROADMAP.md"], re.MULTILINE)
+    roadmap_wave_headers = re.findall(r"^## Wave ([0-9]{1,9}): [^\n]+$", texts["ROADMAP.md"], re.MULTILINE)
     require(
         len(roadmap_wave_headers) == len(set(roadmap_wave_headers)),
         "ROADMAP repeats an exact Wave header",
@@ -254,7 +270,7 @@ def validate_documents(tasks: list[dict[str, Any]], foundation_state: str) -> No
 
     status_rows = sum(
         f"| `CS-F0{number}`" in texts["STATUS.md"]
-        and f"| `{foundation_state}` |" in texts["STATUS.md"].split(f"| `CS-F0{number}`", 1)[1].splitlines()[0]
+        and f"| `{foundation_state}` |" in texts["STATUS.md"].split(f"| `CS-F0{number}`", 1)[1].split("\n", 1)[0]
         for number in range(1, 4)
     )
     require(status_rows == 3, f"STATUS does not reflect all three tasks as {foundation_state}")
@@ -267,8 +283,11 @@ def validate_plan(plan: dict[str, Any]) -> str:
         isinstance(plan.get("contractVersion"), str) and bool(plan["contractVersion"]),
         "contractVersion must be a non-empty string",
     )
-    state_authority = PLAN_PATH.parent / str(plan.get("stateAuthority", ""))
-    require(state_authority.resolve() == (ROOT / "STATUS.md").resolve(), "STATUS.md must be state authority")
+    try:
+        state_authority = (PLAN_PATH.parent / str(plan.get("stateAuthority", ""))).resolve()
+    except (OSError, ValueError):
+        state_authority = None
+    require(state_authority == (ROOT / "STATUS.md").resolve(), "STATUS.md must be state authority")
 
     tasks = plan.get("tasks")
     require(isinstance(tasks, list), "tasks must be an array")
@@ -326,8 +345,13 @@ def validate_tasks_prose_self_check(tasks: list[dict[str, Any]]) -> None:
         1,
     )
     dependency_drift = content.replace("- Dependencies: none.", "- Dependencies: CS-F03.", 1)
+    owned_scope_drift = content.replace("- Owned scope: `", "- Owned scope: `drift/`, `", 1)
 
-    for label, invalid in (("status", status_drift), ("dependency", dependency_drift)):
+    for label, invalid in (
+        ("status", status_drift),
+        ("dependency", dependency_drift),
+        ("owned scope", owned_scope_drift),
+    ):
         require(invalid != content, f"task-prose self-check could not create {label} drift")
         try:
             validate_tasks_markdown(tasks, invalid)
