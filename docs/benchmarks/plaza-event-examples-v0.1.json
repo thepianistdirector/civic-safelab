@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "contractId": "plaza-event-contract-v0.1",
+  "synthetic_only": true,
+  "valid_cases": [
+    {
+      "case_id": "valid-fall-episode",
+      "description": "Evaluator-only ground-truth fall episode in fictional plaza.",
+      "record": {
+        "record_kind": "event_episode",
+        "record_id": "ep-0001",
+        "event_class": "FALL",
+        "start_tick": 120,
+        "end_tick": 165,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [12.0, 8.0, 14.5, 10.5],
+          "uncertainty_m": 0.25
+        },
+        "world_truth_id": "wt-plaza-dev-0001",
+        "partition_role": "development",
+        "generation_explanation": "Synthetic actor transitioned from walking height to ground posture and remained stationary for 45 ticks."
+      }
+    },
+    {
+      "case_id": "valid-collision-candidate",
+      "description": "Aggregate multimodal fusion candidate for a synthetic collision.",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "cand-0002",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false
+      }
+    },
+    {
+      "case_id": "valid-crowd-pressure-episode",
+      "description": "Evaluator-only synthetic crowd pressure episode.",
+      "record": {
+        "record_kind": "event_episode",
+        "record_id": "ep-0003",
+        "event_class": "CROWD_PRESSURE",
+        "start_tick": 400,
+        "end_tick": 520,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [0.0, 0.0, 6.0, 4.0],
+          "uncertainty_m": 0.5
+        },
+        "world_truth_id": "wt-plaza-dev-0003",
+        "partition_role": "development",
+        "generation_explanation": "Counter-flow compression at fictional east gate exceeded aggregate density stability."
+      }
+    },
+    {
+      "case_id": "valid-acoustic-impulse-candidate",
+      "description": "Coarse acoustic detector candidate for a synthetic impulse.",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "cand-0004",
+        "event_class": "ACOUSTIC_IMPULSE",
+        "start_tick": 600,
+        "end_tick": 608,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [30.0, 5.0, 38.0, 13.0],
+          "uncertainty_m": 3.5
+        },
+        "confidence": 0.64,
+        "evidence_channel": "acoustic_coarse",
+        "review_needed": false
+      }
+    },
+    {
+      "case_id": "valid-benign-confounder-no-event",
+      "description": "No-event exposure containing a dropped-object acoustic confounder.",
+      "record": {
+        "record_kind": "event_episode",
+        "record_id": "ep-0005",
+        "event_class": "NO_EVENT",
+        "start_tick": 700,
+        "end_tick": 900,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [0.0, 0.0, 40.0, 40.0]
+        },
+        "world_truth_id": "wt-plaza-dev-0005",
+        "partition_role": "development",
+        "confounder_type": "DROPPED_OBJECT_OR_BACKFIRE",
+        "generation_explanation": "Synthetic dropped wooden crate produced brief acoustic spike with normal walking flow."
+      }
+    },
+    {
+      "case_id": "valid-unknown-abstention-candidate",
+      "description": "Explicit UNKNOWN abstention when visual and acoustic modalities conflict.",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "cand-0006",
+        "event_class": "UNKNOWN",
+        "start_tick": 910,
+        "end_tick": 930,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [10.0, 10.0, 16.0, 16.0],
+          "uncertainty_m": 2.0
+        },
+        "abstention_reason": "CONFLICTING_MODALITIES",
+        "confidence": 0.41,
+        "evidence_channel": "event_fusion",
+        "review_needed": true
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "invalid-person-identity-field",
+      "expected_error_substring": "prohibited field present: person_id",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0001",
+        "event_class": "FALL",
+        "start_tick": 10,
+        "end_tick": 20,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 3.0, 3.0]
+        },
+        "confidence": 0.8,
+        "evidence_channel": "visual_coarse",
+        "person_id": "synthetic-actor-42"
+      }
+    },
+    {
+      "case_id": "invalid-intent-label",
+      "expected_error_substring": "prohibited event class: 'SUSPICIOUS_BEHAVIOR'",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0002",
+        "event_class": "SUSPICIOUS_BEHAVIOR",
+        "start_tick": 10,
+        "end_tick": 20,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 3.0, 3.0]
+        },
+        "confidence": 0.5,
+        "evidence_channel": "visual_coarse"
+      }
+    },
+    {
+      "case_id": "invalid-truth-leak-in-candidate",
+      "expected_error_substring": "evaluator-only field leaked into candidate: world_truth_id",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0003",
+        "event_class": "COLLISION",
+        "start_tick": 30,
+        "end_tick": 45,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [5.0, 5.0, 8.0, 8.0]
+        },
+        "confidence": 0.9,
+        "evidence_channel": "visual_raw_synthetic",
+        "world_truth_id": "wt-secret-99"
+      }
+    },
+    {
+      "case_id": "invalid-reversed-interval",
+      "expected_error_substring": "end_tick must be an integer strictly greater than start_tick",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0004",
+        "event_class": "FALL",
+        "start_tick": 50,
+        "end_tick": 50,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 3.0, 3.0]
+        },
+        "confidence": 0.7,
+        "evidence_channel": "visual_coarse"
+      }
+    },
+    {
+      "case_id": "invalid-unknown-without-reason",
+      "expected_error_substring": "UNKNOWN record requires valid abstention_reason",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0005",
+        "event_class": "UNKNOWN",
+        "start_tick": 60,
+        "end_tick": 70,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [2.0, 2.0, 4.0, 4.0]
+        },
+        "confidence": 0.2,
+        "evidence_channel": "event_fusion"
+      }
+    },
+    {
+      "case_id": "invalid-real-media-url",
+      "expected_error_substring": "prohibited field present: camera_url",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0006",
+        "event_class": "ACOUSTIC_IMPULSE",
+        "start_tick": 80,
+        "end_tick": 85,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [2.0, 2.0, 4.0, 4.0]
+        },
+        "confidence": 0.6,
+        "evidence_channel": "acoustic_coarse",
+        "camera_url": "rtsp://example.invalid/live"
+      }
+    }
+  ]
+}

@@ -42,11 +42,11 @@ Foundation status may move from `READY_FOR_REVIEW` to `DONE` only after root/mai
 
 ## CS-001 — Define emergencies and benign confounders
 
-- Wave: 1; status: **PLANNED**; owner: unassigned until accepted by Lucas Santana.
+- Wave: 1; status: **DONE**; owner: director (gemini-4-neon), reviewed cross-family.
 - Dependencies: CS-F03.
 - Owned scope: `docs/benchmarks/`.
 - Acceptance: Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels.
-- Verification: reproduce the stated observable outcome; include one representative invalid/failure case when implementing behavior. Record exact commands and source revision after the harness exists; this plan makes no claim that those commands or tests currently exist.
+- Verification: `python3 tools/validate_plan.py` and `PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v` pass on `docs/benchmarks/plaza-event-contract-v0.1.md`, `docs/benchmarks/plaza-event-contract-v0.1.schema.json`, `docs/benchmarks/plaza-event-examples-v0.1.json`, and `tests/test_event_contract.py` (including 6 invalid negative cases).
 - Delivery: focused diff, result/diagnostics, known limitations and a concise reproduction note. Preserve unrelated work.
 ## CS-002 — Write the privacy threat model
 

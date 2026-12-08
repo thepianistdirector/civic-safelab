@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "contractId": "plaza-event-contract-v0.1",
+  "taskId": "CS-001",
+  "synthetic_only": true,
+  "external_datasets_allowed": false,
+  "allowed_event_classes": [
+    "FALL",
+    "COLLISION",
+    "CROWD_PRESSURE",
+    "ACOUSTIC_IMPULSE",
+    "NO_EVENT",
+    "UNKNOWN"
+  ],
+  "allowed_confounder_types": [
+    "BENIGN_SEATING_OR_KNEELING",
+    "NEAR_MISS_PASSING",
+    "DENSE_ORDERLY_QUEUE",
+    "DROPPED_OBJECT_OR_BACKFIRE",
+    "WEATHER_AND_OCCLUSION_NOISE"
+  ],
+  "allowed_abstention_reasons": [
+    "AMBIGUOUS_SIGNAL",
+    "OCCLUSION",
+    "SENSOR_MISSING",
+    "CONFLICTING_MODALITIES",
+    "OUT_OF_DOMAIN",
+    "INSUFFICIENT_SUPPORT"
+  ],
+  "evaluator_only_fields": [
+    "world_truth_id",
+    "partition_role",
+    "generation_explanation",
+    "actor_handles",
+    "confounder_type",
+    "ground_truth_class"
+  ],
+  "prohibited_fields": [
+    "actor_id",
+    "person_id",
+    "identity",
+    "face_embedding",
+    "biometric",
+    "watchlist",
+    "persistent_tracklet_id",
+    "demographic",
+    "intent",
+    "criminality",
+    "suspicion",
+    "threat_score",
+    "dispatch_action",
+    "media_path",
+    "camera_url",
+    "stream_uri",
+    "gps_lat",
+    "gps_lon"
+  ],
+  "prohibited_label_categories": [
+    "SUSPICIOUS_BEHAVIOR",
+    "CRIMINAL_INTENT",
+    "THREATENING_PERSON",
+    "LOITERING",
+    "PROTEST_RISK",
+    "WATCHLIST_MATCH"
+  ],
+  "error_cost_categories": [
+    "MISSED_HAZARD",
+    "FALSE_ALARM_QUIET",
+    "FALSE_ALARM_CONFOUNDER",
+    "LATE_DETECTION",
+    "LOCALIZATION_ERROR",
+    "REVIEW_BURDEN",
+    "INFORMATION_EXPOSURE",
+    "INVALID_RUN"
+  ],
+  "thresholds": {
+    "max_onset_latency_ticks": {
+      "value": "UNSET",
+      "rationale_needed": "Requires declared plaza tick duration (CS-003) and per-class physical onset envelope (CS-004/CS-005)."
+    },
+    "min_spatial_iou": {
+      "value": "UNSET",
+      "rationale_needed": "Requires declared coarse visual/acoustic grid cell size (CS-005/CS-006)."
+    },
+    "max_centroid_error_m": {
+      "value": "UNSET",
+      "rationale_needed": "Requires fictional plaza dimensions and sensor localization uncertainty budget (CS-003..CS-006)."
+    },
+    "duplicate_refractory_ticks": {
+      "value": "UNSET",
+      "rationale_needed": "Requires per-class episode duration bounds."
+    },
+    "low_prevalence_base_rate_per_hour": {
+      "value": "UNSET",
+      "rationale_needed": "Requires declared simulation exposure budget in CS-009."
+    },
+    "error_cost_weights": {
+      "value": "UNSET",
+      "rationale_needed": "Must remain uncollapsed vector unless stakeholders explicitly approve weights."
+    }
+  }
+}
