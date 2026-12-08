@@ -325,6 +325,74 @@
         "evidence_channel": "visual_coarse",
         "World_Truth_ID": "wt-mixed-case-leak"
       }
+    },
+    {
+      "case_id": "invalid-undeclared-nested-coordinate",
+      "description": "Strict region allowlist rejects an undeclared nested coordinate field.",
+      "expected_error_substring": "undeclared field: region.latitude",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0011",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0,
+          "latitude": 51.5
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false
+      }
+    },
+    {
+      "case_id": "invalid-null-record-id",
+      "description": "record_id must be a non-empty string.",
+      "expected_error_substring": "record_id must be a non-empty string",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": null,
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false
+      }
+    },
+    {
+      "case_id": "invalid-undeclared-candidate-field",
+      "description": "Strict candidate allowlist rejects an undeclared top-level field.",
+      "expected_error_substring": "undeclared field: heading_deg",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0013",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false,
+        "heading_deg": 90
+      }
     }
   ]
 }

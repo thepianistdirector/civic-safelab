@@ -44,6 +44,8 @@ Every event record belongs to one of two disjoint record kinds:
 | `review_needed` | `event_candidate` optional | Boolean flag indicating conflicting modalities or ambiguity requiring human review |
 | `world_truth_id`, `partition_role`, `generation_explanation`, `actor_handles`, `confounder_type` | `event_episode` only | Strictly evaluator-only (Section 10) |
 
+Both record kinds and the nested `region` object are **strict allowlists** (`allowed_record_fields` and `allowed_region_fields` in the schema): any field not listed above, at any level, fails closed as `INVALID`.
+
 ## 3. Observable physical criteria
 
 Every hazard class is defined solely by aggregate, observable physical kinematics or acoustic energy in the fictional plaza—never by actor intent or identity:
@@ -53,7 +55,7 @@ Every hazard class is defined solely by aggregate, observable physical kinematic
 | `FALL` | Rapid downward height/posture transition of a synthetic actor silhouette or footprint followed by sustained near-zero horizontal displacement inside a bounded plaza region. | Never classifies medical diagnosis, intoxication, or intent. |
 | `COLLISION` | Converging trajectories of two or more synthetic moving bodies (actors or synthetic plaza micro-vehicles/obstacles) resulting in abrupt momentum discontinuity and optional coincident acoustic impact pulse. | Never assigns fault, recklessness, or assault intent. |
 | `CROWD_PRESSURE` | Aggregate local occupancy density and counter-flow compression inside a plaza cell or corridor exceeding safe kinematic flow stability (simultaneous high density + stalled/oscillatory aggregate velocity). | Never profiles protests, gatherings, or political intent. |
-| `ACOUSTIC_IMPULSE` | Short-duration high-energy synthetic broadband or sharp-onset acoustic transient above local background noise floor with declared propagation/echo profile. | Never asserts realistic weapon/gunshot classification or real-world acoustic validity. |
+| `ACOUSTIC_IMPULSE` | Short-duration synthetic broadband or sharp-onset acoustic transient whose peak level is at or above `acoustic_impulse_min_peak_level` **and** whose onset slope is at or above `acoustic_impulse_min_onset_slope` (both `UNSET`; Section 11), with declared propagation/echo profile. The label follows this observable envelope only, never the generating object. | Never asserts realistic weapon/gunshot classification or real-world acoustic validity. |
 | `NO_EVENT` | Declared exposure interval in which no physical hazard episode meets onset criteria (may contain normal motion or benign confounders). | Never treated as proof of real-world safety. |
 | `UNKNOWN` | Explicit abstention when observations are occluded, missing, conflicting, ambiguous, or outside declared model coverage. | Never silently coerced into `NO_EVENT` or a hazard guess. |
 
@@ -66,10 +68,12 @@ Evaluating hazard detectors without realistic benign confounders and extended no
 | `BENIGN_SEATING_OR_KNEELING` | Actor smoothly lowers posture to tie a shoe, pick up a bag, or sit on a bench and resumes motion. | `FALL` |
 | `NEAR_MISS_PASSING` | Two actors or a bicycle and pedestrian pass within close proximity with smooth deceleration and no momentum discontinuity. | `COLLISION` |
 | `DENSE_ORDERLY_QUEUE` | High local occupancy in a structured queue or transit boarding line with smooth zero-pressure stop-and-go motion. | `CROWD_PRESSURE` |
-| `DROPPED_OBJECT_OR_BACKFIRE` | Sharp synthetic acoustic transient (dropped crate, door slam, vehicle backfire, fireworks/clapping burst) without corroborating hazard kinematics. | `ACOUSTIC_IMPULSE` |
+| `DROPPED_OBJECT_OR_BACKFIRE` | Sharp synthetic acoustic transient (dropped crate, door slam, vehicle backfire, fireworks/clapping burst) that stays **below** the `ACOUSTIC_IMPULSE` envelope on peak level or onset slope. A crate drop that meets the full envelope is labeled `ACOUSTIC_IMPULSE`, never this confounder, so each transient has exactly one truth label. | `ACOUSTIC_IMPULSE` |
 | `WEATHER_AND_OCCLUSION_NOISE` | Wind gusts, rain broadband noise, or moving shadow/occluder dropout degrading signal-to-noise ratio. | All classes / `UNKNOWN` trigger |
 
 No-event exposure is accounted in **simulated sensor-hours** (`(total_no_event_ticks * tick_duration_seconds) / 3600.0`) so false alarms are always reported as **false alarms per simulated sensor-hour**, disaggregated across quiet vs. confounder-rich exposure.
+
+**Exposure clock.** A simulated sensor-hour is counted **per reported output stream** on the scenario clock, never per physical sensor. For each output stream (for example `acoustic_coarse`, `visual_coarse` or `event_fusion`), `total_no_event_ticks` counts each no-event scenario tick **once** if that stream is defined at that tick: a single-modality stream counts the ticks where its modality is available; a fusion stream counts the ticks where at least one of its inputs is available. Overlapping sensor coverage never adds ticks, so one quiet hour observed by both a visual and an acoustic sensor is one sensor-hour for each single-modality stream and one sensor-hour for the fusion stream. Ticks where a stream is undefined are reported as coverage gaps, not exposure.
 
 ## 5. UNKNOWN and abstention
 
@@ -156,4 +160,6 @@ Per [TASKS.md](../../TASKS.md) and [ROADMAP.md](../../ROADMAP.md), numeric thres
 | `max_centroid_error_m` | `UNSET` | Needs fictional plaza dimensions and sensor localization uncertainty budget (`CS-003`–`CS-006`). |
 | `duplicate_refractory_ticks` | `UNSET` | Needs per-class episode duration bounds so multi-peak events are not misclassified as duplicate false alarms. |
 | `low_prevalence_base_rate_per_hour` | `UNSET` | Needs explicit synthetic simulation exposure budget (`CS-009`) to keep CI runtime bounded while reflecting low prevalence. |
+| `acoustic_impulse_min_peak_level` | `UNSET` | Needs the synthetic acoustic level scale and background noise floor (`CS-005`); separates `ACOUSTIC_IMPULSE` truth from `DROPPED_OBJECT_OR_BACKFIRE` confounders. |
+| `acoustic_impulse_min_onset_slope` | `UNSET` | Needs the synthetic acoustic onset model (`CS-005`); separates `ACOUSTIC_IMPULSE` truth from `DROPPED_OBJECT_OR_BACKFIRE` confounders. |
 | `error_cost_weights` | `UNSET` | Remains uncollapsed vector by default; scalarization is prohibited unless stakeholders explicitly approve weights. |

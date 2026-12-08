@@ -27,6 +27,42 @@
     "OUT_OF_DOMAIN",
     "INSUFFICIENT_SUPPORT"
   ],
+  "allowed_record_fields": {
+    "event_episode": [
+      "record_kind",
+      "record_id",
+      "event_class",
+      "start_tick",
+      "end_tick",
+      "tick_duration_seconds",
+      "region",
+      "abstention_reason",
+      "world_truth_id",
+      "partition_role",
+      "generation_explanation",
+      "actor_handles",
+      "confounder_type"
+    ],
+    "event_candidate": [
+      "record_kind",
+      "record_id",
+      "event_class",
+      "start_tick",
+      "end_tick",
+      "tick_duration_seconds",
+      "region",
+      "abstention_reason",
+      "confidence",
+      "evidence_channel",
+      "review_needed"
+    ]
+  },
+  "allowed_region_fields": [
+    "frame_id",
+    "units",
+    "bounds_m",
+    "uncertainty_m"
+  ],
   "evaluator_only_fields": [
     "world_truth_id",
     "partition_role",
@@ -97,6 +133,14 @@
     "error_cost_weights": {
       "value": "UNSET",
       "rationale_needed": "Must remain uncollapsed vector unless stakeholders explicitly approve weights."
+    },
+    "acoustic_impulse_min_peak_level": {
+      "value": "UNSET",
+      "rationale_needed": "Requires the synthetic acoustic level scale and background noise floor from CS-005; separates ACOUSTIC_IMPULSE truth from DROPPED_OBJECT_OR_BACKFIRE confounders."
+    },
+    "acoustic_impulse_min_onset_slope": {
+      "value": "UNSET",
+      "rationale_needed": "Requires the synthetic acoustic onset model from CS-005; separates ACOUSTIC_IMPULSE truth from DROPPED_OBJECT_OR_BACKFIRE confounders."
     }
   }
 }

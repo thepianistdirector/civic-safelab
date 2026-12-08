@@ -67,10 +67,24 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
 
     scan_keys(record)
 
+    # Strict allowlists: undeclared fields fail closed at the top level and inside region.
+    allowed_fields = schema["allowed_record_fields"].get(record_kind, [])
+    for key in record:
+        if key not in allowed_fields and key.lower() not in prohibited_fields and key.lower() not in evaluator_only_fields:
+            errors.append(f"undeclared field: {key}")
+    if isinstance(record.get("region"), dict):
+        for key in record["region"]:
+            if key not in schema["allowed_region_fields"] and key.lower() not in prohibited_fields:
+                errors.append(f"undeclared field: region.{key}")
+
     # Check required common fields.
     for field in ("record_id", "event_class", "start_tick", "end_tick", "tick_duration_seconds", "region"):
         if field not in record:
             errors.append(f"missing required field: {field}")
+
+    record_id = record.get("record_id")
+    if "record_id" in record and (not isinstance(record_id, str) or not record_id.strip()):
+        errors.append("record_id must be a non-empty string")
 
     event_class = record.get("event_class")
     if event_class in prohibited_labels:
@@ -173,7 +187,7 @@ class EventContractTests(unittest.TestCase):
 
     def test_invalid_cases_are_rejected_for_expected_reasons(self) -> None:
         invalid_cases = self.examples["invalid_cases"]
-        self.assertGreaterEqual(len(invalid_cases), 10)
+        self.assertGreaterEqual(len(invalid_cases), 13)
         for case in invalid_cases:
             errors = validate_record(case["record"], self.schema)
             self.assertTrue(errors, f"invalid case {case['case_id']} was unexpectedly accepted")
