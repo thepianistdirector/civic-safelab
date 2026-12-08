@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "contractId": "privacy-threat-model-v0.1",
+  "synthetic_only": true,
+  "valid_cases": [
+    {
+      "case_id": "valid-coarse-observation",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "payload": {
+        "observation_id": "obs-coarse-0001",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "cell_occupancy_counts": [[0, 1], [2, 0]],
+        "cell_motion_energy": [[0.0, 0.3], [0.8, 0.0]],
+        "acoustic_band_energy": [0.12, 0.45, 0.08],
+        "acoustic_onset_slope": 0.25
+      }
+    },
+    {
+      "case_id": "valid-raw-synthetic-observation",
+      "kind": "observation",
+      "policy_tier": "raw_synthetic_baseline",
+      "payload": {
+        "observation_id": "obs-raw-0001",
+        "policy_tier": "raw_synthetic_baseline",
+        "capture_tick": 100,
+        "availability_tick": 100,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-raw-v0.1",
+        "synthetic_grid_frame": [[0, 0, 1], [0, 1, 0]],
+        "synthetic_audio_frame": [0.01, -0.02, 0.04]
+      }
+    },
+    {
+      "case_id": "valid-minimal-export-manifest",
+      "kind": "export_manifest",
+      "payload": {
+        "bundle_id": "bundle-dev-0001",
+        "artifacts": [
+          "run_manifest.json",
+          "experiment_spec.json",
+          "aggregate_metrics.json",
+          "privacy_probe_summary.json",
+          "limitations_and_failures.json"
+        ],
+        "temp_caches_disposed": true
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "invalid-actor-handles-in-coarse-observation",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "evaluator-only field leaked into observation: actor_handles",
+      "payload": {
+        "observation_id": "obs-bad-0001",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "cell_occupancy_counts": [[1]],
+        "actor_handles": ["sim-actor-1"]
+      }
+    },
+    {
+      "case_id": "invalid-undeclared-raw-frame-in-coarse-policy",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "field not allowed for policy coarse_features: synthetic_grid_frame",
+      "payload": {
+        "observation_id": "obs-bad-0002",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "synthetic_grid_frame": [[1, 0]]
+      }
+    },
+    {
+      "case_id": "invalid-biometric-field-in-observation",
+      "kind": "observation",
+      "policy_tier": "raw_synthetic_baseline",
+      "expected_error_substring": "prohibited field present: face_embedding",
+      "payload": {
+        "observation_id": "obs-bad-0003",
+        "policy_tier": "raw_synthetic_baseline",
+        "capture_tick": 100,
+        "availability_tick": 100,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-raw-v0.1",
+        "face_embedding": [0.1, 0.2]
+      }
+    },
+    {
+      "case_id": "invalid-real-device-id-in-observation",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "prohibited field present: device_id",
+      "payload": {
+        "observation_id": "obs-bad-0004",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "device_id": "/dev/video0"
+      }
+    },
+    {
+      "case_id": "invalid-world-truth-in-export-manifest",
+      "kind": "export_manifest",
+      "expected_error_substring": "artifact not in minimal export allowlist: world_truth.json",
+      "payload": {
+        "bundle_id": "bundle-bad-0001",
+        "artifacts": [
+          "run_manifest.json",
+          "world_truth.json"
+        ],
+        "temp_caches_disposed": true
+      }
+    },
+    {
+      "case_id": "invalid-raw-baseline-in-export-manifest",
+      "kind": "export_manifest",
+      "expected_error_substring": "artifact not in minimal export allowlist: raw_synthetic_baseline_frames.json",
+      "payload": {
+        "bundle_id": "bundle-bad-0002",
+        "artifacts": [
+          "run_manifest.json",
+          "raw_synthetic_baseline_frames.json"
+        ],
+        "temp_caches_disposed": true
+      }
+    },
+    {
+      "case_id": "invalid-undisposed-temp-caches",
+      "kind": "export_manifest",
+      "expected_error_substring": "temp_caches_disposed must be true",
+      "payload": {
+        "bundle_id": "bundle-bad-0003",
+        "artifacts": [
+          "run_manifest.json",
+          "aggregate_metrics.json"
+        ],
+        "temp_caches_disposed": false
+      }
+    }
+  ]
+}

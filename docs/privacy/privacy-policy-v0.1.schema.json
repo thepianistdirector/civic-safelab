@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "contractId": "privacy-threat-model-v0.1",
+  "taskId": "CS-002",
+  "synthetic_only": true,
+  "external_datasets_allowed": false,
+  "lifecycle_stages": [
+    "generation",
+    "observation_rendering",
+    "candidate_inference",
+    "protected_evaluation",
+    "export_and_disposal"
+  ],
+  "adversaries": [
+    "ADV-CURIOUS-RESEARCHER",
+    "ADV-MALICIOUS-CANDIDATE",
+    "ADV-COMPROMISED-ADAPTER",
+    "ADV-ARTIFACT-RECIPIENT",
+    "ADV-OPERATOR-MISCONFIG"
+  ],
+  "probes": [
+    "PROBE-TRUTH-LEAK",
+    "PROBE-RECONSTRUCTION",
+    "PROBE-LINKABILITY",
+    "PROBE-RETENTION-EXPORT"
+  ],
+  "evaluator_only_fields": [
+    "world_truth_id",
+    "partition_role",
+    "generation_explanation",
+    "actor_handles",
+    "confounder_type",
+    "ground_truth_class"
+  ],
+  "prohibited_fields": [
+    "actor_id",
+    "person_id",
+    "identity",
+    "face_embedding",
+    "biometric",
+    "watchlist",
+    "persistent_tracklet_id",
+    "demographic",
+    "intent",
+    "criminality",
+    "suspicion",
+    "threat_score",
+    "dispatch_action",
+    "media_path",
+    "camera_url",
+    "stream_uri",
+    "device_id",
+    "gps_lat",
+    "gps_lon"
+  ],
+  "policies": {
+    "raw_synthetic_baseline": {
+      "allowed_input_fields": [
+        "observation_id",
+        "policy_tier",
+        "capture_tick",
+        "availability_tick",
+        "frame_id",
+        "units",
+        "missing_or_late",
+        "fidelity_profile_id",
+        "synthetic_grid_frame",
+        "synthetic_audio_frame"
+      ],
+      "allow_minimal_export": false,
+      "allow_person_history": false
+    },
+    "coarse_features": {
+      "allowed_input_fields": [
+        "observation_id",
+        "policy_tier",
+        "capture_tick",
+        "availability_tick",
+        "frame_id",
+        "units",
+        "missing_or_late",
+        "fidelity_profile_id",
+        "cell_occupancy_counts",
+        "cell_motion_energy",
+        "acoustic_band_energy",
+        "acoustic_onset_slope"
+      ],
+      "allow_minimal_export": false,
+      "allow_person_history": false
+    },
+    "event_only_fusion": {
+      "allowed_input_fields": [
+        "record_id",
+        "event_class",
+        "start_tick",
+        "end_tick",
+        "tick_duration_seconds",
+        "region",
+        "confidence",
+        "evidence_channel",
+        "abstention_reason",
+        "review_needed"
+      ],
+      "allow_minimal_export": true,
+      "allow_person_history": false
+    }
+  },
+  "minimal_export_allowed_artifacts": [
+    "run_manifest.json",
+    "experiment_spec.json",
+    "aggregate_metrics.json",
+    "event_candidates_redacted.json",
+    "privacy_probe_summary.json",
+    "limitations_and_failures.json"
+  ],
+  "minimal_export_forbidden_artifacts": [
+    "world_truth.json",
+    "confirmation_fixtures.json",
+    "raw_synthetic_baseline_frames.json",
+    "credentials.env"
+  ],
+  "thresholds": {
+    "max_retention_ticks_by_policy": {
+      "value": "UNSET",
+      "rationale_needed": "Requires declared tick duration and event windows from CS-003..CS-006."
+    },
+    "max_retained_bytes_per_window": {
+      "value": "UNSET",
+      "rationale_needed": "Requires measured observation sizes from CS-005 and CS-006."
+    },
+    "max_reconstruction_advantage": {
+      "value": "UNSET",
+      "rationale_needed": "Requires calibrated negative-control variance from CS-010."
+    },
+    "max_linkability_advantage": {
+      "value": "UNSET",
+      "rationale_needed": "Requires calibrated chance baseline across actor densities from CS-010."
+    }
+  }
+}
