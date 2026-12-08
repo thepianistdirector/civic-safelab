@@ -33,6 +33,11 @@ REQUIRED_HEADINGS = (
 )
 
 
+def _is_member(value: Any, allowed: set[str]) -> bool:
+    """Enum membership that fails closed on non-string (including unhashable) values."""
+    return isinstance(value, str) and value in allowed
+
+
 def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]:
     """Validate an event episode or candidate record against the CS-001 contract."""
     errors: list[str] = []
@@ -48,7 +53,7 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
     allowed_partitions = {"development", "selection", "confirmation"}
     record_kind = record.get("record_kind")
 
-    if record_kind not in {"event_episode", "event_candidate"}:
+    if not _is_member(record_kind, {"event_episode", "event_candidate"}):
         errors.append(f"invalid record_kind: {record_kind!r}")
 
     # Check prohibited fields at any nesting depth.
@@ -68,7 +73,7 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
     scan_keys(record)
 
     # Strict allowlists with exact field names: undeclared fields fail closed at the top level and inside region.
-    allowed_fields = schema["allowed_record_fields"].get(record_kind, [])
+    allowed_fields = schema["allowed_record_fields"].get(record_kind, []) if isinstance(record_kind, str) else []
     for key in record:
         if key not in allowed_fields and key.lower() not in prohibited_fields:
             errors.append(f"undeclared field: {key}")
@@ -87,9 +92,9 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
         errors.append("record_id must be a non-empty string")
 
     event_class = record.get("event_class")
-    if event_class in prohibited_labels:
+    if _is_member(event_class, prohibited_labels):
         errors.append(f"prohibited event class: {event_class!r}")
-    elif event_class not in allowed_classes:
+    elif not _is_member(event_class, allowed_classes):
         errors.append(f"unsupported event_class: {event_class!r}")
 
     start_tick = record.get("start_tick")
@@ -128,9 +133,9 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
 
     if event_class == "UNKNOWN":
         reason = record.get("abstention_reason")
-        if reason not in allowed_abstention:
+        if not _is_member(reason, allowed_abstention):
             errors.append(f"UNKNOWN record requires valid abstention_reason, got {reason!r}")
-    elif "abstention_reason" in record and record["abstention_reason"] not in allowed_abstention:
+    elif "abstention_reason" in record and not _is_member(record["abstention_reason"], allowed_abstention):
         errors.append(f"unsupported abstention_reason: {record['abstention_reason']!r}")
 
     if record_kind == "event_candidate":
@@ -146,7 +151,7 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
         for ev_field in ("world_truth_id", "partition_role", "generation_explanation"):
             if not isinstance(record.get(ev_field), str) or not record[ev_field].strip():
                 errors.append(f"event_episode missing evaluator-only field: {ev_field}")
-        if record.get("partition_role") not in allowed_partitions:
+        if not _is_member(record.get("partition_role"), allowed_partitions):
             errors.append(f"invalid partition_role: {record.get('partition_role')!r}")
         handles = record.get("actor_handles")
         if "actor_handles" in record and (
@@ -156,7 +161,7 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
         if "confounder_type" in record:
             if event_class != "NO_EVENT":
                 errors.append("confounder_type is only permitted on NO_EVENT episodes")
-            if record["confounder_type"] not in allowed_confounders:
+            if not _is_member(record["confounder_type"], allowed_confounders):
                 errors.append(f"unsupported confounder_type: {record['confounder_type']!r}")
 
     return errors
@@ -200,7 +205,7 @@ class EventContractTests(unittest.TestCase):
 
     def test_invalid_cases_are_rejected_for_expected_reasons(self) -> None:
         invalid_cases = self.examples["invalid_cases"]
-        self.assertGreaterEqual(len(invalid_cases), 16)
+        self.assertGreaterEqual(len(invalid_cases), 18)
         for case in invalid_cases:
             errors = validate_record(case["record"], self.schema)
             self.assertTrue(errors, f"invalid case {case['case_id']} was unexpectedly accepted")

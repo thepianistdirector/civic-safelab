@@ -464,6 +464,54 @@
           "note": "free text"
         }
       }
+    },
+    {
+      "case_id": "invalid-object-abstention-reason",
+      "description": "A non-string abstention_reason fails closed instead of crashing the validator.",
+      "expected_error_substring": "unsupported abstention_reason",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0017",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false,
+        "abstention_reason": {}
+      }
+    },
+    {
+      "case_id": "invalid-list-abstention-reason-on-unknown",
+      "description": "UNKNOWN with a non-string abstention_reason fails closed.",
+      "expected_error_substring": "UNKNOWN record requires valid abstention_reason",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0018",
+        "event_class": "UNKNOWN",
+        "start_tick": 910,
+        "end_tick": 930,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [10.0, 10.0, 16.0, 16.0],
+          "uncertainty_m": 2.0
+        },
+        "abstention_reason": [
+          "OCCLUSION"
+        ],
+        "confidence": 0.41,
+        "evidence_channel": "event_fusion",
+        "review_needed": true
+      }
     }
   ]
 }
