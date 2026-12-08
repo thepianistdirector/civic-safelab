@@ -68,7 +68,7 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
     seen_ids: set[str] = set()
     seen_issues: set[str] = set()
     repo_url = data["repository"]
-    issue_pattern = re.compile(rf"^{re.escape(repo_url)}/issues/[1-9][0-9]*$")
+    issue_pattern = re.compile(rf"^{re.escape(repo_url)}/issues/[1-9][0-9]*\Z")
 
     for index, quest in enumerate(quests):
         require(isinstance(quest, dict), f"quest {index} must be an object")
@@ -86,7 +86,7 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
             require(isinstance(val, str) and bool(val.strip()), f"{qid} {text_field} must be a non-empty string")
 
         issue_url = quest["github_issue"]
-        require(bool(issue_pattern.match(issue_url)), f"{qid} github_issue {issue_url!r} must match {repo_url}/issues/<n>")
+        require(bool(issue_pattern.fullmatch(issue_url)), f"{qid} github_issue {issue_url!r} must match {repo_url}/issues/<n>")
         require(issue_url not in seen_issues, f"duplicate github_issue URL {issue_url}")
         seen_issues.add(issue_url)
 
@@ -165,6 +165,15 @@ def run_self_checks(data: dict[str, Any], plan: dict[str, Any]) -> None:
         pass
     else:
         raise QuestError("self-check failed: duplicate github_issue was not rejected")
+
+    bad_issue_nl = copy.deepcopy(data)
+    bad_issue_nl["quests"][1]["github_issue"] = bad_issue_nl["quests"][0]["github_issue"] + "\n"
+    try:
+        validate_quests(bad_issue_nl, plan)
+    except QuestError:
+        pass
+    else:
+        raise QuestError("self-check failed: trailing-newline github_issue was not rejected")
 
 
 def main() -> int:
