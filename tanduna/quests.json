@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "project": "civic-safelab",
+  "repository": "https://github.com/thepianistdirector/civic-safelab",
+  "tandunaUrl": "https://tanduna.com/p/civic-safelab",
+  "visionSummary": "12-month goal (Waves 1-8): the open-source proving ground for zero-surveillance public-space hazard sensing with 100% self-contained synthetic worlds, adversarial privacy attacks, bounded search agents, local synthetic replay workbench, and reproducible evidence bundles.",
+  "quests": [
+    {
+      "id": "CS-001",
+      "title": "Define emergencies and benign confounders",
+      "milestone": "W1",
+      "difficulty": "easy",
+      "size": "S",
+      "tier": "Vouched",
+      "good_first_issue": true,
+      "labels": [
+        "quest",
+        "good first issue",
+        "documentation"
+      ],
+      "depends_on": [
+        "CS-F03"
+      ],
+      "objective": "Author the v0.1 fictional-plaza event ontology and benign-confounder contract (docs/benchmarks/plaza-event-contract-v0.1.md plus a documented stdlib-validated machine-readable schema and synthetic examples) defining observable physical hazard episodes, benign confounders, no-event exposure, UNKNOWN/abstention, overlap/matching fields, base-rate assumptions, error-cost categories, and invalid cases without identity or intent labels.",
+      "acceptance_criteria": [
+        "docs/benchmarks/plaza-event-contract-v0.1.md covers all required sections from TASKS.md with zero external datasets or invented numeric thresholds (unresolved thresholds visibly marked UNSET).",
+        "Machine-readable event contract schema and wholly synthetic valid/invalid examples live under docs/benchmarks/ using zero third-party dependencies.",
+        "Automated stdlib tests reject identity/intent labels, malformed intervals, and missing abstention handling while accepting valid synthetic episodes.",
+        "python3 tools/validate_plan.py and python3 tools/validate_quests.py exit 0."
+      ],
+      "scope_paths": [
+        "docs/benchmarks/"
+      ],
+      "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding docs/benchmarks/plaza-event-contract-v0.1.md, machine-readable contract fixtures, and passing stdlib validation tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/4"
+    },
+    {
+      "id": "CS-002",
+      "title": "Write the privacy threat model",
+      "milestone": "W1",
+      "difficulty": "easy",
+      "size": "S",
+      "tier": "Vouched",
+      "good_first_issue": true,
+      "labels": [
+        "quest",
+        "good first issue",
+        "documentation"
+      ],
+      "depends_on": [
+        "CS-001"
+      ],
+      "objective": "Author the v0.1 synthetic privacy threat model (docs/privacy/threat-model-v0.1.md plus machine-readable policy/retention rules under docs/privacy/) specifying allowed features per policy tier, retention ceilings, evaluator-only truth boundaries, export allowlists, and reconstruction/linkability adversary definitions.",
+      "acceptance_criteria": [
+        "docs/privacy/threat-model-v0.1.md defines data minimization, disassociability, retention/disposal, reconstruction resistance, export limitation, and adversary models aligned with ARCHITECTURE.md.",
+        "Machine-readable privacy policy manifest under docs/privacy/ enumerates allowed vs. prohibited fields and retention bounds for raw-synthetic, coarse-feature, and event-only policies.",
+        "Automated stdlib tests verify prohibited fields (actor handles, biometrics, real media paths, truth labels) and undeclared exports fail closed.",
+        "python3 tools/validate_plan.py and python3 tools/validate_quests.py exit 0."
+      ],
+      "scope_paths": [
+        "docs/privacy/"
+      ],
+      "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding docs/privacy/threat-model-v0.1.md, machine-readable privacy policy rules, and passing negative-case contract tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/5"
+    },
+    {
+      "id": "CS-003",
+      "title": "Build a synthetic scenario skeleton",
+      "milestone": "W1",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-001",
+        "CS-002"
+      ],
+      "objective": "Implement the zero-dependency Python synthetic scenario skeleton in src/civic_safelab/ with strict schema allowlists separating evaluator-only WorldTruth from detector-readable SensorObservation, plus a deterministic fictional-plaza fixture under scenarios/ and unit tests proving real media, URLs, device identifiers, and identity/truth fields are rejected.",
+      "acceptance_criteria": [
+        "src/civic_safelab/ implements versioned ScenarioSpec, WorldTruth, SensorObservation, and EventCandidate dataclasses/validators using Python standard library only.",
+        "A tiny deterministic fictional-plaza fixture under scenarios/ replays identically for a fixed seed with known logical event intervals and zero external sensor/network access.",
+        "Negative tests prove real media paths, URLs, device IDs, actor handles, unknown fields, and truth labels injected into observations fail closed.",
+        "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v and plan/quest validators pass in CI."
+      ],
+      "scope_paths": [
+        "src/",
+        "tests/",
+        "scenarios/"
+      ],
+      "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding the stdlib Python scenario skeleton in src/, deterministic fixture in scenarios/, and comprehensive positive/negative unit tests in tests/.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/6"
+    },
+    {
+      "id": "CS-004",
+      "title": "Implement fictional actor motion",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "objective": "Implement reproducible 2D fictional-plaza actor motion and accessibility variation (varying speeds, mobility-aid footprints, pauses, group flows) in src/world/ with isolated component PRNG streams and zero demographic crime priors.",
+      "acceptance_criteria": [
+        "src/world/ generates deterministic 2D trajectories in fictional local metres with explicit frame_id, tick_index, and component seed isolation.",
+        "Accessibility and mobility variations are modeled purely as physical kinematics and geometry with no demographic risk or crime priors.",
+        "Actor handles remain strictly inside evaluator-only WorldTruth and are never emitted to detector-facing outputs.",
+        "Unit tests verify determinism, geometry bounds, obstacle handling, and rejection of prohibited demographic/identity attributes."
+      ],
+      "scope_paths": [
+        "src/world/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding deterministic fictional actor motion generator under src/world/ and corresponding tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/7"
+    },
+    {
+      "id": "CS-005",
+      "title": "Implement synthetic acoustic observations",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "objective": "Implement the trusted synthetic acoustic observation renderer in adapters/acoustics/ modeling physical impulses, benign confounders (dropped objects, vehicles, construction, applause), ambient noise, echoes, quantization, latency, and missingness with explicit FidelityProfile assumptions.",
+      "acceptance_criteria": [
+        "adapters/acoustics/ transforms WorldTruth into SensorObservation acoustic bundles with declared FidelityProfile, capture_tick, availability_tick, and uncertainty fields.",
+        "Includes benign acoustic confounders and preserves uncertainty rather than asserting realistic weapon signatures.",
+        "Emitted observations strip all actor handles, scenario labels, and truth metadata, verified by schema allowlist tests.",
+        "Unit tests cover deterministic generation, echo/noise perturbation, missing/late frames, and negative truth-leakage rejection."
+      ],
+      "scope_paths": [
+        "adapters/acoustics/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding synthetic acoustic renderer under adapters/acoustics/ with FidelityProfile metadata and tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/8"
+    },
+    {
+      "id": "CS-006",
+      "title": "Implement minimal visual features",
+      "milestone": "W2",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-001",
+        "CS-002",
+        "CS-003"
+      ],
+      "objective": "Implement the trusted synthetic visual observation renderer in adapters/vision/ producing both a controlled high-information synthetic raw grid baseline and coarse non-identifying occupancy/motion features with occlusion, noise, quantization, and zero persistent person IDs.",
+      "acceptance_criteria": [
+        "adapters/vision/ produces paired synthetic raw-grid baselines and coarse aggregate occupancy/motion cell features from WorldTruth with explicit occlusion and FidelityProfile.",
+        "Detector-facing outputs contain zero persistent IDs, tracklets, biometric attributes, or truth labels.",
+        "Retained byte and field inventories are measured per observation policy tier.",
+        "Unit tests prove coarse features omit individual handles, occlusion masks work deterministically, and injected truth/ID fields fail closed."
+      ],
+      "scope_paths": [
+        "adapters/vision/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding synthetic visual renderer under adapters/vision/ supporting raw-synthetic and coarse-feature policies with tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/9"
+    },
+    {
+      "id": "CS-007",
+      "title": "Build transparent event detectors",
+      "milestone": "W3",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-004",
+        "CS-005",
+        "CS-006"
+      ],
+      "objective": "Implement transparent, rule-based single-modality event detectors in src/detectors/ operating strictly on SensorObservation inputs for both raw-synthetic and coarse-feature policies, including explicit no-event handling and an UNKNOWN/abstention path.",
+      "acceptance_criteria": [
+        "src/detectors/ implements rule-based acoustic and visual detectors accepting SensorObservation bundles only (no WorldTruth imports or arguments).",
+        "Detectors emit aggregate EventCandidate records with physical event class or UNKNOWN/abstention reason, space-time region, confidence, and evidence provenance.",
+        "Unit tests verify behavior on hazard episodes, benign confounders, no-event exposure, and ambiguous low-signal abstention cases.",
+        "Negative contract test proves detector refuses observations containing prohibited/truth fields."
+      ],
+      "scope_paths": [
+        "src/detectors/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding transparent acoustic/visual rule-based detectors under src/detectors/ and tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/10"
+    },
+    {
+      "id": "CS-008",
+      "title": "Add event-only fusion",
+      "milestone": "W3",
+      "difficulty": "medium",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-004",
+        "CS-005",
+        "CS-006",
+        "CS-007"
+      ],
+      "objective": "Implement stateless/window-bounded event-only multimodal fusion in src/fusion/ that combines acoustic and visual EventCandidate timing and uncertainty without retaining person histories, routing conflicting signals to explicit review-needed / UNKNOWN outcomes.",
+      "acceptance_criteria": [
+        "src/fusion/ fuses acoustic and visual EventCandidate streams using bounded logical-time windows and explicit frame/unit checks without cross-event person tracking.",
+        "Ambiguous or contradictory modality evidence produces explicit review-needed / UNKNOWN candidates with rationale rather than forced guesses.",
+        "Retention tests confirm no rolling person history or raw observation payload is retained after window expiry.",
+        "Unit tests cover concordant multimodal hazards, benign single-modality confounders, and conflicting-signal abstention."
+      ],
+      "scope_paths": [
+        "src/fusion/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding event-only multimodal fusion module under src/fusion/ with retention and conflict tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/11"
+    },
+    {
+      "id": "CS-009",
+      "title": "Report utility and privacy together",
+      "milestone": "W3",
+      "difficulty": "hard",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-004",
+        "CS-005",
+        "CS-006",
+        "CS-008"
+      ],
+      "objective": "Build the protected evaluator and paired 3-policy report CLI in src/reports/ delivering the v0.1 release proof: an end-to-end fictional-plaza comparison of raw-synthetic, coarse-feature, and event-only fusion policies reporting false alarms per simulated hour, misses, latency, localization error, abstention, retained bytes/duration, and base-rate-sensitive precision.",
+      "acceptance_criteria": [
+        "Single CLI command reproduces the paired 3-policy fictional-plaza comparison end to end with zero external datasets and append-only RunResult provenance.",
+        "Reports event recall/misses, false alarms per simulated sensor-hour, base-rate-sensitive precision, latency, localization error, UNKNOWN/review-needed rates, and retained bytes/fields/duration as a vector without collapsing harms into an unapproved scalar.",
+        "Every report statement carries explicit claim-class labels per EXPERIMENTS.md and preserves failed/negative runs.",
+        "End-to-end tests verify deterministic replay, missing/extra candidate invalidation, and prohibition of WorldTruth export in public reports."
+      ],
+      "scope_paths": [
+        "src/reports/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR shipping the v0.1 end-to-end evaluator and paired 3-policy privacy-utility report CLI under src/reports/ with tests.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/12"
+    },
+    {
+      "id": "CS-010",
+      "title": "Test label leakage and privacy attacks",
+      "milestone": "W4",
+      "difficulty": "hard",
+      "size": "M",
+      "tier": "Builder",
+      "good_first_issue": false,
+      "labels": [
+        "quest",
+        "enhancement"
+      ],
+      "depends_on": [
+        "CS-007",
+        "CS-008",
+        "CS-009"
+      ],
+      "objective": "Build the Wave 4 automated privacy attack and leakage verification suite in tests/privacy/ proving detectors cannot read evaluator truth and benchmarking feature-reconstruction and cross-event linkability adversaries with negative controls across all three sensing policies.",
+      "acceptance_criteria": [
+        "tests/privacy/ enforces automated negative contract tests proving detectors cannot access WorldTruth or confirmation partitions.",
+        "Implements registered feature-reconstruction and cross-event linkability probes against raw-synthetic, coarse-feature, and event-only policies alongside calibrated negative controls.",
+        "Reports measured attack success against predeclared boundaries without claiming real-world anonymity.",
+        "Unit tests confirm an intentionally leaky policy fails the privacy gate while compliant policies record bounded probe metrics."
+      ],
+      "scope_paths": [
+        "tests/privacy/"
+      ],
+      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "expected_deliverable": "PR adding automated truth-leakage, reconstruction, and linkability attack suite under tests/privacy/.",
+      "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/13"
+    }
+  ]
+}

@@ -1,17 +1,50 @@
 # Contributing to Civic Safelab
 
-Read [README.md](README.md), [STATUS.md](STATUS.md), the relevant [task](TASKS.md), [architecture](ARCHITECTURE.md) and [experiment contract](EXPERIMENTS.md). Project artifacts are in English. Lucas Santana is the maintainer and decides scope and source integration.
+Welcome! Civic Safelab is an open-source, 100% synthetic research platform for measuring the privacy–utility tradeoffs of aggregate public-space hazard sensing. Start by reading [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [STATUS.md](STATUS.md), and [ARCHITECTURE.md](ARCHITECTURE.md). All code, docs, issues, and commits are written in English. Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)) is the project owner.
 
-Choose one bounded task whose prerequisites are accepted. Before implementation, agree the actual base branch/commit, owned files, acceptance evidence, available commands and resource/permission limits. One primary owner handles a coherent change. Preserve other contributors' files and avoid speculative shared infrastructure.
+## 1. Pick a quest
 
-The repository has one runnable foundation check: `python3 tools/validate_plan.py` validates the documentation task graph and local links using the Python standard library. It is not a simulator, detector, scientific evaluator or product runtime. The first implementation task creates the simulation skeleton and documents its setup/test commands; until then, there is no simulation to install or run. Referenced engines are candidates; do not install dependencies, download model weights or datasets, or start paid experiments without the corresponding task authority and exact dependency/data review.
+You can contribute either through **[Tanduna](https://tanduna.com/p/civic-safelab)** or directly via a **GitHub pull request**:
 
-Single-account local work is limited to reviewed built-ins and development fixtures. Do not execute untrusted candidate/agent code or protected-confirmation cases until the architecture's enforced filesystem, credential, device, network and resource-isolation gate has passed.
+- Browse the machine-readable quest catalog in [tanduna/quests.json](tanduna/quests.json) or open GitHub issues labeled `quest`.
+- New to the repo? Look for issues also labeled `good first issue` (starting with `CS-001` and `CS-002` in Wave 1).
+- Check the quest's `depends_on` list and [STATUS.md](STATUS.md) to make sure its prerequisites are satisfied before starting.
+- Keep each PR focused on one bounded quest and its declared `scope_paths`. Preserve unrelated files and avoid speculative abstractions.
 
-A contribution should contain a focused change, why it addresses the task, actual checks and failures, reproduction inputs, source/license notices and honest limitations. Unit checks prove local behavior; benchmark agreement and independent scientific interpretation require their own evidence. Never weaken a metric, tolerance, holdout or privacy boundary to make a result pass.
+## 2. Develop test-first with minimal dependencies
 
-Synthetic people and sensors only. No real camera/microphone ingestion, face recognition, biometric templates, identity search, cross-camera person tracking, protected-trait inference, predictive policing, crime-risk scores or profiling of protests. Define physical events instead of vague strange behavior. No automated police dispatch or enforcement. Synthetic privacy tests support scoped claims only, never a guarantee of anonymity in reality.
+- **Zero external datasets and minimal dependencies:** Civic Safelab uses 100% self-contained synthetic scenarios and prefers the Python 3.12+ standard library. Do not add external datasets, third-party benchmarks, model weights, or unreviewed dependencies.
+- **Write a failing check or test first:** Prove the defect or missing capability fails before your change and passes after. Include at least one negative/invalid case (e.g., prohibited identity field, truth leakage, malformed interval, or real media path rejection).
+- **Run repository validators:**
+  ```bash
+  python3 tools/validate_plan.py
+  python3 tools/validate_quests.py
+  ```
+  Once `tests/` exists, run:
+  ```bash
+  PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
+  ```
+- Every PR runs these checks automatically in GitHub Actions CI (`ubuntu-latest`).
 
-Use ordinary GitHub changes for code and documentation, and the [Tanduna project](https://tanduna.com/p/civic-safelab) for project discussion and task coordination. Submitting a contribution does not authorize automatic merge, release, deployment or real-world action. Do not post sensitive vulnerabilities, personal data or credentials publicly; contact the maintainer through an appropriate private route if needed.
+## 3. Respect the structural privacy & safety boundaries
 
-Contributions of original material must be compatible with [AGPL-3.0-only](LICENSE). Keep third-party licensing and attribution intact. Cite research precisely and avoid copying paper text or datasets into the repository without the applicable rights.
+Every contribution must uphold these non-negotiable invariants:
+
+- **Synthetic people, worlds, and sensors only.** No real camera/microphone ingestion, media loaders, URLs/streams, geographic coordinates, face recognition, biometric templates, identity search, persistent tracklets, protected-trait inference, predictive policing, crime-risk scores, protest profiling, or automated dispatch.
+- **Truth isolation.** Detector-facing observations must never contain `WorldTruth`, actor handles, scenario labels, or confirmation partition data.
+- **Honest scientific reporting.** Follow the claim classes in [EXPERIMENTS.md](EXPERIMENTS.md). Unresolved numeric thresholds stay `UNSET` until justified and reviewed. Never weaken a metric, tolerance, holdout, or privacy guard to make a check pass.
+- **Isolation gate before untrusted code.** Local single-account runs cover reviewed built-ins on development fixtures only; untrusted agent code and confirmation partitions require the Wave 4 / Wave 6 isolation gate.
+
+## 4. Open a focused PR
+
+In your PR description, include:
+
+1. Which quest/issue (`CS-XXX`) you are addressing and why.
+2. Exact commands run and observed before/after output (never fabricate or imply unrun checks).
+3. Known limitations, `UNSET` decisions, and explicit out-of-scope items.
+
+Submitting a PR does not authorize automatic merge, release, deployment, or real-world action. Do not post sensitive vulnerabilities, personal data, or credentials publicly.
+
+## License
+
+Contributions of original material must be compatible with **[AGPL-3.0-only](LICENSE)**. Keep any third-party attribution intact and never copy paper text or external datasets into the repository.
