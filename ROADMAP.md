@@ -1,6 +1,6 @@
 # Civic Safelab roadmap
 
-Wave 0 is **DONE**: its three architecture-foundation tasks were accepted by the authorized root after independent review and reproduced checks. All 24 original scientific/build tasks remain **PLANNED** across Waves 1–8. The programme now contains nine waves and 27 tasks; no scientific result or runtime is claimed.
+Wave 0 is **DONE**: its three architecture-foundation tasks were accepted by the authorized root after independent review and reproduced checks. Wave 1 task `CS-001` is **DONE** (`docs/benchmarks/plaza-event-contract-v0.1.md`); tasks `CS-002`–`CS-024` remain **PLANNED** across Waves 1–8. The programme contains nine waves and 27 tasks; no simulator runtime or scientific result is claimed yet.
 
 ## 12-month vision: the zero-surveillance proving ground
 

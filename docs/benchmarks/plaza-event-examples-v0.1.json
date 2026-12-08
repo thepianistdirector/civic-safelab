@@ -248,6 +248,83 @@
         "evidence_channel": "acoustic_coarse",
         "camera_url": "rtsp://example.invalid/live"
       }
+    },
+    {
+      "case_id": "invalid-inverted-geometry-bounds",
+      "expected_error_substring": "region.bounds_m must satisfy x_max > x_min and y_max > y_min",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0007",
+        "event_class": "FALL",
+        "start_tick": 90,
+        "end_tick": 100,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [5.0, 2.0, 3.0, 4.0]
+        },
+        "confidence": 0.6,
+        "evidence_channel": "visual_coarse"
+      }
+    },
+    {
+      "case_id": "invalid-confidence-out-of-range",
+      "expected_error_substring": "event_candidate.confidence must be in [0.0, 1.0]",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0008",
+        "event_class": "COLLISION",
+        "start_tick": 100,
+        "end_tick": 110,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 4.0, 4.0]
+        },
+        "confidence": 1.5,
+        "evidence_channel": "event_fusion"
+      }
+    },
+    {
+      "case_id": "invalid-negative-start-tick",
+      "expected_error_substring": "start_tick must be a non-negative integer",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0009",
+        "event_class": "FALL",
+        "start_tick": -5,
+        "end_tick": 10,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 4.0, 4.0]
+        },
+        "confidence": 0.7,
+        "evidence_channel": "visual_coarse"
+      }
+    },
+    {
+      "case_id": "invalid-mixed-case-truth-leak",
+      "expected_error_substring": "evaluator-only field leaked into candidate: World_Truth_ID",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0010",
+        "event_class": "FALL",
+        "start_tick": 120,
+        "end_tick": 130,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [1.0, 1.0, 4.0, 4.0]
+        },
+        "confidence": 0.7,
+        "evidence_channel": "visual_coarse",
+        "World_Truth_ID": "wt-mixed-case-leak"
+      }
     }
   ]
 }

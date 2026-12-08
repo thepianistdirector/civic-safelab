@@ -39,11 +39,13 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
     if not isinstance(record, dict):
         return ["record must be a JSON object"]
 
-    prohibited_fields = set(schema["prohibited_fields"])
+    prohibited_fields = {f.lower() for f in schema["prohibited_fields"]}
     prohibited_labels = set(schema["prohibited_label_categories"])
-    evaluator_only_fields = set(schema["evaluator_only_fields"])
+    evaluator_only_fields = {f.lower() for f in schema["evaluator_only_fields"]}
     allowed_classes = set(schema["allowed_event_classes"])
     allowed_abstention = set(schema["allowed_abstention_reasons"])
+    allowed_confounders = set(schema["allowed_confounder_types"])
+    allowed_partitions = {"development", "selection", "confirmation"}
     record_kind = record.get("record_kind")
 
     if record_kind not in {"event_episode", "event_candidate"}:
@@ -56,7 +58,7 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
                 key_lower = key.lower()
                 if key_lower in prohibited_fields:
                     errors.append(f"prohibited field present: {prefix}{key}")
-                if record_kind == "event_candidate" and key in evaluator_only_fields:
+                if record_kind == "event_candidate" and key_lower in evaluator_only_fields:
                     errors.append(f"evaluator-only field leaked into candidate: {prefix}{key}")
                 scan_keys(value, f"{prefix}{key}.")
         elif isinstance(obj, list):
@@ -122,6 +124,13 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
         for ev_field in ("world_truth_id", "partition_role", "generation_explanation"):
             if not isinstance(record.get(ev_field), str) or not record[ev_field].strip():
                 errors.append(f"event_episode missing evaluator-only field: {ev_field}")
+        if record.get("partition_role") not in allowed_partitions:
+            errors.append(f"invalid partition_role: {record.get('partition_role')!r}")
+        if "confounder_type" in record:
+            if event_class != "NO_EVENT":
+                errors.append("confounder_type is only permitted on NO_EVENT episodes")
+            if record["confounder_type"] not in allowed_confounders:
+                errors.append(f"unsupported confounder_type: {record['confounder_type']!r}")
 
     return errors
 
@@ -164,7 +173,7 @@ class EventContractTests(unittest.TestCase):
 
     def test_invalid_cases_are_rejected_for_expected_reasons(self) -> None:
         invalid_cases = self.examples["invalid_cases"]
-        self.assertGreaterEqual(len(invalid_cases), 6)
+        self.assertGreaterEqual(len(invalid_cases), 10)
         for case in invalid_cases:
             errors = validate_record(case["record"], self.schema)
             self.assertTrue(errors, f"invalid case {case['case_id']} was unexpectedly accepted")
