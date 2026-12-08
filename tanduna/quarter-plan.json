@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 1,
+  "quarter": "Q1 · Dec 2026–Feb 2027",
+  "note": "Target 6-wave grouping for the Tanduna re-plan. CS-002 and CS-003 are already published (plan tpub_7a6b416708aca99a188f524f1104ad2b); every other quest is new work saved in Tanduna and not yet published. Apply in one step when re-plan ships.",
+  "waves": [
+    {
+      "name": "Wave 1 · Dec 8–21: A repeatable plaza anyone can run",
+      "start": "2026-12-08",
+      "end": "2026-12-21",
+      "quests": [
+        {
+          "taskId": "tsk_f03ed403671c6b057d0acd89a699d098",
+          "title": "CS-002: Write the privacy threat model",
+          "published": true,
+          "dependsOn": []
+        },
+        {
+          "taskId": "tsk_817567a6c7ef5047ddf27843f4770052",
+          "title": "CS-003: Build a synthetic scenario skeleton",
+          "published": true,
+          "dependsOn": [
+            "tsk_f03ed403671c6b057d0acd89a699d098"
+          ]
+        },
+        {
+          "taskId": "tsk_005411145b460a83a5fe0ac606d3bc6c",
+          "title": "CS-003.7: Checking that detectors never read the answer key",
+          "published": false,
+          "dependsOn": [
+            "tsk_817567a6c7ef5047ddf27843f4770052"
+          ]
+        },
+        {
+          "taskId": "tsk_ae8887912ef8393505871d8dce881c1d",
+          "title": "CS-004.1: Simple walkers that follow a route",
+          "published": false,
+          "dependsOn": [
+            "tsk_817567a6c7ef5047ddf27843f4770052"
+          ]
+        },
+        {
+          "taskId": "tsk_99375e2bcfef9dbb1937aa2ff605b97a",
+          "title": "CS-004.2: Different ways of moving (wheelchairs, canes, strollers)",
+          "published": false,
+          "dependsOn": [
+            "tsk_ae8887912ef8393505871d8dce881c1d"
+          ]
+        },
+        {
+          "taskId": "tsk_27ab89216d6f09ac2808ae20558776a7",
+          "title": "CS-004.3: Small groups that walk and pause together",
+          "published": false,
+          "dependsOn": [
+            "tsk_ae8887912ef8393505871d8dce881c1d"
+          ]
+        },
+        {
+          "taskId": "tsk_92ab464d54bad42b83c27a6c5d82dbd7",
+          "title": "CS-004.4: Walking around obstacles and each other",
+          "published": false,
+          "dependsOn": [
+            "tsk_ae8887912ef8393505871d8dce881c1d"
+          ]
+        },
+        {
+          "taskId": "tsk_a85592e3ae80777f722a38d23e3d02be",
+          "title": "CS-004.5: Scripted falls with a hidden answer key",
+          "published": false,
+          "dependsOn": [
+            "tsk_ae8887912ef8393505871d8dce881c1d",
+            "tsk_817567a6c7ef5047ddf27843f4770052"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wave 2 · Dec 22–Jan 4: People move and emergencies happen",
+      "start": "2026-12-22",
+      "end": "2027-01-04",
+      "quests": [
+        {
+          "taskId": "tsk_1a4d5cdaa9aa1ec6d432203d9e0b343d",
+          "title": "CS-004.6: Scripted collisions",
+          "published": false,
+          "dependsOn": [
+            "tsk_92ab464d54bad42b83c27a6c5d82dbd7",
+            "tsk_a85592e3ae80777f722a38d23e3d02be"
+          ]
+        },
+        {
+          "taskId": "tsk_8a95c7e094094af15ebb5915fb51dd82",
+          "title": "CS-004.7: Crowds that slowly get dangerously tight",
+          "published": false,
+          "dependsOn": [
+            "tsk_27ab89216d6f09ac2808ae20558776a7",
+            "tsk_92ab464d54bad42b83c27a6c5d82dbd7",
+            "tsk_a85592e3ae80777f722a38d23e3d02be"
+          ]
+        },
+        {
+          "taskId": "tsk_5f31f9d52d4bcd041e0cec95bb035efc",
+          "title": "CS-004.8: Harmless look-alikes that should not raise alarms",
+          "published": false,
+          "dependsOn": [
+            "tsk_a85592e3ae80777f722a38d23e3d02be",
+            "tsk_1a4d5cdaa9aa1ec6d432203d9e0b343d",
+            "tsk_8a95c7e094094af15ebb5915fb51dd82"
+          ]
+        },
+        {
+          "taskId": "tsk_f4aa0eb60699fe05e3c33235c2e2d465",
+          "title": "CS-005.1: What a sudden sound looks like, as numbers",
+          "published": false,
+          "dependsOn": [
+            "tsk_a85592e3ae80777f722a38d23e3d02be",
+            "tsk_1a4d5cdaa9aa1ec6d432203d9e0b343d"
+          ]
+        },
+        {
+          "taskId": "tsk_48e0ee8b354f976a46ee91201238f13b",
+          "title": "CS-005.2: Sound gets quieter and later with distance",
+          "published": false,
+          "dependsOn": [
+            "tsk_f4aa0eb60699fe05e3c33235c2e2d465"
+          ]
+        },
+        {
+          "taskId": "tsk_8b589ffe2b6fae8c40e3f71a5634209e",
+          "title": "CS-005.3: Echoes and background hum",
+          "published": false,
+          "dependsOn": [
+            "tsk_48e0ee8b354f976a46ee91201238f13b"
+          ]
+        },
+        {
+          "taskId": "tsk_418e5d1f1252a3cbdd76ea46d94860d9",
+          "title": "CS-006.1: The high-detail comparison view",
+          "published": false,
+          "dependsOn": [
+            "tsk_ae8887912ef8393505871d8dce881c1d"
+          ]
+        },
+        {
+          "taskId": "tsk_b964d2979178402ab9ebd5a515a9e9e5",
+          "title": "CS-006.2: What a sensor cannot see behind things",
+          "published": false,
+          "dependsOn": [
+            "tsk_418e5d1f1252a3cbdd76ea46d94860d9"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wave 3 · Jan 5–18: Microphones and cameras that cannot identify",
+      "start": "2027-01-05",
+      "end": "2027-01-18",
+      "quests": [
+        {
+          "taskId": "tsk_232c97b389d5eeed88744a0bbcb54109",
+          "title": "CS-005.4: Harmless bangs: dropped crates and weather",
+          "published": false,
+          "dependsOn": [
+            "tsk_f4aa0eb60699fe05e3c33235c2e2d465",
+            "tsk_5f31f9d52d4bcd041e0cec95bb035efc"
+          ]
+        },
+        {
+          "taskId": "tsk_80208d3f0c341915938d9c1f2c2c9835",
+          "title": "CS-005.5: What a listening post is allowed to report",
+          "published": false,
+          "dependsOn": [
+            "tsk_8b589ffe2b6fae8c40e3f71a5634209e"
+          ]
+        },
+        {
+          "taskId": "tsk_1590744b633adfbe2f8caf7cae726ed8",
+          "title": "CS-005.6: Sensors that miss readings or report late",
+          "published": false,
+          "dependsOn": [
+            "tsk_80208d3f0c341915938d9c1f2c2c9835"
+          ]
+        },
+        {
+          "taskId": "tsk_5369948f84e4cc3d2d61c32c58b2d61d",
+          "title": "CS-006.3: Counting people in big squares, not seeing them",
+          "published": false,
+          "dependsOn": [
+            "tsk_b964d2979178402ab9ebd5a515a9e9e5"
+          ]
+        },
+        {
+          "taskId": "tsk_649728c5a86b332b3d115166d962af42",
+          "title": "CS-006.4: How much movement, not who moved",
+          "published": false,
+          "dependsOn": [
+            "tsk_5369948f84e4cc3d2d61c32c58b2d61d"
+          ]
+        },
+        {
+          "taskId": "tsk_4ceef80ca1a8519b3868a11f8d27c39d",
+          "title": "CS-006.5: Counting what each sensing level keeps",
+          "published": false,
+          "dependsOn": [
+            "tsk_80208d3f0c341915938d9c1f2c2c9835",
+            "tsk_5369948f84e4cc3d2d61c32c58b2d61d",
+            "tsk_649728c5a86b332b3d115166d962af42"
+          ]
+        },
+        {
+          "taskId": "tsk_9bc34519c5b21525bce18c4d9f0f280f",
+          "title": "CS-006.6: A guard that stops the answer key leaking to sensors",
+          "published": false,
+          "dependsOn": [
+            "tsk_418e5d1f1252a3cbdd76ea46d94860d9",
+            "tsk_80208d3f0c341915938d9c1f2c2c9835",
+            "tsk_1590744b633adfbe2f8caf7cae726ed8",
+            "tsk_5369948f84e4cc3d2d61c32c58b2d61d",
+            "tsk_649728c5a86b332b3d115166d962af42"
+          ]
+        },
+        {
+          "taskId": "tsk_c36772ec39fc5686273dbf304a325da9",
+          "title": "CS-007.1: A common shape for detectors and their settings",
+          "published": false,
+          "dependsOn": [
+            "tsk_9bc34519c5b21525bce18c4d9f0f280f"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wave 4 · Jan 19–Feb 1: The first detectors",
+      "start": "2027-01-19",
+      "end": "2027-02-01",
+      "quests": [
+        {
+          "taskId": "tsk_2f784bd09c3f579620dfbabab6ca8332",
+          "title": "CS-007.2: A detector for sudden loud impacts",
+          "published": false,
+          "dependsOn": [
+            "tsk_c36772ec39fc5686273dbf304a325da9",
+            "tsk_80208d3f0c341915938d9c1f2c2c9835"
+          ]
+        },
+        {
+          "taskId": "tsk_20b9ea16b0ca5dae26396dec7fe7ca68",
+          "title": "CS-007.3: A detector for someone falling",
+          "published": false,
+          "dependsOn": [
+            "tsk_c36772ec39fc5686273dbf304a325da9",
+            "tsk_5369948f84e4cc3d2d61c32c58b2d61d",
+            "tsk_649728c5a86b332b3d115166d962af42"
+          ]
+        },
+        {
+          "taskId": "tsk_6e03db5ebd6479cae5449841d76dd48e",
+          "title": "CS-007.4: A detector for crowds getting too tight",
+          "published": false,
+          "dependsOn": [
+            "tsk_c36772ec39fc5686273dbf304a325da9",
+            "tsk_5369948f84e4cc3d2d61c32c58b2d61d",
+            "tsk_649728c5a86b332b3d115166d962af42"
+          ]
+        },
+        {
+          "taskId": "tsk_aefabb61e2dc287dfd75e1399c524865",
+          "title": "CS-007.5: A detector for collisions",
+          "published": false,
+          "dependsOn": [
+            "tsk_c36772ec39fc5686273dbf304a325da9",
+            "tsk_2f784bd09c3f579620dfbabab6ca8332",
+            "tsk_649728c5a86b332b3d115166d962af42"
+          ]
+        },
+        {
+          "taskId": "tsk_50484bffafaacb78f6cabded0a061eaf",
+          "title": "CS-007.6: Saying \"I don't know\" honestly",
+          "published": false,
+          "dependsOn": [
+            "tsk_20b9ea16b0ca5dae26396dec7fe7ca68",
+            "tsk_6e03db5ebd6479cae5449841d76dd48e",
+            "tsk_aefabb61e2dc287dfd75e1399c524865",
+            "tsk_1590744b633adfbe2f8caf7cae726ed8"
+          ]
+        },
+        {
+          "taskId": "tsk_ab2e7affc307b02802529c56b69002b4",
+          "title": "CS-008.1: Combining sound and sight using events only",
+          "published": false,
+          "dependsOn": [
+            "tsk_2f784bd09c3f579620dfbabab6ca8332",
+            "tsk_20b9ea16b0ca5dae26396dec7fe7ca68",
+            "tsk_6e03db5ebd6479cae5449841d76dd48e",
+            "tsk_aefabb61e2dc287dfd75e1399c524865",
+            "tsk_50484bffafaacb78f6cabded0a061eaf"
+          ]
+        },
+        {
+          "taskId": "tsk_caa505ebaca2bccaf7ce1615c68e9eca",
+          "title": "CS-008.2: When sound and sight disagree",
+          "published": false,
+          "dependsOn": [
+            "tsk_ab2e7affc307b02802529c56b69002b4"
+          ]
+        },
+        {
+          "taskId": "tsk_d231e6d62d2c0a9d0f4782ce11973240",
+          "title": "CS-009.1: Matching alerts to what really happened",
+          "published": false,
+          "dependsOn": [
+            "tsk_ab2e7affc307b02802529c56b69002b4",
+            "tsk_5f31f9d52d4bcd041e0cec95bb035efc"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wave 5 · Feb 2–15: Scoring alerts honestly",
+      "start": "2027-02-02",
+      "end": "2027-02-15",
+      "quests": [
+        {
+          "taskId": "tsk_ee06600965ddd5fd05ff6eef5aa8a1df",
+          "title": "CS-009.2: Counting misses, false alarms and delays",
+          "published": false,
+          "dependsOn": [
+            "tsk_d231e6d62d2c0a9d0f4782ce11973240"
+          ]
+        },
+        {
+          "taskId": "tsk_d41d1bac5e35b912b68b3ca60929a0c3",
+          "title": "CS-009.3: Measuring the privacy cost of each design",
+          "published": false,
+          "dependsOn": [
+            "tsk_4ceef80ca1a8519b3868a11f8d27c39d",
+            "tsk_d231e6d62d2c0a9d0f4782ce11973240"
+          ]
+        },
+        {
+          "taskId": "tsk_c2171e51a859cce3309f7635213c46fa",
+          "title": "CS-009.9: Results broken down by weather, blind spots and crowd density",
+          "published": false,
+          "dependsOn": [
+            "tsk_ee06600965ddd5fd05ff6eef5aa8a1df",
+            "tsk_5f31f9d52d4bcd041e0cec95bb035efc"
+          ]
+        },
+        {
+          "taskId": "tsk_a7a650f2fb90ad28eaa1e86577bfb0f8",
+          "title": "CS-009.10: Can someone link two alerts to the same person?",
+          "published": false,
+          "dependsOn": [
+            "tsk_ab2e7affc307b02802529c56b69002b4",
+            "tsk_d41d1bac5e35b912b68b3ca60929a0c3"
+          ]
+        },
+        {
+          "taskId": "tsk_b47b1855e7ab3e1c6d72b0a2bbdaca1a",
+          "title": "CS-008.3: Plug in your own sensing design",
+          "published": false,
+          "dependsOn": [
+            "tsk_ab2e7affc307b02802529c56b69002b4",
+            "tsk_c36772ec39fc5686273dbf304a325da9",
+            "tsk_817567a6c7ef5047ddf27843f4770052"
+          ]
+        },
+        {
+          "taskId": "tsk_063bc9ff0e443b0e0e5ee2dd149f95cc",
+          "title": "CS-009.11: A text timeline to inspect every miss and false alarm",
+          "published": false,
+          "dependsOn": [
+            "tsk_d231e6d62d2c0a9d0f4782ce11973240"
+          ]
+        },
+        {
+          "taskId": "tsk_80e040a0ed13c657f6e8d60431c38025",
+          "title": "CS-009.4: Running the three designs on the same plazas",
+          "published": false,
+          "dependsOn": [
+            "tsk_817567a6c7ef5047ddf27843f4770052",
+            "tsk_caa505ebaca2bccaf7ce1615c68e9eca",
+            "tsk_ee06600965ddd5fd05ff6eef5aa8a1df",
+            "tsk_d41d1bac5e35b912b68b3ca60929a0c3",
+            "tsk_99375e2bcfef9dbb1937aa2ff605b97a",
+            "tsk_232c97b389d5eeed88744a0bbcb54109"
+          ]
+        },
+        {
+          "taskId": "tsk_e7f2f8542d5e430b48d0f03c91992fac",
+          "title": "CS-009.5: A report that labels every claim honestly",
+          "published": false,
+          "dependsOn": [
+            "tsk_80e040a0ed13c657f6e8d60431c38025"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wave 6 · Feb 16–Mar 1: The first full comparison (v0.1)",
+      "start": "2027-02-16",
+      "end": "2027-03-01",
+      "quests": [
+        {
+          "taskId": "tsk_0894ca454316c8981dcac6ed08620696",
+          "title": "CS-009.6: Keeping failed and disappointing runs",
+          "published": false,
+          "dependsOn": [
+            "tsk_817567a6c7ef5047ddf27843f4770052",
+            "tsk_e7f2f8542d5e430b48d0f03c91992fac"
+          ]
+        },
+        {
+          "taskId": "tsk_34feeb9d43e79e002ec4803742cef309",
+          "title": "CS-009.7: Proving the whole run repeats exactly",
+          "published": false,
+          "dependsOn": [
+            "tsk_0894ca454316c8981dcac6ed08620696"
+          ]
+        },
+        {
+          "taskId": "tsk_e750a53af940d0ff561489fc238277bf",
+          "title": "CS-009.8: A guide to reproduce v0.1 from scratch",
+          "published": false,
+          "dependsOn": [
+            "tsk_34feeb9d43e79e002ec4803742cef309"
+          ]
+        },
+        {
+          "taskId": "tsk_fd0718f322d9ee1db3589afb11f9b996",
+          "title": "CS-009.12: Planted leaks prove the guards catch cheating",
+          "published": false,
+          "dependsOn": [
+            "tsk_9bc34519c5b21525bce18c4d9f0f280f",
+            "tsk_d41d1bac5e35b912b68b3ca60929a0c3",
+            "tsk_005411145b460a83a5fe0ac606d3bc6c"
+          ]
+        },
+        {
+          "taskId": "tsk_8f241bbf0c6a48ebca0744228b195823",
+          "title": "CS-009.13: A one-page plain-language summary of each run",
+          "published": false,
+          "dependsOn": [
+            "tsk_e7f2f8542d5e430b48d0f03c91992fac"
+          ]
+        },
+        {
+          "taskId": "tsk_c6c2fc1200a2bde591aefc3578cb2ec9",
+          "title": "CS-009.14: Comparing two runs side by side",
+          "published": false,
+          "dependsOn": [
+            "tsk_e7f2f8542d5e430b48d0f03c91992fac",
+            "tsk_817567a6c7ef5047ddf27843f4770052"
+          ]
+        },
+        {
+          "taskId": "tsk_e3b11479bccd881363a058e543917fdf",
+          "title": "CS-010.1: A second made-up space: a narrow corridor",
+          "published": false,
+          "dependsOn": [
+            "tsk_817567a6c7ef5047ddf27843f4770052",
+            "tsk_80e040a0ed13c657f6e8d60431c38025"
+          ]
+        }
+      ]
+    }
+  ]
+}
