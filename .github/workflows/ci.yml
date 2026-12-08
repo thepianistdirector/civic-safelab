@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate review model allowlist
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path(".github/review-models.json").read_text(encoding="utf-8"))
+          assert data.get("schemaVersion") == 1, "expected schemaVersion == 1"
+          models = data.get("models")
+          assert isinstance(models, dict) and models, "expected non-empty models map"
+          for model_id, family in models.items():
+              assert isinstance(model_id, str) and model_id.strip(), f"bad model id: {model_id!r}"
+              assert family in {"anthropic", "openai", "google"}, f"unexpected family: {family!r}"
+          print(f"OK: {len(models)} review models configured across {len(set(models.values()))} families.")
+          PY
+
+      - name: Validate documentation plan
+        run: python3 tools/validate_plan.py
+
+      - name: Validate Tanduna quests (if present)
+        run: |
+          if [ -f tools/validate_quests.py ]; then
+            python3 tools/validate_quests.py
+          else
+            echo "SKIP: tools/validate_quests.py not present yet"
+          fi
+
+      - name: Run unit test suite (if present)
+        run: |
+          if [ -d tests ]; then
+            PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
+          else
+            echo "SKIP: tests/ directory not present yet"
+          fi
