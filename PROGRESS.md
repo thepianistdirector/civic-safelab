@@ -9,12 +9,15 @@ Last updated: 2026-12-08.
 - **License detection verified:** GitHub API detects `AGPL-3.0` on `LICENSE` verbatim (no edits needed).
 - **T1 (`PR #3`, merged `2aa3268`):** Added GitHub Actions CI workflow (`.github/workflows/ci.yml` on `ubuntu-latest`) and `.github/review-models.json`.
 - **T2 (`PR #14`, merged `49c75b6`):** Contributor-readiness & ambitious 12-month vision package (`AGENTS.md`, `ROADMAP.md`, `README.md`, `CONTRIBUTING.md`, `PROGRESS.md`, `BLOCKERS.md`, 10 Tanduna quests in `tanduna/quests.json` linked to GitHub issues #4–#13, and `tools/validate_quests.py`).
-- **Wave 1 — `CS-001` (`PR #15`):** Fictional-plaza event & benign-confounder contract (`docs/benchmarks/plaza-event-contract-v0.1.md`, schema, valid/invalid synthetic fixtures, and stdlib contract tests in `tests/test_event_contract.py`). All unresolved thresholds remain visibly `UNSET`.
+- **Wave 1 — `CS-001` (`PR #15`, merged `f32963a`):** Fictional-plaza event & benign-confounder contract (`docs/benchmarks/plaza-event-contract-v0.1.md`, schema with strict field/type allowlists, valid/invalid synthetic fixtures, and stdlib contract tests in `tests/test_event_contract.py`), including an observable acoustic-impulse envelope and a per-output-stream exposure clock. All unresolved thresholds remain visibly `UNSET`. Reviewed by Opus 5.5 (R1) and GPT-6.2 Astra (R1–R4); Gemini 4 Neon reviews it after its quota resets.
+- **Tanduna page (2026-12-08):** Project story (vision, quarterly roadmap, status, how to contribute) saved on `tanduna.com/p/civic-safelab`; quests `CS-002`–`CS-010` saved as task drafts with acceptance criteria, scope paths, commands and verification requirements, awaiting maintainer publication.
 
-## In progress
+## Paused (owner scope rule, 2026-12-08)
 
-- **Wave 1 — `CS-002`:** Privacy threat model (`docs/privacy/threat-model-v0.1.md`, machine-readable policy/retention manifest, and negative-case tests).
-- **Community PR #1 (`adamholter`):** "Detect owned-scope drift and fail cleanly on unreadable plan inputs" — queued for cross-family review.
+The owner limited this phase to the roadmap, the Tanduna page and one initial task (`CS-001`). No further tasks start until he says so.
+
+- **`CS-002`:** open for contributors as quest issue #5. A reference draft lives on branch `task/T4-cs002-privacy-threat-model` (closed PR #16).
+- **Community PR #1 (`adamholter`):** plan-validator hardening; applies cleanly to `main`, awaiting the owner's go-ahead for review and merge.
 
 ## Next up (Wave 1 — v0.1 critical path)
 

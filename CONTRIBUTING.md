@@ -4,10 +4,10 @@ Welcome! Civic Safelab is an open-source, 100% synthetic research platform for m
 
 ## 1. Pick a quest
 
-You can contribute either through **[Tanduna](https://tanduna.com/p/civic-safelab)** (direct quest sync pending launch; use GitHub `quest` issues directly meanwhile) or directly via a **GitHub pull request**:
+You can contribute either through **[Tanduna](https://tanduna.com/p/civic-safelab)** (quests `CS-002`–`CS-010` are saved there as tasks awaiting maintainer publication; use GitHub `quest` issues meanwhile) or directly via a **GitHub pull request**:
 
 - Browse the machine-readable quest catalog in [tanduna/quests.json](tanduna/quests.json) or open GitHub issues labeled `quest`.
-- New to the repo? Look for issues also labeled `good first issue` (starting with `CS-001` and `CS-002` in Wave 1).
+- New to the repo? Look for issues also labeled `good first issue` (start with `CS-002` in Wave 1; `CS-001` is done).
 - Check the quest's `depends_on` list and [STATUS.md](STATUS.md) to make sure its prerequisites are satisfied before starting.
 - Keep each PR focused on one bounded quest and its declared `scope_paths`. Preserve unrelated files and avoid speculative abstractions.
 

@@ -2,11 +2,11 @@
 
 Items requiring Lucas Santana (owner) or external access. Newest first.
 
-## 2026-12-08 — Tanduna MCP access to publish project and quests directly to tanduna.com
-Task/PR: https://github.com/thepianistdirector/civic-safelab/issues/2 (T2)   Branch: `main`
-Blocked on: `tanduna.*` MCP tools are not yet enabled in this session; Lucas's root thread will signal when Tanduna MCP access is ready.
-Options: (a) Wait for `tanduna.*` MCP activation while keeping quests live in `tanduna/quests.json` and GitHub issues / (b) Manual import from `tanduna/quests.json` into `tanduna.com/p/civic-safelab`.   Recommendation: (a) publish automatically via `tanduna.*` as soon as the root thread notifies us; no work is blocked meanwhile.
-Evidence: `tanduna/quests.json` and GitHub issues labeled `quest` prepared in repository; `tool_search` confirmed no `tanduna.*` tools are registered yet.
+## 2026-12-08 — Publish the Tanduna tasks and connect the repository
+Task/PR: `tanduna.com/p/civic-safelab`   Branch: `main`
+Blocked on: the nine task drafts (`CS-002`–`CS-010`) need the owner's approval in Tanduna's web publication flow; the GitHub repository must be connected to the Tanduna project (the MCP rejects it as "not connected to this project"); each task's permitted and recommended models are unset.
+Options: (a) Owner connects the repository and publishes the drafts in the web UI, choosing contributor models / (b) Keep GitHub `quest` issues as the only entry point.   Recommendation: (a).
+Evidence: `tanduna.tasks.list` shows 9 tasks with publication state `DRAFT`; `tanduna.tasks.set_requirements` returns completeness `INCOMPLETE` (repository, models).
 
 ## 2026-12-08 — Independent human privacy and sensing reviewer before Wave 4 / public claims
 Task/PR: [ROADMAP.md](ROADMAP.md) (Wave 4 entry & Wave 8 `CS-023`)   Branch: `main`
