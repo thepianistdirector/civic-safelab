@@ -73,7 +73,7 @@ Every sensing policy is evaluated against four measurable privacy probes (implem
 
 The following are permanently forbidden across all code, fixtures, tests, and bundles:
 
-- Real camera, microphone, or external network streams (`media_path`, `camera_url`, `stream_uri`, `device_id`, `rtsp://`, `http://`, `https://` media inputs).
+- Real camera, microphone, or external network streams (`media_path`, `camera_url`, `stream_uri`, `device_id` fields, and any string value starting with `rtsp://`, `rtmp://`, `http://`, `https://` or `file://`, listed as `prohibited_value_prefixes` in the policy manifest).
 - Geographic coordinates (`gps_lat`, `gps_lon`, street addresses, real map layouts).
 - Identity, biometric, demographic, or tracking fields (`actor_id`, `person_id`, `identity`, `face_embedding`, `biometric`, `watchlist`, `persistent_tracklet_id`, `demographic`).
 - Intent, criminality, suspicion, or enforcement fields (`intent`, `criminality`, `suspicion`, `threat_score`, `dispatch_action`).

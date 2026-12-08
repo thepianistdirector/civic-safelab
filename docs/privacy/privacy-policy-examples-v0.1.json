@@ -16,9 +16,31 @@
         "units": "metres",
         "missing_or_late": false,
         "fidelity_profile_id": "plaza-coarse-v0.1",
-        "cell_occupancy_counts": [[0, 1], [2, 0]],
-        "cell_motion_energy": [[0.0, 0.3], [0.8, 0.0]],
-        "acoustic_band_energy": [0.12, 0.45, 0.08],
+        "cell_occupancy_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "cell_motion_energy": [
+          [
+            0.0,
+            0.3
+          ],
+          [
+            0.8,
+            0.0
+          ]
+        ],
+        "acoustic_band_energy": [
+          0.12,
+          0.45,
+          0.08
+        ],
         "acoustic_onset_slope": 0.25
       }
     },
@@ -35,8 +57,23 @@
         "units": "metres",
         "missing_or_late": false,
         "fidelity_profile_id": "plaza-raw-v0.1",
-        "synthetic_grid_frame": [[0, 0, 1], [0, 1, 0]],
-        "synthetic_audio_frame": [0.01, -0.02, 0.04]
+        "synthetic_grid_frame": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "synthetic_audio_frame": [
+          0.01,
+          -0.02,
+          0.04
+        ]
       }
     },
     {
@@ -52,6 +89,31 @@
           "limitations_and_failures.json"
         ],
         "temp_caches_disposed": true
+      }
+    },
+    {
+      "case_id": "valid-event-only-fusion-candidate",
+      "kind": "observation",
+      "policy_tier": "event_only_fusion",
+      "payload": {
+        "record_id": "cand-0001",
+        "event_class": "ACOUSTIC_IMPULSE",
+        "start_tick": 120,
+        "end_tick": 124,
+        "tick_duration_seconds": 0.5,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "bounds_m": [
+            10.0,
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "confidence": 0.7,
+        "evidence_channel": "ACOUSTIC",
+        "abstention_reason": null,
+        "review_needed": true
       }
     }
   ],
@@ -70,8 +132,14 @@
         "units": "metres",
         "missing_or_late": false,
         "fidelity_profile_id": "plaza-coarse-v0.1",
-        "cell_occupancy_counts": [[1]],
-        "actor_handles": ["sim-actor-1"]
+        "cell_occupancy_counts": [
+          [
+            1
+          ]
+        ],
+        "actor_handles": [
+          "sim-actor-1"
+        ]
       }
     },
     {
@@ -88,7 +156,12 @@
         "units": "metres",
         "missing_or_late": false,
         "fidelity_profile_id": "plaza-coarse-v0.1",
-        "synthetic_grid_frame": [[1, 0]]
+        "synthetic_grid_frame": [
+          [
+            1,
+            0
+          ]
+        ]
       }
     },
     {
@@ -105,7 +178,10 @@
         "units": "metres",
         "missing_or_late": false,
         "fidelity_profile_id": "plaza-raw-v0.1",
-        "face_embedding": [0.1, 0.2]
+        "face_embedding": [
+          0.1,
+          0.2
+        ]
       }
     },
     {
@@ -162,6 +238,122 @@
           "aggregate_metrics.json"
         ],
         "temp_caches_disposed": false
+      }
+    },
+    {
+      "case_id": "invalid-real-media-path-in-observation",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "prohibited field present: media_path",
+      "payload": {
+        "observation_id": "obs-bad-0005",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "cell_occupancy_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "media_path": "rtsp://camera.invalid/stream1"
+      }
+    },
+    {
+      "case_id": "invalid-media-uri-value-in-allowed-field",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "real media URI value",
+      "payload": {
+        "observation_id": "obs-bad-0006",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "https://media.invalid/plaza.mp4",
+        "cell_occupancy_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case_id": "invalid-mixed-case-truth-label-in-observation",
+      "kind": "observation",
+      "policy_tier": "coarse_features",
+      "expected_error_substring": "evaluator-only field leaked into observation: Ground_Truth_Class",
+      "payload": {
+        "observation_id": "obs-bad-0007",
+        "policy_tier": "coarse_features",
+        "capture_tick": 100,
+        "availability_tick": 101,
+        "frame_id": "plaza_local_2d_v1",
+        "units": "metres",
+        "missing_or_late": false,
+        "fidelity_profile_id": "plaza-coarse-v0.1",
+        "cell_occupancy_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "Ground_Truth_Class": "crowd_surge"
+      }
+    },
+    {
+      "case_id": "invalid-cell-grid-in-event-only-fusion",
+      "kind": "observation",
+      "policy_tier": "event_only_fusion",
+      "expected_error_substring": "field not allowed for policy event_only_fusion: cell_occupancy_counts",
+      "payload": {
+        "record_id": "cand-bad-0001",
+        "event_class": "ACOUSTIC_IMPULSE",
+        "start_tick": 120,
+        "end_tick": 124,
+        "tick_duration_seconds": 0.5,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "bounds_m": [
+            10.0,
+            10.0,
+            20.0,
+            20.0
+          ]
+        },
+        "confidence": 0.7,
+        "evidence_channel": "ACOUSTIC",
+        "abstention_reason": null,
+        "review_needed": true,
+        "cell_occupancy_counts": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
       }
     }
   ]

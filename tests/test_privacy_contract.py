@@ -39,18 +39,21 @@ def validate_privacy_case(case: dict[str, Any], schema: dict[str, Any]) -> list[
 
     prohibited_fields = set(schema["prohibited_fields"])
     evaluator_only_fields = set(schema["evaluator_only_fields"])
+    media_uri_prefixes = tuple(schema["prohibited_value_prefixes"])
 
     def scan(obj: Any, prefix: str = "") -> None:
         if isinstance(obj, dict):
             for key, value in obj.items():
                 if key.lower() in prohibited_fields:
                     errors.append(f"prohibited field present: {prefix}{key}")
-                if kind == "observation" and key in evaluator_only_fields:
+                if kind == "observation" and key.lower() in evaluator_only_fields:
                     errors.append(f"evaluator-only field leaked into observation: {prefix}{key}")
                 scan(value, f"{prefix}{key}.")
         elif isinstance(obj, list):
             for idx, item in enumerate(obj):
                 scan(item, f"{prefix}[{idx}].")
+        elif isinstance(obj, str) and obj.strip().lower().startswith(media_uri_prefixes):
+            errors.append(f"real media URI value at {prefix.rstrip('.')}")
 
     scan(payload)
 
@@ -62,9 +65,11 @@ def validate_privacy_case(case: dict[str, Any], schema: dict[str, Any]) -> list[
             return errors
         allowed = set(policies[tier]["allowed_input_fields"])
         for key in payload:
-            if key.lower() not in prohibited_fields and key not in evaluator_only_fields and key not in allowed:
+            lowered = key.lower()
+            if lowered not in prohibited_fields and lowered not in evaluator_only_fields and key not in allowed:
                 errors.append(f"field not allowed for policy {tier}: {key}")
-        if payload.get("policy_tier") != tier:
+        # EventCandidate inputs (event_only_fusion) carry no policy_tier field.
+        if "policy_tier" in allowed and payload.get("policy_tier") != tier:
             errors.append("payload.policy_tier must match declared policy_tier")
     elif kind == "export_manifest":
         allowed_artifacts = set(schema["minimal_export_allowed_artifacts"])
@@ -113,7 +118,7 @@ class PrivacyContractTests(unittest.TestCase):
             self.assertEqual(errors, [], f"valid case {case['case_id']} failed: {errors}")
 
     def test_invalid_privacy_cases_fail_closed(self) -> None:
-        self.assertGreaterEqual(len(self.examples["invalid_cases"]), 7)
+        self.assertGreaterEqual(len(self.examples["invalid_cases"]), 11)
         for case in self.examples["invalid_cases"]:
             errors = validate_privacy_case(case, self.schema)
             self.assertTrue(errors, f"invalid case {case['case_id']} was unexpectedly accepted")
