@@ -393,6 +393,77 @@
         "review_needed": false,
         "heading_deg": 90
       }
+    },
+    {
+      "case_id": "invalid-object-in-uncertainty",
+      "description": "region.uncertainty_m must be a non-negative number, not a nested object.",
+      "expected_error_substring": "region.uncertainty_m must be a non-negative number",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0014",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": {
+            "latitude": 51.5
+          }
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": false
+      }
+    },
+    {
+      "case_id": "invalid-mixed-case-duplicate-on-episode",
+      "description": "Episodes use exact field names; a mixed-case duplicate of an evaluator-only field is undeclared.",
+      "expected_error_substring": "undeclared field: World_Truth_ID",
+      "record": {
+        "record_kind": "event_episode",
+        "record_id": "bad-0015",
+        "event_class": "FALL",
+        "start_tick": 120,
+        "end_tick": 165,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [12.0, 8.0, 14.5, 10.5],
+          "uncertainty_m": 0.25
+        },
+        "world_truth_id": "wt-plaza-dev-0001",
+        "partition_role": "development",
+        "generation_explanation": "Synthetic actor transitioned from walking height to ground posture and remained stationary for 45 ticks.",
+        "World_Truth_ID": "wt-shadow-0001"
+      }
+    },
+    {
+      "case_id": "invalid-non-boolean-review-needed",
+      "description": "review_needed must be a boolean.",
+      "expected_error_substring": "event_candidate.review_needed must be a boolean",
+      "record": {
+        "record_kind": "event_candidate",
+        "record_id": "bad-0016",
+        "event_class": "COLLISION",
+        "start_tick": 210,
+        "end_tick": 230,
+        "tick_duration_seconds": 0.1,
+        "region": {
+          "frame_id": "plaza_local_2d_v1",
+          "units": "metres",
+          "bounds_m": [20.0, 14.0, 24.0, 18.0],
+          "uncertainty_m": 1.0
+        },
+        "confidence": 0.78,
+        "evidence_channel": "event_fusion",
+        "review_needed": {
+          "note": "free text"
+        }
+      }
     }
   ]
 }

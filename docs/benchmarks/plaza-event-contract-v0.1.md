@@ -44,7 +44,7 @@ Every event record belongs to one of two disjoint record kinds:
 | `review_needed` | `event_candidate` optional | Boolean flag indicating conflicting modalities or ambiguity requiring human review |
 | `world_truth_id`, `partition_role`, `generation_explanation`, `actor_handles`, `confounder_type` | `event_episode` only | Strictly evaluator-only (Section 10) |
 
-Both record kinds and the nested `region` object are **strict allowlists** (`allowed_record_fields` and `allowed_region_fields` in the schema): any field not listed above, at any level, fails closed as `INVALID`.
+Both record kinds and the nested `region` object are **strict allowlists** (`allowed_record_fields` and `allowed_region_fields` in the schema): any field not listed above, at any level, fails closed as `INVALID`. Field names match exactly (a mixed-case duplicate such as `World_Truth_ID` is undeclared), and every field must carry the type stated above (`uncertainty_m` a non-negative number, `review_needed` a boolean, `actor_handles` a list of non-empty strings).
 
 ## 3. Observable physical criteria
 

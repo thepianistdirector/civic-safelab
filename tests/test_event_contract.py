@@ -67,10 +67,10 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
 
     scan_keys(record)
 
-    # Strict allowlists: undeclared fields fail closed at the top level and inside region.
+    # Strict allowlists with exact field names: undeclared fields fail closed at the top level and inside region.
     allowed_fields = schema["allowed_record_fields"].get(record_kind, [])
     for key in record:
-        if key not in allowed_fields and key.lower() not in prohibited_fields and key.lower() not in evaluator_only_fields:
+        if key not in allowed_fields and key.lower() not in prohibited_fields:
             errors.append(f"undeclared field: {key}")
     if isinstance(record.get("region"), dict):
         for key in record["region"]:
@@ -119,6 +119,10 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
             errors.append("region.bounds_m must be [x_min, y_min, x_max, y_max] numbers")
         elif bounds[2] <= bounds[0] or bounds[3] <= bounds[1]:
             errors.append("region.bounds_m must satisfy x_max > x_min and y_max > y_min")
+        if "uncertainty_m" in region:
+            unc = region["uncertainty_m"]
+            if isinstance(unc, bool) or not isinstance(unc, (int, float)) or unc < 0:
+                errors.append("region.uncertainty_m must be a non-negative number")
     else:
         errors.append("region must be an object")
 
@@ -126,6 +130,8 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
         reason = record.get("abstention_reason")
         if reason not in allowed_abstention:
             errors.append(f"UNKNOWN record requires valid abstention_reason, got {reason!r}")
+    elif "abstention_reason" in record and record["abstention_reason"] not in allowed_abstention:
+        errors.append(f"unsupported abstention_reason: {record['abstention_reason']!r}")
 
     if record_kind == "event_candidate":
         conf = record.get("confidence")
@@ -133,6 +139,8 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
             errors.append("event_candidate.confidence must be in [0.0, 1.0]")
         if not isinstance(record.get("evidence_channel"), str) or not record["evidence_channel"].strip():
             errors.append("event_candidate.evidence_channel must be a non-empty string")
+        if "review_needed" in record and not isinstance(record["review_needed"], bool):
+            errors.append("event_candidate.review_needed must be a boolean")
 
     if record_kind == "event_episode":
         for ev_field in ("world_truth_id", "partition_role", "generation_explanation"):
@@ -140,6 +148,11 @@ def validate_record(record: dict[str, Any], schema: dict[str, Any]) -> list[str]
                 errors.append(f"event_episode missing evaluator-only field: {ev_field}")
         if record.get("partition_role") not in allowed_partitions:
             errors.append(f"invalid partition_role: {record.get('partition_role')!r}")
+        handles = record.get("actor_handles")
+        if "actor_handles" in record and (
+            not isinstance(handles, list) or not all(isinstance(h, str) and h.strip() for h in handles)
+        ):
+            errors.append("event_episode.actor_handles must be a list of non-empty strings")
         if "confounder_type" in record:
             if event_class != "NO_EVENT":
                 errors.append("confounder_type is only permitted on NO_EVENT episodes")
@@ -187,7 +200,7 @@ class EventContractTests(unittest.TestCase):
 
     def test_invalid_cases_are_rejected_for_expected_reasons(self) -> None:
         invalid_cases = self.examples["invalid_cases"]
-        self.assertGreaterEqual(len(invalid_cases), 13)
+        self.assertGreaterEqual(len(invalid_cases), 16)
         for case in invalid_cases:
             errors = validate_record(case["record"], self.schema)
             self.assertTrue(errors, f"invalid case {case['case_id']} was unexpectedly accepted")
