@@ -1,0 +1,6 @@
+[
+  {"file": "cover.jpg", "cover": true, "altText": "Illustration of a made-up night-time plaza seen from above: faceless figures walk around a fountain, glowing grid squares mark what simulated sensors see, and an orange ring highlights one figure lying on the ground after a fall."},
+  {"file": "coarse-sensing.jpg", "altText": "Two side-by-side views of the same made-up plaza: on the left, faceless figures, trees and a lit pavilion; on the right, only a grid of glowing cells with arrows showing how many people are in each cell and which way they move."},
+  {"file": "sound-ripples.jpg", "altText": "A wooden crate dropped next to a bench sends orange sound ripples across a made-up plaza; two listening posts nearby show only small bar meters of loudness, while faceless figures stand at a distance."},
+  {"file": "replay-workbench.jpg", "altText": "A made-up plaza with listening posts and grid sensors below a floating replay panel that shows a timeline with event markers, a coarse grid view and on-off switches, used to inspect what each sensing design reported."}
+]

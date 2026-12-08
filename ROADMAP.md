@@ -38,16 +38,16 @@ The machine-readable version of this section and of the quarter plan below is [t
 
 ## This quarter: six two-week waves (Q1 · Dec 2026–Feb 2027)
 
-The first quarter is published on Tanduna as one plan of 51 quests in six two-week delivery waves, ending in `v0.1`. Delivery waves are calendar slices of the programme Waves 1–3 below (they split `CS-003` to `CS-009` into small quests, plus a few additions); the programme wave gates still apply.
+The first quarter is 47 quests in six two-week delivery waves, ending in `v0.1`. `CS-002` and `CS-003` are already published on Tanduna; the other 45 are new quests saved in Tanduna and waiting for publication. The exact grouping, task ids and dependencies are in [tanduna/quarter-plan.json](tanduna/quarter-plan.json). Delivery waves are calendar slices of the programme Waves 1–3 below (they split `CS-004` to `CS-009` into small quests, plus a few additions); the programme wave gates still apply.
 
 | Delivery wave | Dates | What a user can do when it lands | Quests |
 | --- | --- | --- | --- |
-| 1 | Dec 8–21 | Run `python -m civic_safelab validate` and an empty made-up plaza that repeats exactly from its seed; every run leaves a record; the first faceless walkers move. | 9 |
-| 2 | Dec 22–Jan 4 | Watch walkers who move differently cross the plaza while scripted falls, collisions, crowd build-ups and harmless look-alikes go into a hidden answer key. | 8 |
-| 3 | Jan 5–18 | Get listening-post reports and camera views that are only a few coarse numbers, with noise, blind spots and missing readings. | 8 |
-| 4 | Jan 19–Feb 1 | Run readable detectors for impacts, falls, crowd pressure and collisions that never see the answer key and say `UNKNOWN` with a reason when they cannot tell. | 8 |
-| 5 | Feb 2–15 | See every alert matched to what really happened, with misses, false alarms, delay and privacy cost reported separately, and plug in your own design with `policy-check`. | 9 |
-| 6 | Feb 16–Mar 1 | Run one command that compares three designs on identical plazas (`v0.1`), keeps failed runs, proves the run repeats exactly, and writes a one-page plain-language summary. | 9 |
+| 1 | Dec 8–21 | Read the privacy rulebook, run an empty made-up plaza that repeats exactly from its seed, and watch the first faceless walkers move. | 8 |
+| 2 | Dec 22–Jan 4 | Watch walkers who move differently cross the plaza while scripted falls, collisions, crowd build-ups and harmless look-alikes go into a hidden answer key; the first listening posts and camera views appear. | 8 |
+| 3 | Jan 5–18 | Get listening-post reports and camera views that are only a few coarse numbers, with noise, blind spots and missing readings, behind a guard that keeps the answer key out. | 8 |
+| 4 | Jan 19–Feb 1 | Run readable detectors for impacts, falls, crowd pressure and collisions that say `UNKNOWN` with a reason when they cannot tell, and merge their alerts without tracking anyone. | 8 |
+| 5 | Feb 2–15 | See every alert matched to what really happened, with misses, false alarms, delay and privacy cost reported separately, and plug in your own design with `policy-check`. | 8 |
+| 6 | Feb 16–Mar 1 | Run one command that compares three designs on identical plazas (`v0.1`), keeps failed runs, proves the run repeats exactly, and writes a one-page plain-language summary. | 7 |
 
 ## 12-month quarterly shipping arc (Dec 2026–Nov 2027)
 

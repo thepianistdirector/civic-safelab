@@ -13,7 +13,7 @@ Created and maintained by **Lucas Santana** ([thepianistdirector](https://github
 - **What it is:** a free, open lab on your own computer for testing safety sensing in made-up public spaces. Fictional people walk through a fictional plaza; falls, collisions and crowd crushes are scripted; simulated sensors report only coarse numbers.
 - **Who it is for:** privacy researchers, responsible sensing engineers and independent safety auditors.
 - **What changes for them:** instead of trusting a vendor, they can measure how little information is needed to catch an emergency, how many false alarms a design raises, and what an attacker could learn about passers-by, all before a single real sensor is bought.
-- **How to help today:** pick a quest from this quarter's plan on [Tanduna](https://tanduna.com/projects/civic-safelab/roadmap) (51 small Python standard-library quests in six two-week waves, Dec 8 to Mar 1), write a failing test first, and open one focused PR.
+- **How to help today:** pick a published quest on [Tanduna](https://tanduna.com/projects/civic-safelab/roadmap) (start with `CS-002`, the privacy rulebook), write a failing test first, and open one focused PR. The rest of this quarter's 47 small Python standard-library quests are listed in [tanduna/quarter-plan.json](tanduna/quarter-plan.json) and are being published in six two-week waves (Dec 8 to Mar 1).
 
 ## This quarter (Q1 · Dec 2026–Feb 2027)
 
@@ -22,8 +22,8 @@ Created and maintained by **Lucas Santana** ([thepianistdirector](https://github
 | 1 | Dec 8–21 | A repeatable plaza anyone can run |
 | 2 | Dec 22–Jan 4 | People move and emergencies happen |
 | 3 | Jan 5–18 | Microphones and cameras that cannot identify |
-| 4 | Jan 19–Feb 1 | Coarse views and the first detectors |
-| 5 | Feb 2–15 | Combining alerts and scoring them honestly |
+| 4 | Jan 19–Feb 1 | The first detectors |
+| 5 | Feb 2–15 | Scoring alerts honestly |
 | 6 | Feb 16–Mar 1 | The first full comparison (`v0.1`) |
 
 These are two-week delivery waves inside programme Waves 1–3 (table below). The 5-year, 3-year and 12-month horizons and all four quarters are in [ROADMAP.md](ROADMAP.md) and [tanduna/roadmap.json](tanduna/roadmap.json).
