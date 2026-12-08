@@ -4,7 +4,7 @@ Wave 0 is **DONE**: its three architecture-foundation tasks were accepted by the
 
 ## 12-month vision: the zero-surveillance proving ground
 
-Cities, transit agencies, campuses, and public venues are currently trapped in a broken binary: deploy invasive mass-surveillance camera and audio networks on vendor promises, or leave public spaces without automated detection for falls, collisions, and crowd-crush emergencies. Neither privacy researchers, responsible sensing engineers, nor independent safety auditors have an open, reproducible proving ground to **falsify surveillance-heavy claims and map the exact minimum-information boundary** where physical hazards remain detectable while individuals remain unlinkable and unidentifiable.
+Cities, transit agencies, campuses, and public venues are currently trapped in a broken binary: deploy invasive mass-surveillance camera and audio networks on vendor promises, or leave public spaces without automated detection for falls, collisions, and crowd-crush emergencies. Neither privacy researchers, responsible sensing engineers, nor independent safety auditors have an open, reproducible proving ground to **falsify surveillance-heavy claims and map the exact minimum-information boundary** where physical hazards remain detectable while measuring whether specified adversaries can reconstruct or link synthetic actors across events.
 
 **By December 2027, Civic Safelab becomes that standard open-source proving ground (full Waves 1–8 suite)** (`owner: 2026-12-08-civic-safelab-civic-safelab-north-star-52285f, 2026-12-08-civic-safelab-civic-safelab-ambition-directi-1d635f`). With a single local command—and zero real cameras, zero microphones, and zero external datasets—a researcher or auditor can:
 

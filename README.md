@@ -1,6 +1,6 @@
 # Civic Safelab
 
-**The open-source proving ground for zero-surveillance public-space hazard sensing—measuring how little information is needed to detect physical emergencies while proving individuals remain unlinkable and unidentifiable in wholly synthetic worlds.**
+**The open-source proving ground for zero-surveillance public-space hazard sensing—measuring how little information is needed to detect physical emergencies while testing whether specified adversaries can reconstruct or link synthetic actors across events in wholly synthetic worlds.**
 
 Public spaces face a broken binary: deploy invasive mass-surveillance camera and audio networks on vendor promises, or accept zero automated detection for falls, collisions, and crowd-crush emergencies. Civic Safelab is a local, reproducible, 100% synthetic research platform built for privacy researchers, responsible sensing engineers, and independent safety auditors to falsify surveillance-heavy claims and map the privacy–utility frontier—without a single real camera, microphone, person, or external dataset.
 

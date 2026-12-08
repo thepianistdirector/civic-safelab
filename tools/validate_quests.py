@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,7 @@ REQUIRED_QUEST_FIELDS = {
     "scope_paths",
     "test_command",
     "expected_deliverable",
+    "github_issue",
 }
 
 
@@ -64,6 +66,9 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
 
     plan_tasks = {task["id"]: task for task in plan.get("tasks", []) if isinstance(task, dict) and "id" in task}
     seen_ids: set[str] = set()
+    seen_issues: set[str] = set()
+    repo_url = data["repository"]
+    issue_pattern = re.compile(rf"^{re.escape(repo_url)}/issues/[1-9][0-9]*$")
 
     for index, quest in enumerate(quests):
         require(isinstance(quest, dict), f"quest {index} must be an object")
@@ -76,9 +81,14 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
         seen_ids.add(qid)
         require(qid in plan_tasks, f"quest {qid} does not exist in plan/tasks.json")
 
-        for text_field in ("title", "milestone", "tier", "objective", "test_command", "expected_deliverable"):
+        for text_field in ("title", "milestone", "tier", "objective", "test_command", "expected_deliverable", "github_issue"):
             val = quest[text_field]
             require(isinstance(val, str) and bool(val.strip()), f"{qid} {text_field} must be a non-empty string")
+
+        issue_url = quest["github_issue"]
+        require(bool(issue_pattern.match(issue_url)), f"{qid} github_issue {issue_url!r} must match {repo_url}/issues/<n>")
+        require(issue_url not in seen_issues, f"duplicate github_issue URL {issue_url}")
+        seen_issues.add(issue_url)
 
         require(quest["difficulty"] in ALLOWED_DIFFICULTIES, f"{qid} difficulty must be one of {sorted(ALLOWED_DIFFICULTIES)}")
         require(quest["size"] in ALLOWED_SIZES, f"{qid} size must be one of {sorted(ALLOWED_SIZES)}")
@@ -114,8 +124,8 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
             f"{qid} milestone {quest['milestone']} does not match plan wave W{plan_task['wave']}",
         )
         require(
-            set(plan_task["ownedPaths"]).issubset(set(quest["scope_paths"])),
-            f"{qid} scope_paths must cover plan ownedPaths {plan_task['ownedPaths']}",
+            set(quest["scope_paths"]) == set(plan_task["ownedPaths"]),
+            f"{qid} scope_paths {quest['scope_paths']} must equal plan ownedPaths {plan_task['ownedPaths']}",
         )
 
 
@@ -137,6 +147,24 @@ def run_self_checks(data: dict[str, Any], plan: dict[str, Any]) -> None:
         pass
     else:
         raise QuestError("self-check failed: unknown task id was not rejected")
+
+    bad_scope = copy.deepcopy(data)
+    bad_scope["quests"][0]["scope_paths"].append("extra/")
+    try:
+        validate_quests(bad_scope, plan)
+    except QuestError:
+        pass
+    else:
+        raise QuestError("self-check failed: extra scope_paths entry was not rejected")
+
+    bad_issue = copy.deepcopy(data)
+    bad_issue["quests"][1]["github_issue"] = bad_issue["quests"][0]["github_issue"]
+    try:
+        validate_quests(bad_issue, plan)
+    except QuestError:
+        pass
+    else:
+        raise QuestError("self-check failed: duplicate github_issue was not rejected")
 
 
 def main() -> int:
