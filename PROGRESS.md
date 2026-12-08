@@ -12,11 +12,11 @@ Last updated: 2026-12-08.
 - **Wave 1 — `CS-001` (`PR #15`, merged `f32963a`):** Fictional-plaza event & benign-confounder contract (`docs/benchmarks/plaza-event-contract-v0.1.md`, schema with strict field/type allowlists, valid/invalid synthetic fixtures, and stdlib contract tests in `tests/test_event_contract.py`), including an observable acoustic-impulse envelope and a per-output-stream exposure clock. All unresolved thresholds remain visibly `UNSET`. Reviewed by Opus 5.5 (R1) and GPT-6.2 Astra (R1–R4); Gemini 4 Neon reviews it after its quota resets.
 - **Tanduna page (2026-12-08):** Project story (vision, quarterly roadmap, status, how to contribute) saved on `tanduna.com/p/civic-safelab`; quests `CS-002`–`CS-010` saved as task drafts with acceptance criteria, scope paths, commands and verification requirements, awaiting maintainer publication.
 
-## Paused (owner scope rule, 2026-12-08)
+## Paused maintainer work (owner scope rule, 2026-12-08)
 
-The owner limited this phase to the roadmap, the Tanduna page and one initial task (`CS-001`). No further tasks start until he says so.
+The owner limited the maintainer agent's work in this phase to the roadmap, the Tanduna page and one initial task (`CS-001`); the agent starts no further tasks itself until he says so. This pause does not apply to contributors: open quests remain open to claim, and PRs are reviewed when the owner resumes maintainer work.
 
-- **`CS-002`:** open for contributors as quest issue #5. A reference draft lives on branch `task/T4-cs002-privacy-threat-model` (closed PR #16).
+- **`CS-002`:** open for contributors now as quest issue #5 (good first issue). A reference draft lives on branch `task/T4-cs002-privacy-threat-model` (closed PR #16).
 - **Community PR #1 (`adamholter`):** plan-validator hardening; applies cleanly to `main`, awaiting the owner's go-ahead for review and merge.
 
 ## Next up (Wave 1 — v0.1 critical path)
