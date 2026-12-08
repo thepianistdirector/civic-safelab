@@ -47,7 +47,7 @@
       "goals": [
         "Anyone can run `python -m civic_safelab` on a laptop and get the same plaza from the same seed.",
         "Scripted falls, collisions and crowd build-ups, plus harmless look-alikes, in a hidden answer key.",
-        "Sensors that report only coarse numbers, with a guard proving the answer key never reaches them.",
+        "Sensors that report only coarse numbers, with a guard proving the answer key never leaks into sensor outputs or detector inputs.",
         "Readable detectors for four emergency kinds that answer UNKNOWN with a reason instead of guessing.",
         "v0.1: one command compares three designs and reports misses, false alarms, delay and privacy cost separately.",
         "Researchers can plug in their own design and check it with `policy-check`."

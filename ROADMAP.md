@@ -44,7 +44,7 @@ The first quarter is 47 quests in six two-week delivery waves, ending in `v0.1`.
 | --- | --- | --- | --- |
 | 1 | Dec 8–21 | Read the privacy rulebook, run an empty made-up plaza that repeats exactly from its seed, and watch the first faceless walkers move. | 8 |
 | 2 | Dec 22–Jan 4 | Watch walkers who move differently cross the plaza while scripted falls, collisions, crowd build-ups and harmless look-alikes go into a hidden answer key; the first listening posts and camera views appear. | 8 |
-| 3 | Jan 5–18 | Get listening-post reports and camera views that are only a few coarse numbers, with noise, blind spots and missing readings, behind a guard that keeps the answer key out. | 8 |
+| 3 | Jan 5–18 | Get listening-post reports and camera views that are only a few coarse numbers, with noise, blind spots and missing readings, behind a guard that keeps the answer key out of sensor outputs and detector inputs. | 8 |
 | 4 | Jan 19–Feb 1 | Run readable detectors for impacts, falls, crowd pressure and collisions that say `UNKNOWN` with a reason when they cannot tell, and merge their alerts without tracking anyone. | 8 |
 | 5 | Feb 2–15 | See every alert matched to what really happened, with misses, false alarms, delay and privacy cost reported separately, and plug in your own design with `policy-check`. | 8 |
 | 6 | Feb 16–Mar 1 | Run one command that compares three designs on identical plazas (`v0.1`), keeps failed runs, proves the run repeats exactly, and writes a one-page plain-language summary. | 7 |
