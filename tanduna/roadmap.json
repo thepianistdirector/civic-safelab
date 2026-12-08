@@ -1,0 +1,97 @@
+{
+  "vision": "Before any city, transit agency, campus or venue buys a camera or microphone to watch a public space, it can ask an open lab one question: how little do we need to know to notice a fall, a collision or a crowd getting dangerously tight? Civic Safelab answers with evidence, not vendor promises. Anyone can build a made-up plaza, station or corridor on a laptop, run any sensing design against simulated emergencies and harmless look-alikes, and see side by side how many emergencies it catches, how many false alarms it raises and how much it could reveal about the people passing through. Automated attackers try to follow walkers or rebuild what was hidden; every miss, false alarm and honest \"I don't know\" can be replayed and read. The results travel as tamper-evident evidence bundles that anyone can rerun from scratch. Surveillance bloat gets exposed before money is spent, privacy-first designs get proof they work, and no real person is ever recorded.",
+  "horizons": [
+    {
+      "label": "5 years",
+      "summary": "Civic Safelab is the shared reference that privacy researchers, auditors, standards groups and public buyers use to check a public-space sensing proposal before anything is installed. A proposal arrives with a Civic Safelab evidence bundle the way software arrives with tests: the bundle shows what the design detects, what it misses, what it keeps and what an attacker could recover, in made-up spaces that anyone can rebuild. The lab stays simulation-only and never records a real person.",
+      "goals": [
+        "Public bodies and auditors can ask for a Civic Safelab evidence bundle as part of reviewing a sensing proposal.",
+        "A library of more than 50 made-up public spaces (plazas, stations, stadium exits, markets, school gates) that anyone can rebuild from a seed.",
+        "Independent groups in several countries rerun published bundles and get the same numbers.",
+        "Privacy attackers that are as hard to beat as the detectors are to fool, maintained by the community.",
+        "A plain-language results format that a city council member can read in five minutes.",
+        "Every sensing design in the public catalogue lists its misses, false alarms and privacy cost together, never one combined score."
+      ]
+    },
+    {
+      "label": "3 years",
+      "summary": "Researchers publish privacy-utility results with a Civic Safelab bundle attached, and outside teams reproduce them without help. The lab covers many kinds of made-up public spaces and emergencies, includes strong attackers and a search mode that looks for the most private design that still catches what matters, and has its own reviewers and maintainers beyond the founder.",
+      "goals": [
+        "At least 20 kinds of made-up public spaces and 8 kinds of physical emergency, each with harmless look-alikes.",
+        "Published research results reproduced from Civic Safelab bundles by teams that did not build them.",
+        "A public catalogue of sensing designs, each with its full privacy and safety tradeoff.",
+        "Bounded search agents that find low-information designs and keep every failed attempt on record.",
+        "A maintainer group of independent privacy and sensing reviewers with documented decisions.",
+        "Accessible replay and reports that work with a screen reader and without colour."
+      ]
+    },
+    {
+      "label": "12 months",
+      "summary": "By December 2027 one local command builds made-up plazas, corridors and transit halls, runs any sensing design against simulated emergencies and look-alikes, attacks it with automated attackers that try to follow walkers, searches for designs that keep less, lets people replay every miss and false alarm, and exports an evidence bundle anyone can rerun from scratch.",
+      "goals": [
+        "v0.1 (March): one command compares three designs on a made-up plaza, with misses, false alarms and privacy cost reported separately.",
+        "v0.2 (May): automated attackers, unseen-condition tests and per-group error reports for any design.",
+        "v0.3 (August): bounded search agents that look for lower-information designs under fixed budgets.",
+        "v1.0 (November): an accessible local replay workbench and tamper-evident evidence bundles.",
+        "Two unseen made-up scenarios replicated by people who did not build them.",
+        "An external privacy and harms review before the v1.0 preview."
+      ]
+    }
+  ],
+  "quarters": [
+    {
+      "label": "Q1 · Dec 2026–Feb 2027",
+      "status": "now",
+      "theme": "The first full comparison: three sensing designs on one made-up plaza",
+      "summary": "Six two-week waves and 51 quests take the lab from plans to a working comparison. First a repeatable plaza anyone can run; then walkers and scripted emergencies; then simulated microphones and cameras that cannot identify anyone; then transparent detectors that say \"I don't know\" when they cannot tell; then honest scoring of every miss, false alarm and privacy cost; and finally v0.1, where one command compares a high-detail baseline, coarse features and event-only alerts, keeps failed runs and proves the run repeats exactly.",
+      "goals": [
+        "Anyone can run `python -m civic_safelab` on a laptop and get the same plaza from the same seed.",
+        "Scripted falls, collisions and crowd build-ups, plus harmless look-alikes, in a hidden answer key.",
+        "Sensors that report only coarse numbers, with a guard proving the answer key never reaches them.",
+        "Readable detectors for four emergency kinds that answer UNKNOWN with a reason instead of guessing.",
+        "v0.1: one command compares three designs and reports misses, false alarms, delay and privacy cost separately.",
+        "Researchers can plug in their own design and check it with `policy-check`."
+      ]
+    },
+    {
+      "label": "Q2 · Mar–May 2027",
+      "status": "next",
+      "theme": "Attack every design and test it where it is weakest",
+      "summary": "v0.2 turns the comparison into a proving ground. Automated attackers try to rebuild hidden information and link alerts back to the same walker; unseen weather, crowd and noise conditions are held back for honest testing; errors are reported for the hardest conditions and for walkers who move differently. New made-up spaces add transit halls and crowd interactions.",
+      "goals": [
+        "Automated reconstruction and linkability attackers, with controls that show they work.",
+        "Held-back test conditions that designs never see while being tuned.",
+        "Error reports for the worst conditions and for walkers who move differently, with sample counts.",
+        "A made-up transit hall and corridor library with crowd interactions.",
+        "Sensor placement experiments on made-up maps that never describe real places.",
+        "A sealed isolation check before any held-back test is opened."
+      ]
+    },
+    {
+      "label": "Q3 · Jun–Aug 2027",
+      "status": "later",
+      "theme": "Search for the most private design that still catches what matters",
+      "summary": "v0.3 adds bounded search agents. Each proposal states which emergency it targets, what it keeps and what it should gain. Agent search and fixed baselines get the same budget; any design that breaks a privacy rule is stopped; the winners are retested on unseen scenarios and attackers, and every failed attempt stays on record.",
+      "goals": [
+        "Written hypotheses for every candidate design: target event, kept data, expected gain, privacy cost.",
+        "Equal-budget comparison of agent search against fixed baselines.",
+        "Automatic termination of any candidate that crosses a privacy limit.",
+        "Independent retest of selected designs on unseen scenarios and attackers.",
+        "A public log of every failed and negative search run."
+      ]
+    },
+    {
+      "label": "Q4 · Sep–Nov 2027",
+      "status": "later",
+      "theme": "A local lab anyone can inspect, rerun and trust",
+      "summary": "v1.0 is a simulation-only research preview. An accessible replay workbench shows each made-up scene with what really happened and what each design said, with no live capture controls. Isolated batch runs delete their caches on schedule. Evidence bundles carry only approved synthetic results and can be rerun from scratch, and outside reviewers check the whole workflow.",
+      "goals": [
+        "An accessible replay workbench for every miss, false alarm and UNKNOWN answer.",
+        "Isolated batch runs with no camera, microphone or network access and verified deletion.",
+        "Tamper-evident evidence bundles that rebuild results from scratch.",
+        "Two unseen scenarios replicated by independent contributors.",
+        "An external privacy, harms and usefulness review before the v1.0 preview."
+      ]
+    }
+  ]
+}
