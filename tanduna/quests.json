@@ -29,7 +29,8 @@
         "python3 tools/validate_plan.py and python3 tools/validate_quests.py exit 0."
       ],
       "scope_paths": [
-        "docs/benchmarks/"
+        "docs/benchmarks/",
+        "tests/"
       ],
       "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding docs/benchmarks/plaza-event-contract-v0.1.md, machine-readable contract fixtures, and passing stdlib validation tests.",
@@ -59,7 +60,8 @@
         "python3 tools/validate_plan.py and python3 tools/validate_quests.py exit 0."
       ],
       "scope_paths": [
-        "docs/privacy/"
+        "docs/privacy/",
+        "tests/"
       ],
       "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding docs/privacy/threat-model-v0.1.md, machine-readable privacy policy rules, and passing negative-case contract tests.",
@@ -122,7 +124,8 @@
         "Unit tests verify determinism, geometry bounds, obstacle handling, and rejection of prohibited demographic/identity attributes."
       ],
       "scope_paths": [
-        "src/world/"
+        "src/world/",
+        "tests/"
       ],
       "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding deterministic fictional actor motion generator under src/world/ and corresponding tests.",
@@ -153,9 +156,10 @@
         "Unit tests cover deterministic generation, echo/noise perturbation, missing/late frames, and negative truth-leakage rejection."
       ],
       "scope_paths": [
-        "adapters/acoustics/"
+        "adapters/acoustics/",
+        "tests/"
       ],
-      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "test_command": "PYTHONPATH=src:. python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding synthetic acoustic renderer under adapters/acoustics/ with FidelityProfile metadata and tests.",
       "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/8"
     },
@@ -184,9 +188,10 @@
         "Unit tests prove coarse features omit individual handles, occlusion masks work deterministically, and injected truth/ID fields fail closed."
       ],
       "scope_paths": [
-        "adapters/vision/"
+        "adapters/vision/",
+        "tests/"
       ],
-      "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
+      "test_command": "PYTHONPATH=src:. python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding synthetic visual renderer under adapters/vision/ supporting raw-synthetic and coarse-feature policies with tests.",
       "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/9"
     },
@@ -215,7 +220,8 @@
         "Negative contract test proves detector refuses observations containing prohibited/truth fields."
       ],
       "scope_paths": [
-        "src/detectors/"
+        "src/detectors/",
+        "tests/"
       ],
       "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding transparent acoustic/visual rule-based detectors under src/detectors/ and tests.",
@@ -247,7 +253,8 @@
         "Unit tests cover concordant multimodal hazards, benign single-modality confounders, and conflicting-signal abstention."
       ],
       "scope_paths": [
-        "src/fusion/"
+        "src/fusion/",
+        "tests/"
       ],
       "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding event-only multimodal fusion module under src/fusion/ with retention and conflict tests.",
@@ -279,7 +286,8 @@
         "End-to-end tests verify deterministic replay, missing/extra candidate invalidation, and prohibition of WorldTruth export in public reports."
       ],
       "scope_paths": [
-        "src/reports/"
+        "src/reports/",
+        "tests/"
       ],
       "test_command": "PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR shipping the v0.1 end-to-end evaluator and paired 3-policy privacy-utility report CLI under src/reports/ with tests.",

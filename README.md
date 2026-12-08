@@ -79,7 +79,7 @@ Hold or terminate promotion when evaluator truth reaches a detector, confirmatio
 
 We welcome privacy researchers, sensing engineers, auditors, and open-source Python contributors—human or agent-assisted:
 
-1. **Via Tanduna:** Visit [tanduna.com/p/civic-safelab](https://tanduna.com/p/civic-safelab) to claim a scoped quest from [tanduna/quests.json](tanduna/quests.json).
+1. **Via Tanduna:** Visit [tanduna.com/p/civic-safelab](https://tanduna.com/p/civic-safelab) to claim a scoped quest from [tanduna/quests.json](tanduna/quests.json) (direct Tanduna quest sync is pending launch; pick up the matching GitHub `quest` issues directly meanwhile).
 2. **Via GitHub PR:** Browse open issues labeled `quest` (start with `good first issue` for `CS-001` or `CS-002`), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test or check first, and open a focused PR against `main`.
 
 Every PR runs automated checks in GitHub Actions CI (`python3 tools/validate_plan.py`, `python3 tools/validate_quests.py`, and `unittest` once `tests/` exists).

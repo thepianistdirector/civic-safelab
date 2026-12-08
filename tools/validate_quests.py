@@ -102,6 +102,14 @@ def validate_quests(data: dict[str, Any], plan: dict[str, Any]) -> None:
 
         plan_task = plan_tasks[qid]
         require(
+            quest["title"] == plan_task["title"],
+            f"{qid} title {quest['title']!r} does not match plan title {plan_task['title']!r}",
+        )
+        require(
+            depends_on == plan_task["dependsOn"],
+            f"{qid} depends_on {depends_on} does not match plan dependsOn {plan_task['dependsOn']}",
+        )
+        require(
             quest["milestone"] == f"W{plan_task['wave']}",
             f"{qid} milestone {quest['milestone']} does not match plan wave W{plan_task['wave']}",
         )
