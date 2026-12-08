@@ -2,19 +2,54 @@
 
 Wave 0 is **DONE**: its three architecture-foundation tasks were accepted by the authorized root after independent review and reproduced checks. All 24 original scientific/build tasks remain **PLANNED** across Waves 1–8. The programme now contains nine waves and 27 tasks; no scientific result or runtime is claimed.
 
+## 12-month vision: the zero-surveillance proving ground
+
+Cities, transit agencies, campuses, and public venues are currently trapped in a broken binary: deploy invasive mass-surveillance camera and audio networks on vendor promises, or leave public spaces without automated detection for falls, collisions, and crowd-crush emergencies. Neither privacy researchers, responsible sensing engineers, nor independent safety auditors have an open, reproducible proving ground to **falsify surveillance-heavy claims and map the exact minimum-information boundary** where physical hazards remain detectable while measuring whether specified adversaries can reconstruct or link synthetic actors across events.
+
+**By December 2027, Civic Safelab becomes that standard open-source proving ground (full Waves 1–8 suite)** (`owner: 2026-12-08-civic-safelab-civic-safelab-north-star-52285f, 2026-12-08-civic-safelab-civic-safelab-ambition-directi-1d635f`). With a single local command—and zero real cameras, zero microphones, and zero external datasets—a researcher or auditor can:
+
+1. Generate deterministic, multi-environment synthetic public spaces (plazas, transit concourses, dense pedestrian corridors, accessibility-varied flows, harsh weather/echo/occlusion confounders) using 100% self-contained physics and sensor models.
+2. Benchmark any candidate sensing policy from raw synthetic baselines down to ultra-minimal aggregate occupancy, motion, and acoustic-impulse event streams—with hard schema and process isolation proving detector code never sees `WorldTruth`, actor handles, or identity fields.
+3. Hammer every policy with automated **reconstruction and cross-event linkability adversaries**, unseen-condition holdouts, and worst-case accessibility-group disparity audits.
+4. Deploy **bounded privacy-aware search agents** inside fixed compute and retention budgets to discover non-obvious minimal-feature policies along the privacy–utility Pareto frontier—automatically terminating any candidate that crosses a privacy ceiling and preserving every failed replication.
+5. Inspect every missed emergency, benign-confounder false alarm, uncertainty interval, and abstention inside an **accessible local synthetic replay workbench** (with zero live capture controls), and export a self-contained, tamper-evident **Privacy–Utility Evidence Bundle** that an independent contributor anywhere can replicate from scratch.
+
+### What must be true to hit this vision
+
+- **Zero external dataset dependency:** Every scenario, confounder, acoustic impulse, visual feature, and adversary is generated from versioned, inspectable, 100% self-contained synthetic models with minimal Python dependencies (`owner: 2026-12-08-civic-safelab-civic-safelab-out-of-scope-4be3c1`).
+- **Unbreakable epistemic isolation:** Truth separation (`WorldTruth` -> trusted renderer -> `SensorObservation` -> untrusted detector -> `EventCandidate` -> protected evaluator) is enforced first by strict schema allowlists and negative tests (Waves 1–3) and then by full process, filesystem, device, network, and resource isolation before any confirmation holdout or untrusted search agent runs (Wave 4 / Wave 6 gates).
+- **Scientific honesty over vanity metrics:** Every claim stays labeled under [EXPERIMENTS.md](EXPERIMENTS.md); unresolved thresholds stay `UNSET` until justified and reviewed; failed replications and high-confounder failure modes are published alongside wins.
+- **Independent human verification:** Independent privacy and sensing reviewers audit the threat model and replicate unseen holdout scenarios before any Wave 4 confirmation claim or `v1.0` public research preview (`CS-022`, `CS-023`).
+
+### Target audience and non-negotiable scope
+
+- **Primary users and contributors:** Privacy researchers, responsible sensing engineers, and independent safety auditors measuring privacy–utility tradeoffs without touching real people or real data (`owner: 2026-12-08-civic-safelab-civic-safelab-audience-158f79`).
+- **Explicitly out of scope:** External datasets and third-party benchmarks (`owner: 2026-12-08-civic-safelab-civic-safelab-out-of-scope-4be3c1`), plus all permanent structural prohibitions: no real camera/microphone capture, media ingestion, biometrics, face/person identification, watchlists, persistent tracklets, intent/suspicion scoring, predictive policing, protest profiling, or automated dispatch.
+
+## 12-month quarterly shipping arc (Q1–Q4 2027)
+
+Wave order is an integration dependency enforced by evidence gates; quarters below define the concrete user-visible release milestones we build toward across the 12-month horizon.
+
+| Quarter | Release | Waves | What ships | What a user can do |
+| --- | --- | --- | --- | --- |
+| **Q1** | **`v0.1` First Integrated Benchmark** | Waves 1–3 (`CS-001`–`CS-009`) | Event & benign-confounder contract, privacy threat model, deterministic fictional-plaza simulator, synthetic actor motion/acoustics/minimal visual features, transparent rule-based detectors, event-only fusion, and the paired 3-policy report. | Run one CLI command on a fictional plaza to compare controlled raw synthetic vs. coarse features vs. event-only fusion across false alarms/hour, recall, latency, abstention, retained bytes, and zero-leakage proofs (`owner: 2026-12-08-civic-safelab-civic-safelab-first-release-4e1a50`). |
+| **Q2** | **`v0.2` Adversarial Proving Ground & Multi-Space Cities** | Waves 4–5 (`CS-010`–`CS-015`) | Enforced candidate/evaluator isolation gate; automated label-leakage, reconstruction, and cross-event linkability attacks with negative controls; unseen weather/crowd/impulse holdouts; accessibility-group disparity reports; transit/crowd interactions, fall/collision/pressure scenarios, and fictional sensor-placement optimization. | Stress-test any sensing policy against live privacy attacks and unseen confounders, audit worst-condition error disparities with sample counts, and optimize sensor coverage vs. privacy on fictional transit/plaza maps without revealing real infrastructure. |
+| **Q3** | **`v0.3` Bounded Privacy-Aware Search Agents** | Wave 6 (`CS-016`–`CS-018`) | Structured privacy-aware hypothesis proposals, equal-budget agent-vs-baseline search tournaments with hard policy-violation termination, and independent confirmation on unseen scenarios and privacy attacks retaining all failed runs. | Launch bounded search agents under fixed query, compute, and retention ceilings to discover Pareto-optimal minimal sensing policies and inspect every surviving and failed replication. |
+| **Q4** | **`v1.0` Local Synthetic Lab & Replicated Preview** | Waves 7–8 (`CS-019`–`CS-024`) | Accessible local synthetic replay workbench (no live capture controls), isolated device-free/network-free batch workers with verified deletion lifecycles, minimal exportable Privacy–Utility Evidence Bundles, independent unseen-scenario replication, external privacy/harms review, and `v1.0` simulation-only preview release. | Visually replay fictional scenes with uncertainty and abstention overlays, run isolated batch sweeps with verified cache disposal, and hand an independent auditor a self-contained bundle reproducible from scratch. |
+
 ## Product objective
 
 Build a simulation-only testbed for safer public spaces that evaluates whether minimal, privacy-preserving signals can detect concrete emergencies. Simulated cameras, acoustic sensors and fictional people let researchers measure utility, false alarms and information leakage before anyone considers a real deployment.
 
-## First milestone
+## First milestone (`v0.1`)
 
 Simulate a fictional plaza with abstract moving actors and synthetic acoustic impulses. Compare raw-feature, coarse-event and fused-event detectors across emergency-like events and benign confounders. Measure false alarms per simulated hour, missed events, localization uncertainty and information retention. No camera or microphone captures a real person.
 
-Wave 0 makes the research programme executable without implementing the product. Waves 1–3 establish the first integrated experiment. Wave 4 tests whether its evidence is robust. Later waves expand domains, add agents, improve collaboration and prepare an independently reproduced research preview. Wave order is an integration dependency, not a calendar. The explicit task dependencies are in [TASKS.md](TASKS.md).
+Wave 0 makes the research programme executable without implementing the product. Waves 1–3 establish the first integrated experiment (`v0.1`). Wave 4 tests whether its evidence is robust. Later waves expand domains, add bounded search agents, deliver the local replay workbench and isolated batch execution, and prepare an independently reproduced research preview. Wave order is an integration dependency, not a calendar. The explicit task dependencies are in [TASKS.md](TASKS.md).
 
 ## Capacity and next planning window
 
-Assume one maintainer and one implementation owner per coherent surface. Human reviewer availability, hardware and paid-compute budget are currently unallocated. Plan the next one or two weeks around Waves 1–2 only after measuring the first task's throughput; later tasks are outcome packages to split when prerequisites exist. The conservative dependency graph waits for the previous wave's accepted gate. Within a wave, use disjoint work only when dependencies and shared resources permit it.
+Assume one maintainer and one implementation owner per coherent surface, expanded by open-source contributors claiming bounded quests from [tanduna/quests.json](tanduna/quests.json) and GitHub `quest` issues. Human reviewer availability, hardware and paid-compute budget are currently unallocated. Plan the next one or two weeks around Waves 1–2 only after measuring the first task's throughput; later tasks are outcome packages to split when prerequisites exist. The conservative dependency graph waits for the previous wave's accepted gate. Within a wave, use disjoint work only when dependencies and shared resources permit it.
 
 No numeric experiment ceiling is inferred at foundation time. Each execution packet must declare and obtain the applicable local worker count, CPU/GPU, memory, elapsed-time, disk, subprocess and agent-inference envelope before launch; an unallocated value blocks the run. Measure the first accepted local run before sizing later packets. GPU, cloud, domain-review time and additional workers need explicit allocation.
 

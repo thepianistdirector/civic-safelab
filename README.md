@@ -1,42 +1,59 @@
 # Civic Safelab
 
-**A simulation-only research programme for measuring the privacy–utility tradeoffs of aggregate public-space hazard sensing.**
+**The open-source proving ground for zero-surveillance public-space hazard sensing—measuring how little information is needed to detect physical emergencies while testing whether specified adversaries can reconstruct or link synthetic actors across events in wholly synthetic worlds.**
 
-Civic Safelab is intended to test whether deliberately minimal, non-identifying synthetic sensor signals can detect physical events such as collisions, falls, crowd pressure and acoustic incidents in wholly fictional worlds. It studies event-level evidence, false alarms, missed events, uncertainty, retained information and abuse resistance. It does not study people, intent, criminality or real places.
+Public spaces face a broken binary: deploy invasive mass-surveillance camera and audio networks on vendor promises, or accept zero automated detection for falls, collisions, and crowd-crush emergencies. Civic Safelab is a local, reproducible, 100% synthetic research platform built for privacy researchers, responsible sensing engineers, and independent safety auditors to falsify surveillance-heavy claims and map the privacy–utility frontier—without a single real camera, microphone, person, or external dataset.
 
-Created and maintained by **Lucas Santana** ([thepianistdirector](https://github.com/thepianistdirector)). [Tanduna project](https://tanduna.com/p/civic-safelab) · [Public repository](https://github.com/thepianistdirector/civic-safelab)
+Created and maintained by **Lucas Santana** ([thepianistdirector](https://github.com/thepianistdirector)). [Tanduna project](https://tanduna.com/p/civic-safelab) · [Public repository](https://github.com/thepianistdirector/civic-safelab) · [Contributor quests](tanduna/quests.json) · [Agent & contributor contract](AGENTS.md)
 
-> **Architecture foundation completed.** The three Wave 0 tasks are **DONE**: the architecture contract, outcome/dependency roadmap, and executable next-work packet with a standard-library plan validator. The original 24 scientific/build tasks remain **PLANNED**. No simulator, model integration, application, autonomous research runtime or scientific result is implemented. Acceptance and reproduced checks are recorded in [STATUS.md](STATUS.md).
+> **Current status (2026-12-08):** **Wave 0 (`DONE`)** established the architecture contract, 9-wave roadmap, 27 task contracts, and standard-library plan validator. **Waves 1–8 (`PLANNED`)** are now open for contributors and autonomous execution toward the `v0.1` fictional-plaza 3-policy benchmark (Q1) and the full `v1.0` local synthetic lab with adversarial attacks, bounded search agents, and accessible replay workbench (Q4). No simulator runtime or scientific result is claimed yet. See [STATUS.md](STATUS.md) and [PROGRESS.md](PROGRESS.md).
 
-## Product promise and boundary
+## 12-month vision
 
-The intended product is a local, reproducible synthetic laboratory for privacy researchers, responsible sensing engineers, public-interest technology teams and independent safety evaluators. A mature lab could support large scenario libraries and independent experiment programmes, but scale follows measured need and passed recovery, isolation and evaluation gates.
+By December 2027, running one command in Civic Safelab lets any researcher or auditor generate deterministic multi-space synthetic environments (plazas, transit concourses, dense corridors), benchmark minimal sensing policies under strict truth isolation, attack them with automated reconstruction and cross-event linkability adversaries, search the Pareto frontier with bounded privacy-aware agents, visually inspect misses and abstentions in an accessible local replay workbench, and export a tamper-evident **Privacy–Utility Evidence Bundle** reproducible from scratch. See the full quarterly shipping plan (Q1–Q4) in [ROADMAP.md](ROADMAP.md).
 
-The product boundary is structural:
+## Product promise and hard boundaries
 
-- every world, actor, sensor and event is generated inside a fictional coordinate system;
-- detectors receive only versioned sensor observations, never world truth, scenario labels or actor identifiers;
-- outputs concern aggregate event episodes and bounded space-time cells, never people or individual risk scores;
-- the repository contains no real camera or microphone adapter, media-ingestion path, face/person identifier, watchlist, persistent tracklet, targeting logic, policing recommendation or dispatch integration;
+The product boundary is structural and permanent:
+
+- every world, actor, sensor and event is generated from 100% self-contained synthetic models in fictional local coordinates—**no external datasets or third-party benchmarks**;
+- detectors receive only versioned `SensorObservation` bundles, never `WorldTruth`, scenario labels or actor identifiers;
+- outputs concern aggregate physical event episodes (`EventCandidate`) and `UNKNOWN`/abstention over bounded space-time regions, never people or individual risk scores;
+- the repository contains no real camera or microphone adapter, media-ingestion path, face/person identifier, biometric template, watchlist, persistent tracklet, intent/suspicion scoring, policing recommendation or dispatch integration;
 - synthetic privacy measurements are scoped tests of the designed information flow, not anonymity guarantees and not evidence for real-world effectiveness.
 
 Requests that cross this boundary require a different project and are rejected here rather than placed on a future backlog.
 
-## First useful benchmark
+## How to run
 
-The next build packet is documentation-only `CS-001`: define an observable event ontology and benign-confounder contract for a fictional plaza. It uses no external dataset, downloaded media, model or paid service. It must define event episodes, no-event scenes, an unknown/abstain outcome, matching rules, base-rate assumptions and error-cost categories without identity or intent labels. Numeric thresholds remain unset until that task supplies a stated rationale and maintainer review; no experiment may silently invent them.
+Civic Safelab is Python standard-library-first with minimal dependencies. Today you can validate the entire 9-wave plan graph and the Tanduna contributor quests locally with Python 3.12+:
 
-After Waves 1–3, the first integrated experiment is intended to compare three policies on paired synthetic scenarios:
+```bash
+python3 tools/validate_plan.py
+python3 tools/validate_quests.py
+```
+
+Once Wave 1 code lands (`CS-001`–`CS-003`), run the test suite with:
+
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
+```
+
+These commands currently validate the plan and quest contracts; they do not yet run a simulation or establish scientific evidence.
+
+## First release (`v0.1`, Waves 1–3)
+
+The next eligible build packet is `CS-001` (observable event ontology and benign-confounder contract for a fictional plaza), followed by `CS-002` (privacy threat model) and `CS-003` (deterministic synthetic scenario skeleton). Completing Waves 1–3 ships `v0.1`: one reproducible end-to-end fictional-plaza experiment comparing three policies on paired synthetic scenarios:
 
 1. a controlled high-information synthetic baseline;
-2. coarse occupancy/motion and acoustic-event features;
+2. coarse non-identifying occupancy/motion and acoustic-event features;
 3. event-only multimodal fusion.
 
-The evaluator would report event-level false alarms per simulated sensor-hour, misses, latency, aggregate localization uncertainty, abstention, retained bytes and duration, linkability/reconstruction probes and performance by declared synthetic conditions. It would report an error-cost vector and tradeoff frontier unless stakeholders later approve weights; it would not collapse harms into an invented universal score.
+The evaluator reports event-level false alarms per simulated sensor-hour, misses, latency, aggregate localization uncertainty, abstention, retained bytes and duration, linkability/reconstruction probes, and performance by declared synthetic conditions as a tradeoff vector—never collapsing harms into an invented universal score.
 
 ## Architecture in one paragraph
 
-A versioned scenario generator creates evaluator-only `WorldTruth`. Independent sensor models transform that truth through geometry, occlusion, noise, quantization, latency and missingness into detector-readable `SensorObservation` bundles. Detectors emit aggregate `EventCandidate` records without actor identifiers. A protected evaluator alone joins candidates to truth, applies predeclared episode-matching and privacy probes, and publishes append-only result bundles that include failures and negative results. Agents may propose experiments but cannot read confirmation holdouts, edit accepted specifications or evaluators, extend resource limits, or publish findings. See [ARCHITECTURE.md](ARCHITECTURE.md).
+A versioned scenario generator creates evaluator-only `WorldTruth`. Trusted sensor renderers transform that truth through geometry, occlusion, noise, quantization, latency and missingness into detector-readable `SensorObservation` bundles. Detectors emit aggregate `EventCandidate` records without actor identifiers. A protected evaluator alone joins candidates to truth, applies predeclared episode-matching and privacy probes, and publishes append-only result bundles that include failures and negative results. Agents may propose experiments inside fixed budgets but cannot read confirmation holdouts, edit accepted specifications or evaluators, extend resource limits, or publish findings. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Programme
 
@@ -52,21 +69,20 @@ A versioned scenario generator creates evaluator-only `WorldTruth`. Independent 
 | 7 | Local lab and safe execution | `PLANNED` |
 | 8 | Independent research preview | `PLANNED` |
 
-Read the [architecture](ARCHITECTURE.md), [outcome roadmap](ROADMAP.md), [27 task contracts](TASKS.md), [experiment and evaluation contract](EXPERIMENTS.md), [primary sources and data policy](SOURCES.md) and [current state](STATUS.md). The machine-readable graph is [plan/tasks.json](plan/tasks.json). Validate navigation, IDs and dependency integrity with:
-
-```bash
-python3 tools/validate_plan.py
-```
-
-That command validates the plan; it does not run a simulation or establish scientific evidence.
+Read the [architecture](ARCHITECTURE.md), [outcome roadmap](ROADMAP.md), [27 task contracts](TASKS.md), [experiment and evaluation contract](EXPERIMENTS.md), [primary sources and data policy](SOURCES.md), [current state](STATUS.md), [live progress](PROGRESS.md), [blockers](BLOCKERS.md), and [agent contract](AGENTS.md). The machine-readable task graph is [plan/tasks.json](plan/tasks.json) and the contributor quest catalog is [tanduna/quests.json](tanduna/quests.json).
 
 ## Scientific stop rules
 
 Hold or terminate promotion when evaluator truth reaches a detector, confirmation cases have influenced candidate selection, prohibited fields appear, privacy probes exceed a predeclared boundary, benign confounders dominate false alarms, resource/provenance records are incomplete, or a result depends on an unsupported fidelity assumption. Preserve the failed or negative run as evidence. Domain randomization, photorealism or a successful synthetic benchmark does not close the synthetic-to-real gap.
 
-## Contribute
+## How to contribute (Tanduna or GitHub PR)
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). Work only on an eligible task whose dependencies and authority are satisfied. Dependency adoption, data acquisition, paid compute, external review, publication, deployment and any physical-system connection remain separate decisions.
+We welcome privacy researchers, sensing engineers, auditors, and open-source Python contributors—human or agent-assisted:
+
+1. **Via Tanduna:** Visit [tanduna.com/p/civic-safelab](https://tanduna.com/p/civic-safelab) to claim a scoped quest from [tanduna/quests.json](tanduna/quests.json) (direct Tanduna quest sync is pending launch; pick up the matching GitHub `quest` issues directly meanwhile).
+2. **Via GitHub PR:** Browse open issues labeled `quest` (start with `good first issue` for `CS-001` or `CS-002`), read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md), write a failing test or check first, and open a focused PR against `main`.
+
+Every PR runs automated checks in GitHub Actions CI (`python3 tools/validate_plan.py`, `python3 tools/validate_quests.py`, and `unittest` once `tests/` exists).
 
 ## Related independent projects
 
@@ -80,4 +96,4 @@ These repositories are independently buildable. Shared experiment formats are an
 
 ## License
 
-Original repository content is licensed under **AGPL-3.0-only**; see [LICENSE](LICENSE). Third-party data, models, papers and code retain their own terms. None is bundled in this foundation candidate.
+Original repository content is licensed under **AGPL-3.0-only**; see [LICENSE](LICENSE). Third-party data, models, papers and code retain their own terms. None is bundled in this repository.
