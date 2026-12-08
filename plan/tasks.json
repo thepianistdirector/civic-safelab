@@ -54,7 +54,7 @@
       "id": "CS-001",
       "wave": 1,
       "title": "Define emergencies and benign confounders",
-      "status": "PLANNED",
+      "status": "DONE",
       "dependsOn": [
         "CS-F03"
       ],

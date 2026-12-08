@@ -1,6 +1,6 @@
 # Civic Safelab contributor tasks
 
-The three Wave 0 foundation tasks are **DONE**; the original 24 tasks remain **PLANNED**. [STATUS.md](STATUS.md) is the mutable progress authority; this file and [plan/tasks.json](plan/tasks.json) are synchronized contract views. Update both task descriptions together when scope changes. Tanduna publication/review and task execution are separate operations.
+The three Wave 0 foundation tasks are **DONE**; Wave 1 task `CS-001` is **DONE** and tasks `CS-002`–`CS-024` remain **PLANNED**. [STATUS.md](STATUS.md) is the mutable progress authority; this file and [plan/tasks.json](plan/tasks.json) are synchronized contract views. Update both task descriptions together when scope changes. Tanduna publication/review and task execution are separate operations.
 
 Before an implementation task starts, bind it to an actual repository branch/commit, inspect existing paths and dependencies, identify one primary owner and record the exact verification commands available in that checkout. Proposed directory names below are ownership boundaries to establish, not claims of existing modules. Later outcome packages may need decomposition at their wave gate; do not treat all 24 as one autonomous job.
 
@@ -42,11 +42,11 @@ Foundation status may move from `READY_FOR_REVIEW` to `DONE` only after root/mai
 
 ## CS-001 — Define emergencies and benign confounders
 
-- Wave: 1; status: **PLANNED**; owner: unassigned until accepted by Lucas Santana.
+- Wave: 1; status: **DONE**; owner: director (gemini-4-neon).
 - Dependencies: CS-F03.
 - Owned scope: `docs/benchmarks/`.
 - Acceptance: Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels.
-- Verification: reproduce the stated observable outcome; include one representative invalid/failure case when implementing behavior. Record exact commands and source revision after the harness exists; this plan makes no claim that those commands or tests currently exist.
+- Verification: `python3 tools/validate_plan.py` and `PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v` pass on `docs/benchmarks/plaza-event-contract-v0.1.md`, `docs/benchmarks/plaza-event-contract-v0.1.schema.json`, `docs/benchmarks/plaza-event-examples-v0.1.json`, and `tests/test_event_contract.py` (including 10 invalid negative cases covering all 8 invalid categories).
 - Delivery: focused diff, result/diagnostics, known limitations and a concise reproduction note. Preserve unrelated work.
 ## CS-002 — Write the privacy threat model
 

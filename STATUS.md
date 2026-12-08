@@ -1,6 +1,6 @@
 # Current state
 
-Last updated: 2026-09-07. Maintainer: Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). This file is the mutable status authority; TASKS.md and plan/tasks.json are synchronized projections.
+Last updated: 2026-12-08. Maintainer: Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). This file is the mutable status authority; TASKS.md and plan/tasks.json are synchronized projections.
 
 ## Architecture foundation accepted
 
@@ -11,6 +11,7 @@ The active root accepted the three foundation tasks in dependency order under Lu
 | `CS-F01` Establish the architecture contract | `DONE` | Architecture, experiment and source contracts reviewed; scientific boundaries, evaluator isolation and explicit failure semantics accepted as design requirements. |
 | `CS-F02` Establish the outcome/dependency roadmap | `DONE` | Roadmap and task graph reviewed; all 24 original contracts and eight scientific gates preserved, with only the foundation entry dependency added. |
 | `CS-F03` Establish the executable next-work packet and repository-plan validation | `DONE` | Next-work packet reviewed; python3 tools/validate_plan.py and eight root negative probes passed on the accepted foundation diff. |
+| `CS-001` Define emergencies and benign confounders | `DONE` | Authored `docs/benchmarks/plaza-event-contract-v0.1.md`, machine-readable schema and synthetic valid/invalid examples under `docs/benchmarks/`, plus stdlib contract tests (`tests/test_event_contract.py`). All unresolved numeric thresholds remain visibly `UNSET`. |
 
 ## Reproduced verification
 
@@ -24,10 +25,10 @@ These checks verify plan consistency and failure handling. They do not prove the
 
 ## Next work and limits
 
-CS-001 is the next eligible bounded packet. Its work instructions, owned paths, acceptance, unresolved decisions and stop conditions are in [TASKS.md](TASKS.md). Original tasks CS-001 through CS-024 remain **PLANNED**; scientific work has not started.
+`CS-002` (Write the privacy threat model) is now the next eligible bounded packet (`CS-001` is `DONE`). Its work instructions, owned paths, acceptance, unresolved decisions and stop conditions are in [TASKS.md](TASKS.md). Tasks `CS-002` through `CS-024` remain **PLANNED**; no simulator execution or scientific result is claimed yet.
 
-Exact benchmark/model/data choices, reuse rights, compatible numerical dependencies, allocated hardware/compute, qualified domain review and protected-evaluator runtime evidence remain unresolved where their tasks require them. No dependency, model weights or dataset was installed or acquired for this foundation. No benchmark compute, hosted research service or physical-system connection was run.
+Exact modeling thresholds marked `UNSET` in `docs/benchmarks/plaza-event-contract-v0.1.md`, compatible numerical dependencies, allocated hardware/compute, qualified domain review and protected-evaluator runtime evidence remain unresolved where their tasks require them. No external dataset, model weights or third-party package was installed or acquired. No benchmark compute, hosted research service or physical-system connection was run.
 
-Current implementation: project architecture, roadmap, task contracts, source and experiment requirements, next-work instructions and standard-library plan validation only. Runtime, scientific/performance outcomes, independent reproduction and user validation remain **NOT TESTED / NONE CLAIMED**.
+Current implementation: project architecture, roadmap, task contracts, source and experiment requirements, standard-library plan validation, and the `CS-001` fictional-plaza event & benign-confounder contract (`docs/benchmarks/`) with stdlib contract tests (`tests/test_event_contract.py`). Simulation runtime, scientific/performance outcomes, independent reproduction and user validation remain **NOT TESTED / NONE CLAIMED**.
 
 GitHub is the source for this completed architecture batch. Tanduna's native publication and execution states are separate: the owner story may link this evidence, but a native task must not be marked as a runner-reviewed completion without that workflow's evidence.

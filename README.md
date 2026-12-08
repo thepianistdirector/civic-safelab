@@ -6,7 +6,7 @@ Public spaces face a broken binary: deploy invasive mass-surveillance camera and
 
 Created and maintained by **Lucas Santana** ([thepianistdirector](https://github.com/thepianistdirector)). [Tanduna project](https://tanduna.com/p/civic-safelab) · [Public repository](https://github.com/thepianistdirector/civic-safelab) · [Contributor quests](tanduna/quests.json) · [Agent & contributor contract](AGENTS.md)
 
-> **Current status (2026-12-08):** **Wave 0 (`DONE`)** established the architecture contract, 9-wave roadmap, 27 task contracts, and standard-library plan validator. **Waves 1–8 (`PLANNED`)** are now open for contributors and autonomous execution toward the `v0.1` fictional-plaza 3-policy benchmark (Q1) and the full `v1.0` local synthetic lab with adversarial attacks, bounded search agents, and accessible replay workbench (Q4). No simulator runtime or scientific result is claimed yet. See [STATUS.md](STATUS.md) and [PROGRESS.md](PROGRESS.md).
+> **Current status (2026-12-08):** **Wave 0 (`DONE`)** established the architecture contract, 9-wave roadmap, 27 task contracts, and standard-library plan validator. **Wave 1 (`IN_PROGRESS`)** has completed `CS-001` (fictional-plaza event & benign-confounder contract under `docs/benchmarks/`); **`CS-002`** (privacy threat model) and **`CS-003`** (deterministic scenario skeleton) are next toward the `v0.1` fictional-plaza 3-policy benchmark (Q1) and the full `v1.0` local synthetic lab (Q4). No simulator runtime or scientific result is claimed yet. See [STATUS.md](STATUS.md) and [PROGRESS.md](PROGRESS.md).
 
 ## 12-month vision
 
@@ -43,7 +43,7 @@ These commands currently validate the plan and quest contracts; they do not yet 
 
 ## First release (`v0.1`, Waves 1–3)
 
-The next eligible build packet is `CS-001` (observable event ontology and benign-confounder contract for a fictional plaza), followed by `CS-002` (privacy threat model) and `CS-003` (deterministic synthetic scenario skeleton). Completing Waves 1–3 ships `v0.1`: one reproducible end-to-end fictional-plaza experiment comparing three policies on paired synthetic scenarios:
+The first Wave 1 packet `CS-001` (observable event ontology and benign-confounder contract for a fictional plaza, [docs/benchmarks/plaza-event-contract-v0.1.md](docs/benchmarks/plaza-event-contract-v0.1.md)) is **DONE**; the next eligible packet is `CS-002` (privacy threat model), followed by `CS-003` (deterministic synthetic scenario skeleton). Completing Waves 1–3 ships `v0.1`: one reproducible end-to-end fictional-plaza experiment comparing three policies on paired synthetic scenarios:
 
 1. a controlled high-information synthetic baseline;
 2. coarse non-identifying occupancy/motion and acoustic-event features;
@@ -60,7 +60,7 @@ A versioned scenario generator creates evaluator-only `WorldTruth`. Trusted sens
 | Wave | Outcome | Current state |
 | --- | --- | --- |
 | 0 | Architecture and research-programme foundation | `DONE` |
-| 1 | Event and privacy contract | `PLANNED` |
+| 1 | Event and privacy contract | `IN_PROGRESS` |
 | 2 | World and sensor models | `PLANNED` |
 | 3 | First privacy–utility comparison | `PLANNED` |
 | 4 | Adversarial evaluation | `PLANNED` |
