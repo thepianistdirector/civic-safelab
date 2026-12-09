@@ -43,7 +43,7 @@
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
       "theme": "The first full comparison: three sensing designs on one made-up plaza",
-      "summary": "Six two-week waves and 47 quests take the lab from plans to a working comparison. First a repeatable plaza anyone can run; then walkers and scripted emergencies; then simulated microphones and cameras that cannot identify anyone; then transparent detectors that say \"I don't know\" when they cannot tell; then honest scoring of every miss, false alarm and privacy cost; and finally v0.1, where one command compares a high-detail baseline, coarse features and event-only alerts, keeps failed runs and proves the run repeats exactly.",
+      "summary": "Six two-week waves and 54 published quests take the lab from plans to a working comparison. First a repeatable plaza anyone can run; then walkers and scripted emergencies; then simulated microphones and cameras that cannot identify anyone; then transparent detectors that say \"I don't know\" when they cannot tell; then honest scoring of every miss, false alarm and privacy cost; and finally v0.1, where one command compares a high-detail baseline, coarse features and event-only alerts, keeps failed runs and proves the run repeats exactly.",
       "goals": [
         "Anyone can run `python -m civic_safelab` on a laptop and get the same plaza from the same seed.",
         "Scripted falls, collisions and crowd build-ups, plus harmless look-alikes, in a hidden answer key.",
