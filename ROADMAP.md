@@ -38,7 +38,7 @@ The machine-readable version of this section and of the quarter plan below is [t
 
 ## This quarter: six two-week waves (Q1 · Dec 2026–Feb 2027)
 
-The first quarter is 54 quests in six two-week delivery waves, ending in `v0.1`, and all of them are published on Tanduna. `CS-002` and `CS-003` are in plan `tpub_7a6b416708aca99a188f524f1104ad2b`; the other 52 are in plan `tpub_0610957a892471d5e023de90fbc0a268`. Every quest except `CS-003.7` starts after `CS-002` and `CS-003` merge. The exact grouping, task ids and dependencies are in [tanduna/quarter-plan.json](tanduna/quarter-plan.json). Delivery waves are calendar slices of the programme Waves 1–3 below (they split `CS-004` to `CS-009` into small quests, plus a few additions); the programme wave gates still apply.
+The first quarter is 54 quests in six two-week delivery waves, ending in `v0.1`, and all of them are published on Tanduna. `CS-002` and `CS-003` are in plan `tpub_7a6b416708aca99a188f524f1104ad2b`; the other 52 are in plan `tpub_0610957a892471d5e023de90fbc0a268`. Of those 52, every quest except `CS-003.7` starts after `CS-002` and `CS-003` merge. The exact grouping, task ids and dependencies are in [tanduna/quarter-plan.json](tanduna/quarter-plan.json). Delivery waves are calendar slices of the programme Waves 1–3 below (they split `CS-004` to `CS-009` into small quests, plus a few additions); the programme wave gates still apply.
 
 | Delivery wave | Dates | What a user can do when it lands | Quests |
 | --- | --- | --- | --- |

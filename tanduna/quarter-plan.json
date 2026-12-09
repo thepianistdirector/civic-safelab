@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "quarter": "Q1 · Dec 2026–Feb 2027",
-  "note": "All 54 quests of the quarter are published on Tanduna. CS-002 and CS-003 are in plan tpub_7a6b416708aca99a188f524f1104ad2b; the other 52 are in plan tpub_0610957a892471d5e023de90fbc0a268 (poll prp_a548859617dd382153ca9089f95be4a4, self-reviewed PASSED). Every quest except CS-003.7 also waits for CS-002 and CS-003 to merge; that cross-plan prerequisite is stated in each quest's text, not in dependsOn.",
+  "note": "All 54 quests of the quarter are published on Tanduna. CS-002 and CS-003 are in plan tpub_7a6b416708aca99a188f524f1104ad2b; the other 52 are in plan tpub_0610957a892471d5e023de90fbc0a268 (poll prp_a548859617dd382153ca9089f95be4a4, self-reviewed PASSED). Of those 52, every quest except CS-003.7 also waits for CS-002 and CS-003 to merge; that cross-plan prerequisite is stated in each quest's text, not in dependsOn.",
   "waves": [
     {
       "name": "Wave 1 · Dec 8–21: A repeatable plaza anyone can run",
