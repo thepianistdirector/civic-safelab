@@ -1,15 +1,10 @@
-# Contributing to Civic Safelab
+# Contributing to Civic SafeLab
 
-Welcome! Civic Safelab is an open-source, 100% synthetic research platform for measuring the privacy–utility tradeoffs of aggregate public-space hazard sensing. Start by reading [README.md](README.md), [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [STATUS.md](STATUS.md), and [ARCHITECTURE.md](ARCHITECTURE.md). All code, docs, issues, and commits are written in English. Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)) is the project owner.
+## 1. Check the work before claiming it
 
-## 1. Pick a quest
+Read [the contributor contract](AGENTS.md) and [current evidence](STATUS.md). Choose one [quest](tanduna/QUESTS.md), read its full live brief, check claims, revision and open PRs, then confirm the prerequisites are on main. The ten [GitHub issue briefs](tanduna/quests.json) describe parent tasks. Avoid opening a second effort for the same outcome.
 
-You can contribute either through **[Tanduna](https://tanduna.com/p/civic-safelab)** (quests `CS-002`–`CS-010` are saved there as tasks awaiting maintainer publication; use GitHub `quest` issues meanwhile) or directly via a **GitHub pull request**:
-
-- Browse the machine-readable quest catalog in [tanduna/quests.json](tanduna/quests.json) or open GitHub issues labeled `quest`.
-- New to the repo? Look for issues also labeled `good first issue` (start with `CS-002` in Wave 1; `CS-001` is done).
-- Check the quest's `depends_on` list and [STATUS.md](STATUS.md) to make sure its prerequisites are satisfied before starting.
-- Keep each PR focused on one bounded quest and its declared `scope_paths`. Preserve unrelated files and avoid speculative abstractions.
+Start with the CS-002 refusal test if unclaimed. CS-003 waits for its merge. All 48 subsequent briefs require both merges, even where a badge says ready. Programme gates also apply. If scope conflicts with privacy or another contributor owns the work, stop that item. Use the published branch or quest link and a valid linked claim for Tanduna submissions.
 
 ## 2. Develop test-first with minimal dependencies
 
@@ -20,7 +15,7 @@ You can contribute either through **[Tanduna](https://tanduna.com/p/civic-safela
   python3 tools/validate_plan.py
   python3 tools/validate_quests.py
   ```
-  Once `tests/` exists, run:
+  Run the full suite.
   ```bash
   PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
   ```
@@ -43,8 +38,12 @@ In your PR description, include:
 2. Exact commands run and observed before/after output (never fabricate or imply unrun checks).
 3. Known limitations, `UNSET` decisions, and explicit out-of-scope items.
 
-Submitting a PR does not authorize automatic merge, release, deployment, or real-world action. Do not post sensitive vulnerabilities, personal data, or credentials publicly.
+Keep PRs in draft until CI is green and independent Opus 5.5 and Gemini 4 Neon approvals cover the current head. Recheck after every push. Record completion only after merge and acceptance. Do not post sensitive vulnerabilities, personal data, or credentials publicly.
 
 ## License
 
 Contributions of original material must be compatible with **[AGPL-3.0-only](LICENSE)**. Keep any third-party attribution intact and never copy paper text or external datasets into the repository.
+
+## Maintain the roadmap
+
+[STATUS.md](STATUS.md) governs completion. Keep [TASKS.md](TASKS.md), [plan/tasks.json](plan/tasks.json) and the issue briefs aligned. For presentation, edit [roadmap.json](tanduna/roadmap.json) and [quarter-plan.json](tanduna/quarter-plan.json), then run `python3 tools/render_roadmap.py` and `python3 tools/render_roadmap.py --check`. The generator preserves the scientific gates outside the marked calendar. Updating these files does not publish on Tanduna.

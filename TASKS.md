@@ -36,7 +36,7 @@ Foundation status may move from `READY_FOR_REVIEW` to `DONE` only after root/mai
 - Evidence candidate: `python3 tools/validate_plan.py` exits zero on the foundation candidate and reports the task/wave counts; a deliberately invalid in-memory graph is rejected by the validator self-check.
 - Prohibitions: validation is not simulation, scientific evaluation, root acceptance, commit/push/publication or deployment authority.
 
-## Next eligible build packet after Wave 0 acceptance
+## Accepted first packet after Wave 0
 
 `CS-001` owns `docs/benchmarks/plaza-event-contract-v0.1.md`. It may add a documented machine-readable schema and wholly synthetic examples under `docs/benchmarks/`, without dependencies. Required sections are scope/non-goals; event episode records; observable physical criteria; benign confounders and no-event exposure; `UNKNOWN`/abstention; overlap and matching rules; base-rate assumptions; error-cost categories; invalid cases; evaluator-only fields; and unresolved decisions. Thresholds require a stated source or modeling rationale and maintainer review. If the rationale is unavailable, mark the value `UNSET`, stop before experiment execution and report the decision needed. Acceptance evidence is document review plus `python3 tools/validate_plan.py`; no simulator or detector run is claimed.
 
@@ -46,13 +46,13 @@ Foundation status may move from `READY_FOR_REVIEW` to `DONE` only after root/mai
 - Dependencies: CS-F03.
 - Owned scope: `docs/benchmarks/`.
 - Acceptance: Specify observable event labels, base-rate assumptions, no-event scenes and an unknown/abstain class; exclude intent and identity labels.
-- Verification: `python3 tools/validate_plan.py` and `PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v` pass on `docs/benchmarks/plaza-event-contract-v0.1.md`, `docs/benchmarks/plaza-event-contract-v0.1.schema.json`, `docs/benchmarks/plaza-event-examples-v0.1.json`, and `tests/test_event_contract.py` (including 10 invalid negative cases covering all 8 invalid categories).
+- Verification: `python3 tools/validate_plan.py` and `PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v` pass on `docs/benchmarks/plaza-event-contract-v0.1.md`, `docs/benchmarks/plaza-event-contract-v0.1.schema.json`, `docs/benchmarks/plaza-event-examples-v0.1.json`, and `tests/test_event_contract.py` (including 18 negative examples).
 - Delivery: focused diff, result/diagnostics, known limitations and a concise reproduction note. Preserve unrelated work.
 ## CS-002 — Write the privacy threat model
 
 - Wave: 1; status: **PLANNED**; owner: unassigned until accepted by Lucas Santana.
 - Dependencies: CS-001.
-- Owned scope: `docs/privacy/`.
+- Owned scope: `docs/privacy/`, `tests/test_privacy_contract.py`.
 - Acceptance: Define allowed features, retention limits, evaluator-only truth and reconstruction/linkability adversaries.
 - Verification: reproduce the stated observable outcome; include one representative invalid/failure case when implementing behavior. Record exact commands and source revision after the harness exists; this plan makes no claim that those commands or tests currently exist.
 - Delivery: focused diff, result/diagnostics, known limitations and a concise reproduction note. Preserve unrelated work.
