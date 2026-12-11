@@ -20,6 +20,10 @@ The December 8 maintainer pause ended with the new implementation brief. [PR #1]
 
 The two original briefs pin `787e47a`. The subsequent changes through `12ed7b0f` cover documentation and assets. Recheck main before work. CS-003-A and CS-016-A appeared available despite explicit merge prerequisites in their briefs.
 
+## Submitted for review
+
+The [rulebook draft](https://github.com/thepianistdirector/civic-safelab/pull/21) checks proposed field inventories. The [aggregate review draft](https://github.com/thepianistdirector/civic-safelab/pull/22) builds on it to show a bounded arithmetic decision and two hard refusals. They carry no Tanduna claim or completion. The scenario skeleton remains blocked on the privacy merge.
+
 ## Tracking
 
 - Programme tracking issue: https://github.com/thepianistdirector/civic-safelab/issues/2

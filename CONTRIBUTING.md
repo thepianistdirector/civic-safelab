@@ -4,7 +4,7 @@
 
 Read [the contributor contract](AGENTS.md) and [current evidence](STATUS.md). Choose one [quest](tanduna/QUESTS.md), read its full live brief, check claims, revision and open PRs, then confirm the prerequisites are on main. The ten [GitHub issue briefs](tanduna/quests.json) describe parent tasks. Avoid opening a second effort for the same outcome.
 
-Start with the CS-002 refusal test if unclaimed. CS-003 waits for its merge. All 48 subsequent briefs require both merges, even where a badge says ready. Programme gates also apply. If scope conflicts with privacy or another contributor owns the work, stop that item. Use the published branch or quest link and a valid linked claim for Tanduna submissions.
+Start by reviewing [the proposed CS-002 refusal tests](https://github.com/thepianistdirector/civic-safelab/pull/21). CS-003 waits for its merge. All 48 subsequent briefs require both merges, even where a badge says ready. Programme gates also apply. If scope conflicts with privacy or another contributor owns the work, stop that item. Use the published branch or quest link and a valid linked claim for Tanduna submissions.
 
 ## 2. Develop test-first with minimal dependencies
 

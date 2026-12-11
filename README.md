@@ -26,9 +26,15 @@ Expect four event tests and two successful validators. The tests check six valid
 
 **Why aggregation matters.** Imagine a rule that keeps only “10–19”. Counts of 12 and 18 would look identical. Both meet “at least 10”. Whether either meets “at least 15” is unknowable from the bucket alone. These are teaching numbers. They set no experiment threshold. A range like this expresses information loss, not sampling uncertainty.
 
+## Try the separate aggregate exercise
+
+The [reviewer demo](https://github.com/thepianistdirector/civic-safelab/blob/bc5416f71c02f85b241e470e06cbc35b23d96b1a/docs/aggregate-review.md) is available in [draft #22](https://github.com/thepianistdirector/civic-safelab/pull/22), built on [the proposed rulebook](https://github.com/thepianistdirector/civic-safelab/pull/21). On that revision, run `python3 tools/review_counts.py` for a text decision or `python3 tools/review_counts.py --html > review.html` for an offline report.
+
+Four invented counts become two pairs of buckets. The mean could be anywhere from 15 to 24. “At least 20” returns **INSUFFICIENT EVIDENCE**. The example uses no simulator or external data.
+
 ## Make a first contribution
 
-Start with [CS-002](https://tanduna.com/projects/civic-safelab/quests/tsk_f03ed403671c6b057d0acd89a699d098). Check current claims and open PRs before taking it. Try a failing test that hides an evaluator label inside an otherwise permitted coarse field. A refusal should explain the violation without echoing the value. Follow the [contributor guide](CONTRIBUTING.md) and [project contract](AGENTS.md).
+Review [CS-002](https://tanduna.com/projects/civic-safelab/quests/tsk_f03ed403671c6b057d0acd89a699d098). Check current claims and open PRs first. Compare a valid declaration with the nested truth-label refusal in [the proposed fixtures](https://github.com/thepianistdirector/civic-safelab/blob/5dd1b4c46f1d34d3aa04346e9724bdcbc4175fff/docs/privacy/privacy-policy-examples-v0.1.json). Look for a missing negative case and write a failing test before proposing a change. A refusal should explain the violation without echoing the value. Follow the [contributor guide](CONTRIBUTING.md) and [project contract](AGENTS.md).
 
 ## What counts as evidence
 
