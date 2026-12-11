@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "contractId": "privacy-threat-model-v0.1",
+  "synthetic_only": true,
+  "valid_cases": [
+    {
+      "case_id": "raw_synthetic_baseline",
+      "policy": {
+        "tier": "raw_synthetic_baseline",
+        "read": [
+          "synthetic_grid_frame"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "coarse_features",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "event_only_fusion",
+      "policy": {
+        "tier": "event_only_fusion",
+        "read": [
+          "event_class",
+          "abstention_reason"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "actor-handles",
+      "reason": "evaluator-only",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "actor_handles"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "biometric",
+      "reason": "prohibited",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "face_embedding"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "device",
+      "reason": "prohibited",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "device_id"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "path",
+      "reason": "prohibited",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "media_path"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "uri",
+      "reason": "undeclared input",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "rtsp://example.invalid"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "truth",
+      "reason": "evaluator-only",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "Ground_Truth_Class"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "nested",
+      "reason": "invalid inventory",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          {
+            "world_truth_id": 1
+          }
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "unknown",
+      "reason": "undeclared input",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "unlisted"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "raw-grid",
+      "reason": "undeclared input",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "synthetic_grid_frame"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "event-grid",
+      "reason": "undeclared input",
+      "policy": {
+        "tier": "event_only_fusion",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "raw-export",
+      "reason": "undeclared export",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "raw_synthetic_baseline_frames.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "truth-export",
+      "reason": "undeclared export",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "world_truth.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "extra-export",
+      "reason": "undeclared export",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "extra.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "keep",
+      "reason": "retention blocked",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [
+          "cell_occupancy_counts"
+        ],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    },
+    {
+      "case_id": "missing-disposal",
+      "reason": "disposal required",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "never"
+      }
+    },
+    {
+      "case_id": "extra",
+      "reason": "invalid declaration",
+      "policy": {
+        "tier": "coarse_features",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window",
+        "comment": "unexpected"
+      }
+    },
+    {
+      "case_id": "tier",
+      "reason": "unknown tier",
+      "policy": {
+        "tier": "unknown",
+        "read": [
+          "cell_occupancy_counts"
+        ],
+        "retain": [],
+        "export": [
+          "aggregate_metrics.json"
+        ],
+        "disposal": "discard_after_window"
+      }
+    }
+  ]
+}
