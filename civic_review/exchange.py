@@ -9,7 +9,7 @@ from .arguments import Once, Parser
 from .analysis import equity_report, privacy_review
 from .appeals import CHANGES, LIMIT, challenge, current, decide, new, preview, suggest
 from .ledger import CASES, digest, subject
-from .precedent import replay
+from .precedent import missing_reason, replay
 
 SECTIONS = ("appeal", "equity", "privacy")
 MAX_BYTES = 4096
@@ -87,9 +87,15 @@ def package(docket, section):
     state = current(docket)
     evidence = _section(docket, section)
     base = digest(docket)
-    if replay(docket["case"])["finding"] == "CONTROL_FAILED":
+    result = replay(docket["case"])
+    if result["finding"] == "CONTROL_FAILED":
         proposal = None
         note = "A control failed. Stop and investigate the comparison. This export is read-only."
+    elif result["finding"] == "INSUFFICIENT_EVIDENCE" and result["proposed_change"] is None:
+        proposal = None
+        reason = ("Insufficient evidence for an edit." if section == "privacy"
+                  else missing_reason(result["target"]))
+        note = reason + " This export is read-only."
     elif len(docket["history"]) >= LIMIT - 1:
         proposal = None
         note = "This export is read-only. Check local recovery capacity before continuing."
@@ -114,10 +120,12 @@ def package(docket, section):
     lines = ["# Second service review", "", "Fictional aggregates only. MODEL ASSUMPTION.",
              "", focus, "", *[f"- {k.replace('_', ' ')} — {v}" for k, v in evidence.items()],
              "", "Current disposition · " + state["disposition"], note,
-             "", "If editable, edit only `change` in proposal.json. Return that file for human review.",
-             "UPHOLD requests accountability. DEFER requests more evidence. "
-             "PRIVACY requests a disclosure review. No choice changes the ledger.",
-             "", f"Report digest `{digest(report)}`", ""]
+             ""]
+    if proposal is not None:
+        lines += ["Edit only `change` in proposal.json. Return that file for human review.",
+                  "UPHOLD requests accountability. DEFER requests more evidence. "
+                  "PRIVACY requests a disclosure review. No choice changes the ledger.", ""]
+    lines += [f"Report digest `{digest(report)}`", ""]
     return {"REVIEW.md": "\n".join(lines), "report.json": encode(report),
             "proposal.json": encode(proposal)}
 

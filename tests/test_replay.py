@@ -80,18 +80,58 @@ class ReplayTests(unittest.TestCase):
             self.assertEqual(invoke("appeal.propose")["proposal"]["change"], "UPHOLD")
             self.assertEqual(challenge()["evidence"]["other_obligation"], "UNMET(10)")
 
-    def test_changed_control_histogram_stops_all_automatic_proposals(self):
+    def test_actual_control_runs_through_ledger_without_mocks(self):
+        from civic_review.ledger import _compare_fixture, fixture
+        from civic_review.precedent import _replay_report
+        for plan, patch in (("B", dict(waits=[[8, 30]], unserved=10, unassigned=10)),
+                            ("A", dict(waits=[[7, 30], [14, 10]]))):
+            with self.subTest(plan=plan):
+                data = fixture()
+                report = _compare_fixture(data)
+                self.assertEqual(_replay_report(report), invoke("challenge.replay"))
+                row = next(r for r in data["plans"][plan]["groups"]
+                           if (r["district"], r["service"], r["call"]) ==
+                           ("STATION", "MEDICAL", "ABLE"))
+                row.update(patch)
+                result = _replay_report(_compare_fixture(data))
+                self.assertNotEqual(report["digest"], result["input_digest"])
+                self.assertEqual(result["finding"], "CONTROL_FAILED")
+                self.assertEqual(result["control"]["finding"], "CONTROL_FAILED")
+                self.assertIsNone(result["proposed_change"])
+
+    def test_missing_time_is_not_an_unknown_outcome(self):
         from unittest.mock import patch
-        from civic_review.precedent import _control_row
-        intact = _control_row()
-        altered = dict(intact, waits=[[8, 30]], unserved=10, unassigned=10)
-        with patch("civic_review.precedent._control_row",
-                   side_effect=[intact, altered] * 8):
-            result = invoke("challenge.replay")
-            self.assertEqual(result["finding"], "CONTROL_FAILED")
-            self.assertIsNone(result["proposed_change"])
-            self.assertIsNone(invoke("appeal.propose")["proposal"])
-            for section in ("appeal", "privacy", "equity"):
-                files = package(new(), section)
-                self.assertIn("control failed", files["REVIEW.md"])
-                self.assertIsNone(json.loads(files["proposal.json"]))
+        from civic_review.ledger import _group
+        for plan in ("A", "B"):
+            def untimed(name, group, case):
+                row = _group(name, group, case)
+                if name == plan and group == ("STATION", "FIRE", "UNABLE"):
+                    row.update(waits=[[12, 39]], untimed=1, unserved=0, unassigned=0)
+                return row
+
+            with self.subTest(plan=plan), patch("civic_review.ledger._group", untimed):
+                result = invoke("challenge.replay")
+                self.assertEqual(result["finding"], "INSUFFICIENT_EVIDENCE")
+                self.assertIsNone(result["proposed_change"])
+                response = invoke("appeal.propose")
+                self.assertIsNone(response["proposal"])
+                self.assertIn("wait times", response["reason"])
+                self.assertNotIn("unknown", response["reason"])
+                for section in ("appeal", "equity"):
+                    files = package(new(), section)
+                    self.assertIsNone(json.loads(files["proposal.json"]))
+                    self.assertIn("wait times", files["REVIEW.md"])
+                    self.assertNotIn("DEFER", files["REVIEW.md"])
+
+    def test_equal_answered_means_do_not_favour_a(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def tie(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "A" and group == ("STATION", "FIRE", "UNABLE"):
+                row.update(waits=[[18, 40]])
+            return row
+
+        with patch("civic_review.ledger._group", tie):
+            self.assertEqual(challenge()["flawed_suggestion"]["plan"], "ABSTAIN")

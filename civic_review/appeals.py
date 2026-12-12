@@ -37,7 +37,8 @@ def challenge(case="station"):
                   if _focus(c, case) and c["service"] == service and c["plan"] == "B")
     coarse = privacy_review(case)["policies"][1]
     means = {p: focus[p]["mean_minutes"] for p in ("A", "B")}
-    choice = "ABSTAIN" if UNKNOWN in means.values() else min(means, key=means.get)
+    choice = ("ABSTAIN" if UNKNOWN in means.values() or means["A"] == means["B"]
+              else min(means, key=means.get))
     return {
         "case": case, "version": 1, "claim": "MODEL ASSUMPTION", "outcome": "OPEN",
         "question": "Should B replace A because the answered mean is shorter?",

@@ -1,19 +1,19 @@
 """Transfer a challenge between fictional groups, never an automatic ruling."""
 from .analysis import _delay
-from .ledger import UNKNOWN, compare, digest, measure, subject
+from .ledger import UNKNOWN, compare, digest, subject
 
 
-def _inspect(report, group):
+def _rows(report, group):
     def matches(row):
         return (row["district"], row["service"], row["call"]) == group
 
     plans = report["plans"]
-    a, b = (next(row for row in plans[p]["groups"] if matches(row)) for p in ("A", "B"))
-    return _pair(a, b)
+    return tuple(next(row for row in plans[p]["groups"] if matches(row)) for p in ("A", "B"))
 
 
 def _pair(a, b):
     return {
+        "reference_unknown": a["unknown"], "reference_untimed": a["untimed"],
         "support": b["needed"], "unknown": b["unknown"], "untimed": b["untimed"],
         "unassigned": b["unassigned"], "P90_change": _delay(b["need_p90"], a["need_p90"]),
         "unserved_change": b["unserved"] - a["unserved"],
@@ -23,44 +23,61 @@ def _pair(a, b):
 
 
 def _match(row):
-    if row["unknown"] or row["untimed"] or row["answered_mean_lower"] == UNKNOWN:
+    if (row["unknown"] or row["untimed"] or row["reference_unknown"]
+            or row["reference_untimed"] or row["answered_mean_lower"] == UNKNOWN):
         return "INSUFFICIENT_EVIDENCE"
     if row["answered_mean_lower"] and row["unassigned"] and row["unserved_change"] > 0:
         return "CHALLENGE_REPRODUCED"
     return "NO_MATCH"
 
 
-def _control_row():
-    """A fixed fully served reference independent of either plan."""
-    return dict(district="STATION", service="MEDICAL", call="UNABLE",
-                needed=40, acknowledged=40, waits=[[8, 30], [14, 10]], unserved=0,
-                unassigned=0, unknown=0, untimed=0, false_referrals=0,
-                privacy_objections=0, harms=0)
+def _control(report):
+    # Neither service under appeal belongs to this able-to-call stratum.
+    group = ("STATION", "MEDICAL", "ABLE")
+    left, right = _rows(report, group)
+    comparison = _pair(left, right)
+    # Hand count for the unchanged reference: 30 at 8 minutes, 10 at 14.
+    expected = (40, 40, 9.5, 14)
+    observed = (left["needed"], left["timed"], left["mean_minutes"], left["need_p90"])
+    passed = left == right and observed == expected and _match(comparison) == "NO_MATCH"
+    return {"subject": list(group), "input_digest": digest([left, right]),
+            "finding": "NO_MATCH" if passed else "CONTROL_FAILED", **comparison}
 
 
 def replay(case="station"):
-    """Apply only the precedent's factual conditions to the second service."""
+    """Apply the precedent to one of the built-in comparisons."""
+    return _replay_report(compare(case))
+
+
+def _replay_report(report):
+    case = report["case"]
     district, service, call = group = subject(case)
     other = (district, "MEDICAL" if service == "FIRE" else "FIRE", call)
-    report = compare(case)
-    target = _inspect(report, group)
-    companion = _inspect(report, other)
-    left, right = _control_row(), _control_row()
-    control = _pair(measure(left), measure(right))
-    check = _match(control)
+    target = _pair(*_rows(report, group))
+    companion = _pair(*_rows(report, other))
+    control = _control(report)
     finding = _match(target)
-    if left != right or check != "NO_MATCH":
+    if control["finding"] == "CONTROL_FAILED":
         finding = "CONTROL_FAILED"
     elif finding == _match(companion) == "CHALLENGE_REPRODUCED":
         finding = "BOTH_SERVICES_REPRODUCED"
-    advice = {"BOTH_SERVICES_REPRODUCED": "UPHOLD", "CHALLENGE_REPRODUCED": "UPHOLD",
-              "INSUFFICIENT_EVIDENCE": "DEFER"}
+    advice = {"BOTH_SERVICES_REPRODUCED": "UPHOLD", "CHALLENGE_REPRODUCED": "UPHOLD"}
+    if target["unknown"] or target["reference_unknown"]:
+        advice["INSUFFICIENT_EVIDENCE"] = "DEFER"
     evidence = {"version": 1, "case": case, "subject": list(group),
                 "precedent": "STATION-SECOND-SERVICE-v1",
                 "input_digest": report["digest"], "target": target,
                 "other": {"subject": list(other), "finding": _match(companion), **companion},
-                "control": {"finding": check, "input_digest": digest([left, right]), **control},
+                "control": control,
                 "finding": finding}
     return {**evidence, "claim": "MODEL ASSUMPTION", "evidence_digest": digest(evidence),
             "authority": "HUMAN_REVIEW_REQUIRED",
             "proposed_change": advice.get(finding)}
+
+
+def missing_reason(target):
+    if target["unknown"] or target["reference_unknown"]:
+        return "Some outcomes are unknown. Request evidence before a decision."
+    if target["untimed"] or target["reference_untimed"]:
+        return "All outcomes are known. Some qualified responses lack wait times."
+    return "There are too few timed responses to compare answered means."

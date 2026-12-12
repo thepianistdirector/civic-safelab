@@ -145,8 +145,12 @@ def measure(row):
 
 def compare(case="station"):
     """service.compare v1. Return counts by obligation, never a count of people."""
-    data = fixture(case)
+    return _compare_fixture(fixture(case))
+
+
+def _compare_fixture(data):
     validate(data)
+    case = data["case"]
     results = {}
     for name, plan in data["plans"].items():
         groups = [measure(row) for row in plan["groups"]]
