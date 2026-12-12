@@ -67,6 +67,21 @@ details, session links and credentials private.
   the affected vote even without valid effort. Ambiguous evidence can invalidate
   both votes. Supplementary reviews grant no vote.
 
+### When evidence changes
+
+Keep all owner records intact, including objections. Editing or deleting a
+marked owner comment, including removing its marker, records a failure for
+that PR and head even when CI is unavailable. Later evaluations and the
+pre-integration check read the entire commit status history. This failure
+blocks reuse of the head, including when a newer run reports success.
+An unavailable or incomplete history blocks verification.
+
+If the target moves, stop and rebuild the plan. A historical disposition on the
+same head still requires the exact pinned evidence and original order. Never
+delete a stale disposition to retry it. On a subsequent head, only fresh
+independent votes recorded after the last superseded disposition can qualify
+through ordinary review. All normal review and spending limits still apply.
+
 ## Pinned historical records
 
 Only the [sealed list](grouped-reviews.json) can select the exceptional route.
@@ -86,6 +101,12 @@ comment IDs `technical` and `supplementary`.
 Both final record types require the current binding above, `round` 3, `repo`,
 `pull_number`, `mode` of `neon-quota-outage`, the pinned `evidence_sha256` and
 `quota_evidence_sha256`. Omit `reviewer_model`. A disposition is never a vote.
+
+Corrected candidates also require authenticated SHA-256 digests of the exact
+UTF-8 description from each review, pinned by PR number, round and reviewed
+commit in the trusted reader. The supplied archive has no such body digests.
+This route stays blocked while those pins are missing. Matching reviewer
+comments, report hashes and the current description cannot supply them.
 
 For a corrected candidate, use `kind` of `builder_correction` and `verdict` of
 `BUILDER_FIXED`. Supply all of the following.

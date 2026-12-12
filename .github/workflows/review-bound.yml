@@ -17,7 +17,8 @@ permissions:
   statuses: write
 
 concurrency:
-  group: review-bound-${{ github.event.issue.number || github.run_id }}
+  # Never let a newer pending run replace a record-removal notification.
+  group: review-bound-${{ (github.event.action == 'edited' || github.event.action == 'deleted') && github.run_id || github.event.issue.number || github.run_id }}
   cancel-in-progress: false
 
 jobs:

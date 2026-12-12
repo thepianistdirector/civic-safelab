@@ -10,6 +10,11 @@ OPUS = "claude-opus-5-5"
 ASTRA = "gpt-6.3-astra"
 MARKER = "<!-- review-bound v1 -->"
 MISSING = "Need two independent cross-family approvals"
+
+# Key by PR, round and reviewed SHA. The sealed receipts identify reports, not
+# historical PR descriptions. No authenticated per-round body pins were supplied.
+CORRECTION_BODIES: dict[tuple[int, int, str], str] = {}
+
 # The final pair is pinned in grouped-reviews.json. Earlier corrected rounds
 # also have known literal heads and outcomes in this project's evidence ledger.
 EARLIER = {
@@ -147,7 +152,9 @@ def archived(records, owner, live, binding, archive, read):
         if previous and previous != head:
             require(gate.common_base(read, previous, head) == previous)
         previous = head
-        body = None
+        body = binding["pr_body_sha256"]
+        if fixed:
+            body = gate.identifier(CORRECTION_BODIES.get((number, index, head)), 64)
         for link, source, name, verdict in (("technical", "opus", OPUS, technical),
                                             ("supplementary", "astra", ASTRA, supplemental)):
             ref = step[link]
@@ -159,11 +166,8 @@ def archived(records, owner, live, binding, archive, read):
                             head_sha=head, base_sha=base, review_id=archive["sources"][str(index)][source])
             require(matches(row, expected) and row["effort"] in ("high", "xhigh"))
             gate.evidence({"evidence": row["review_id"]}, seen)
-            row_body = gate.identifier(row["pr_body_sha256"], 64)
-            require(body is None or body == row_body)
-            body = row_body
-            if not fixed:
-                require(body == binding["pr_body_sha256"])
+            require(gate.identifier(row["pr_body_sha256"], 64) == body,
+                    "description differs from reviewed revision")
             if not fixed or "evidence_sha256" in row:
                 gate.identifier(row["evidence_sha256"], 64)
                 if index == 3:
@@ -189,14 +193,21 @@ def decide(pr, owner, live, models, archive, comments, read):
                    head_sha=live["head"], target_sha=live["base"], base_sha=live["mergeBase"],
                    pr_body_sha256=body)
     records = owner_records(comments, owner)
-    # A grouped disposition is never a vote. Require the entire pinned chain.
-    if any(row.get("kind") in ("builder_correction", "grouped_review")
-           or row.get("verdict") == "BUILDER_FIXED" for row in records.values()):
-        require(models.get(ASTRA) == "openai" and models.get(OPUS) == "anthropic")
-        archived(records, owner, live, binding, archive, read)
-        return
+    # A disposition on this exact head always requires the complete archive.
+    # A superseded disposition separates history from fresh ordinary votes.
+    cutoff = 0
+    for key, row in records.items():
+        if (row.get("kind") in ("builder_correction", "grouped_review")
+                or row.get("verdict") == "BUILDER_FIXED"):
+            if gate.identifier(row.get("head_sha"), 40) == live["head"]:
+                require(models.get(ASTRA) == "openai" and models.get(OPUS) == "anthropic")
+                archived(records, owner, live, binding, archive, read)
+                return
+            cutoff = key
     votes = {}
-    for row in records.values():
+    for key, row in records.items():
+        if key <= cutoff:
+            continue
         if type(row.get("head_sha")) is not str or not re.fullmatch(r"[a-f0-9]{40}", row["head_sha"]):
             votes.clear()
             continue
@@ -238,6 +249,30 @@ def status_key(pr, live):
     return gate.fingerprint([live, pr["body"]])
 
 
+def revocation(number):
+    return f"Owner evidence changed on PR #{number}"
+
+
+def check_revocations(number, head, read):
+    """The latest status alone can hide a removal. History can only veto."""
+    for status in pages(f"commits/{head}/statuses?", read):
+        if status["context"] == gate.SUBMIT:
+            require(type(status["description"]) is str and status["description"] != revocation(number),
+                    "owner evidence changed on this revision")
+
+
+def changed_record(payload):
+    if payload["action"] not in ("edited", "deleted"):
+        return False
+    changed = payload["comment"]
+    if changed["user"]["id"] != payload["repository"]["owner"]["id"]:
+        return False
+    old = payload.get("changes", {}).get("body", {}).get("from")
+    if payload["action"] == "edited" and type(old) is not str:
+        return True  # Cannot rule out removal of a marker.
+    return any(body.strip().startswith(MARKER) for body in (old or "", changed["body"]))
+
+
 def event(payload, env, read, write):
     """Use notifications only to locate an open PR. Read all evidence afresh."""
     import subprocess
@@ -264,6 +299,15 @@ def event(payload, env, read, write):
     head = gate.identifier(pr["head"]["sha"], 40)
     if pr["state"] != "open" or pr["merged"] or (trigger and trigger != head):
         return
+    # Preserve the notification even when CI is unavailable. The original text
+    # of a deleted record is absent from every subsequent comment listing.
+    if source == "issue_comment" and changed_record(payload):
+        repo = read("")
+        require(repo["id"] == payload["repository"]["id"] == pr["base"]["repo"]["id"]
+                and repo["owner"]["id"] == payload["repository"]["owner"]["id"])
+        write(head, "failure", revocation(number))
+        raise gate.Hold("owner evidence edited or deleted")
+
     state, detail = "failure", "Review evidence unavailable or invalid"
     try:
         repo, live = gate.snapshot(number, read, exact=True)
@@ -274,11 +318,6 @@ def event(payload, env, read, write):
                              object_pairs_hook=unique)
         comments = f"issues/{number}/comments?"
         rows = list(pages(comments, read))
-        if payload["action"] in ("deleted", "edited") and source == "issue_comment":
-            changed = payload["comment"]
-            old = payload.get("changes", {}).get("body", {}).get("from", "")
-            if changed["user"]["id"] == repo["owner"]["id"]:
-                require(not any(body.strip().startswith(MARKER) for body in (old, changed["body"])))
         try:
             decide(pr, repo["owner"], live, models, archive, rows, read)
             result = "success"
@@ -288,6 +327,7 @@ def event(payload, env, read, write):
             result = "failure"
         require(matching(head, read) == [number] and rows == list(pages(comments, read)))
         require(gate.snapshot(number, read, exact=True)[1] == live)
+        check_revocations(number, head, read)
         detail = ("Verified" if result == "success" else MISSING) + " " + status_key(pr, live)
         state = result
     except (ValueError, TypeError, AttributeError, KeyError, OSError, RecursionError,
@@ -358,3 +398,4 @@ def precheck(plan, read, user_id, submission=None):
     require(submission is None or int(run_id) == submission)
     require(read(f"pulls/{number}") == pr and gate.snapshot(number, read, exact=True)[1] == live
             and comments == list(pages(f"issues/{number}/comments?", read)), "live evidence changed")
+    check_revocations(number, live["head"], read)
