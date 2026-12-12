@@ -117,3 +117,23 @@ class ExchangeTests(unittest.TestCase):
             offer = suggest(docket, action)
             shown = self.run_cli("preview", self.d, stdin=json.dumps(offer))
             self.assertEqual(shown, preview(docket, offer))
+
+    def test_only_equity_discloses_reference_uncertainty(self):
+        from unittest.mock import patch
+        from civic_review.appeals import new
+        from civic_review.exchange import package
+        from civic_review.ledger import fixture
+
+        data = fixture()
+        data["plans"]["A"]["groups"][0].update(unknown=5, waits=[[12, 35]])
+        with patch("civic_review.ledger.fixture", return_value=data):
+            docket = new()
+            files = package(docket, "equity")
+            evidence = json.loads(files["report.json"])["evidence"]
+            self.assertEqual(evidence["reference_unserved_range"], [0, 5])
+            self.assertEqual(evidence["unserved_change_range"], [5, 10])
+            self.assertIn("unserved change range — [5, 10]", files["REVIEW.md"])
+            for section in ("privacy", "appeal"):
+                excerpt = package(docket, section)
+                self.assertNotIn("reference_unserved_range", excerpt["report.json"])
+                self.assertNotIn("unserved change range", excerpt["REVIEW.md"])
