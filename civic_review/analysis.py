@@ -1,5 +1,5 @@
 """Separate service outcomes, equity and the information lost through coarsening."""
-from .ledger import KEYS, UNKNOWN, compare, fixture, measure, validate
+from .ledger import KEYS, UNKNOWN, compare, fixture, measure, subject, validate
 
 QUESTION = 20
 WIDTHS = (2, 10)
@@ -32,7 +32,7 @@ def privacy_review(case="station"):
     data = fixture(case)
     validate(data)
     row = next(r for r in data["plans"]["A"]["groups"]
-               if (r["district"], r["service"], r["call"]) == ("STATION", "FIRE", "UNABLE"))
+               if (r["district"], r["service"], r["call"]) == subject(case))
     return {
         "version": 1, "case": case, "claim": "MODEL ASSUMPTION", "plan": "A",
         **{k: row[k] for k in KEYS},

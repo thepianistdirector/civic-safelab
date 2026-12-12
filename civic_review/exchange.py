@@ -8,8 +8,8 @@ import tempfile
 from .arguments import Once, Parser
 from .analysis import equity_report, privacy_review
 from .appeals import CHANGES, LIMIT, challenge, current, decide, new, preview, suggest
-from .ledger import digest
-from .operations import CASES
+from .ledger import CASES, digest, subject
+from .precedent import missing_reason, replay
 
 SECTIONS = ("appeal", "equity", "privacy")
 MAX_BYTES = 4096
@@ -75,8 +75,8 @@ def _section(docket, section):
         return {k: info[k] for k in ("gap", "needed", "other_obligation", "unmet_range")}
     if section == "equity":
         rows = equity_report(case)["comparisons"]
-        b = next(r for r in rows if r["plan"] == "B" and r["district"] == "STATION"
-                 and r["call"] == "UNABLE" and r["service"] == "FIRE")
+        b = next(r for r in rows if r["plan"] == "B"
+                 and (r["district"], r["service"], r["call"]) == subject(case))
         return {k: b[k] for k in ("unserved_range", "reference_unserved_range",
                                   "unserved_change_range", "needed", "untimed", "unknown",
                                   "false_referrals_change", "harms_change")}
@@ -88,7 +88,16 @@ def package(docket, section):
     state = current(docket)
     evidence = _section(docket, section)
     base = digest(docket)
-    if len(docket["history"]) >= LIMIT - 1:
+    result = replay(docket["case"])
+    if result["finding"] == "CONTROL_FAILED":
+        proposal = None
+        note = "A control failed. Stop and investigate the comparison. This export is read-only."
+    elif result["finding"] == "INSUFFICIENT_EVIDENCE" and result["proposed_change"] is None:
+        proposal = None
+        reason = ("Insufficient evidence for an edit." if section == "privacy"
+                  else missing_reason(result["target"]))
+        note = reason + " This export is read-only."
+    elif len(docket["history"]) >= LIMIT - 1:
         proposal = None
         note = "This export is read-only. Check local recovery capacity before continuing."
     else:
@@ -102,18 +111,22 @@ def package(docket, section):
             note = "No suggested edit. A null change is an inactive template for a human alternative."
         else:
             note = "Suggested review only. A manual alternative requires its own preview."
-    report = {"version": 1, "scope": "fictional station exercise", "section": section,
+    group = subject(docket["case"])
+    report = {"version": 1, "scope": "fictional service exercise", "section": section,
+              "subject": list(group),
               "claim": "MODEL ASSUMPTION", "base": base, "evidence": evidence,
               "current_disposition": state["disposition"], "advice": note}
-    focus = ("Plan A, fire obligation, unable to call." if section == "privacy"
-             else "Plan B, fire obligation, unable to call. Changes are relative to A.")
+    plan = "Plan A" if section == "privacy" else "Plan B compared with A"
+    focus = plan + " · " + " / ".join(group)
     lines = ["# Second service review", "", "Fictional aggregates only. MODEL ASSUMPTION.",
              "", focus, "", *[f"- {k.replace('_', ' ')} — {v}" for k, v in evidence.items()],
              "", "Current disposition · " + state["disposition"], note,
-             "", "If editable, edit only `change` in proposal.json. Return that file for human review.",
-             "UPHOLD requests accountability. DEFER requests more evidence. "
-             "PRIVACY requests a disclosure review. No choice changes the ledger.",
-             "", f"Report digest `{digest(report)}`", ""]
+             ""]
+    if proposal is not None:
+        lines += ["Edit only `change` in proposal.json. Return that file for human review.",
+                  "UPHOLD requests accountability. DEFER requests more evidence. "
+                  "PRIVACY requests a disclosure review. No choice changes the ledger.", ""]
+    lines += [f"Report digest `{digest(report)}`", ""]
     return {"REVIEW.md": "\n".join(lines), "report.json": encode(report),
             "proposal.json": encode(proposal)}
 
