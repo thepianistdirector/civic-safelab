@@ -58,6 +58,40 @@ class ReplayTests(unittest.TestCase):
         from unittest.mock import patch
         with patch("civic_review.precedent._match", return_value="CHALLENGE_REPRODUCED"):
             self.assertEqual(invoke("challenge.replay")["finding"], "CONTROL_FAILED")
-            self.assertEqual(invoke("appeal.propose")["proposal"]["change"], "DEFER")
+            self.assertIsNone(invoke("appeal.propose")["proposal"])
             self.assertIn("control", invoke("appeal.propose")["reason"])
-            self.assertEqual(json.loads(package(new(), "appeal")["proposal.json"])["change"], "DEFER")
+            self.assertIsNone(json.loads(package(new(), "appeal")["proposal.json"]))
+
+    def test_second_gap_is_evidence_not_a_broken_control(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def two_gaps(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "B" and group == ("STATION", "MEDICAL", "UNABLE"):
+                row.update(waits=[[8, 30]], unassigned=10, unserved=10)
+            return row
+
+        with patch("civic_review.ledger._group", two_gaps):
+            result = invoke("challenge.replay")
+            self.assertEqual(result["finding"], "BOTH_SERVICES_REPRODUCED")
+            self.assertEqual(result["control"]["finding"], "NO_MATCH")
+            self.assertEqual(result["other"]["unserved_change"], 10)
+            self.assertEqual(invoke("appeal.propose")["proposal"]["change"], "UPHOLD")
+            self.assertEqual(challenge()["evidence"]["other_obligation"], "UNMET(10)")
+
+    def test_changed_control_histogram_stops_all_automatic_proposals(self):
+        from unittest.mock import patch
+        from civic_review.precedent import _control_row
+        intact = _control_row()
+        altered = dict(intact, waits=[[8, 30]], unserved=10, unassigned=10)
+        with patch("civic_review.precedent._control_row",
+                   side_effect=[intact, altered] * 8):
+            result = invoke("challenge.replay")
+            self.assertEqual(result["finding"], "CONTROL_FAILED")
+            self.assertIsNone(result["proposed_change"])
+            self.assertIsNone(invoke("appeal.propose")["proposal"])
+            for section in ("appeal", "privacy", "equity"):
+                files = package(new(), section)
+                self.assertIn("control failed", files["REVIEW.md"])
+                self.assertIsNone(json.loads(files["proposal.json"]))

@@ -18,6 +18,12 @@ def _focus(row, case):
     return (row["district"], row["call"]) == (district, call)
 
 
+def _outcome(row):
+    parts = [f"{name}({row[key]})" for name, key in
+             (("UNMET", "unserved"), ("UNKNOWN", "unknown")) if row[key]]
+    return ", ".join(parts) or ("FULFILLED" if row["needed"] else UNKNOWN)
+
+
 def challenge(case="station"):
     """Recreate a deliberately bad two-plan argument and the resident's objection."""
     ledger = compare(case)
@@ -41,7 +47,7 @@ def challenge(case="station"):
         "evidence": {
             "gap": focus["B"]["unassigned"], "needed": focus["B"]["needed"],
             "unmet_range": change["unserved_range"], "coverage_p90": focus["B"]["need_p90"],
-            "other_obligation": "FULFILLED" if other["qualified"] == other["needed"] else UNKNOWN,
+            "other_obligation": _outcome(other),
             "privacy_objections_C": focus["C"]["privacy_objections"],
             "coarse_finding": coarse["decision"],
         },
@@ -87,9 +93,13 @@ def current(docket):
 
 def suggest(docket, change=None):
     """Local deterministic critique. Compatible agents may propose the same schema."""
-    current(docket)
+    state = current(docket)
     if change is None:
+        if len(docket["history"]) >= LIMIT - 1:
+            return None
         change = replay(docket["case"])["proposed_change"]
+        if change is None or state["disposition"] == CHANGES[change]["disposition"]:
+            return None
     proposal = {"version": 1, "base": digest(docket), "change": change}
     preview(docket, proposal)
     return proposal
@@ -100,19 +110,33 @@ def _candidate(docket, proposal):
     current(docket)
     if proposal["base"] != digest(docket):
         raise ValueError("stale proposal")
+    if len(docket["history"]) >= LIMIT - 1 and proposal["change"] != "RESTORE":
+        raise ValueError("final slot reserved for recovery")
     return {**docket, "history": [*docket["history"], proposal["change"]]}
 
 
-def preview(docket, proposal):
-    before = current(docket)
-    after = current(_candidate(docket, proposal))
-    return {k: [before[k], after[k]] for k in before if before[k] != after[k]}
-
-
-def decide(docket, proposal, *, confirm=False):
-    """Only a local human workflow calls this. No write capability in the read API."""
-    if confirm is not True:
-        raise ValueError("explicit confirmation required")
+def _review(docket, proposal):
     candidate = _candidate(docket, proposal)
-    current(candidate)
+    before = current(docket)
+    stack = _replay(candidate)
+    after = stack[-1]
+    remaining = LIMIT - len(candidate["history"])
+    view = {
+        "action": proposal["change"], "base": proposal["base"],
+        "revision": len(docket["history"]), "remaining": remaining,
+        "changes": {k: [before[k], after[k]] for k in before if before[k] != after[k]},
+        "undo_to": stack[-2] if remaining and len(stack) > 1 else None,
+    }
+    return candidate, {**view, "confirmation": digest(view)}
+
+
+def preview(docket, proposal):
+    return _review(docket, proposal)[1]
+
+
+def decide(docket, proposal, *, confirm=None):
+    """Apply only the reviewed transition. A digest is not an identity check."""
+    candidate, view = _review(docket, proposal)
+    if type(confirm) is not str or confirm != view["confirmation"]:
+        raise ValueError("explicit confirmation of this preview required")
     return candidate

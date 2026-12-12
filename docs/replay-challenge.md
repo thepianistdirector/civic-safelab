@@ -27,8 +27,11 @@ bin. Plan A met all 40 obligations but reached rank 36 in 29 minutes. A lower P9
 therefore coexist with more unmet need.
 
 The precedent requires a lower answered mean, an increase in unmet obligations
-and a known accountability gap. The other service serves as a negative control.
-Expect NO_MATCH. If it also triggers, withhold the recommendation and inspect the failure.
+and a known accountability gap. Count the other service separately. If both match, the
+finding is BOTH_SERVICES_REPRODUCED and the appeal still merits UPHOLD.
+The negative control compares two copies of a fixed fully served histogram
+outside the plans. Expect NO_MATCH. A changed copy or an unexpected match stops
+advice and yields a read-only packet. Investigate the control before continuing.
 The rule proposes an appeal for a person to judge. It never ranks a community,
 infers an individual's outcome, supplies dispatch advice or changes the source evidence.
 

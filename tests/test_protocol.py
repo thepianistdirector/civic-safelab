@@ -68,7 +68,14 @@ class ProtocolTests(unittest.TestCase):
     def test_agent_proposal_is_inert_and_replayable(self):
         from civic_review.appeals import new, preview
         response = invoke("appeal.propose")
-        self.assertIn("disposition", preview(new(), response["proposal"]))
+        self.assertIn("disposition", preview(new(), response["proposal"])["changes"])
         self.assertEqual(invoke("appeal.review")["outcome"], "OPEN")
         self.assertEqual(response["proposal"]["change"], "UPHOLD")
         self.assertEqual(invoke("appeal.propose", "incomplete")["proposal"]["change"], "DEFER")
+
+    def test_large_outbound_comparison_does_not_break_framing(self):
+        call = message("tools/call", 2, name="service.compare", arguments={})
+        _, response, pong = client("mcp", [HELLO, READY, call, message("ping", 3)])
+        self.assertGreater(len(json.dumps(response, separators=(",", ":")).encode()), 4096)
+        self.assertEqual(response["result"]["structuredContent"], invoke("service.compare"))
+        self.assertEqual(pong["result"], {})
