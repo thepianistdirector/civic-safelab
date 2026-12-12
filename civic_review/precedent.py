@@ -1,19 +1,22 @@
 """Transfer a challenge between fictional groups, never an automatic ruling."""
-from .analysis import equity_report
-from .ledger import UNKNOWN, compare, digest, subject
+from .analysis import _delay
+from .ledger import UNKNOWN, compare, digest, measure, subject
 
 
-def _inspect(report, equity, group):
+def _inspect(report, group):
     def matches(row):
         return (row["district"], row["service"], row["call"]) == group
 
     plans = report["plans"]
     a, b = (next(row for row in plans[p]["groups"] if matches(row)) for p in ("A", "B"))
-    delta = next(row for row in equity["comparisons"] if row["plan"] == "B" and matches(row))
+    return _pair(a, b)
+
+
+def _pair(a, b):
     return {
         "support": b["needed"], "unknown": b["unknown"], "untimed": b["untimed"],
-        "unassigned": b["unassigned"], "P90_change": delta["need_p90_change"],
-        "unserved_change": delta["unserved_change"],
+        "unassigned": b["unassigned"], "P90_change": _delay(b["need_p90"], a["need_p90"]),
+        "unserved_change": b["unserved"] - a["unserved"],
         "answered_mean_lower": (UNKNOWN if UNKNOWN in (a["mean_minutes"], b["mean_minutes"])
                                 else b["mean_minutes"] < a["mean_minutes"]),
     }
@@ -27,21 +30,37 @@ def _match(row):
     return "NO_MATCH"
 
 
+def _control_row():
+    """A fixed fully served reference independent of either plan."""
+    return dict(district="STATION", service="MEDICAL", call="UNABLE",
+                needed=40, acknowledged=40, waits=[[8, 30], [14, 10]], unserved=0,
+                unassigned=0, unknown=0, untimed=0, false_referrals=0,
+                privacy_objections=0, harms=0)
+
+
 def replay(case="station"):
     """Apply only the precedent's factual conditions to the second service."""
     district, service, call = group = subject(case)
     other = (district, "MEDICAL" if service == "FIRE" else "FIRE", call)
-    report, equity = compare(case), equity_report(case)
-    target = _inspect(report, equity, group)
-    control = _inspect(report, equity, other)
+    report = compare(case)
+    target = _inspect(report, group)
+    companion = _inspect(report, other)
+    left, right = _control_row(), _control_row()
+    control = _pair(measure(left), measure(right))
+    check = _match(control)
     finding = _match(target)
-    if _match(control) != "NO_MATCH":
+    if left != right or check != "NO_MATCH":
         finding = "CONTROL_FAILED"
+    elif finding == _match(companion) == "CHALLENGE_REPRODUCED":
+        finding = "BOTH_SERVICES_REPRODUCED"
+    advice = {"BOTH_SERVICES_REPRODUCED": "UPHOLD", "CHALLENGE_REPRODUCED": "UPHOLD",
+              "INSUFFICIENT_EVIDENCE": "DEFER"}
     evidence = {"version": 1, "case": case, "subject": list(group),
                 "precedent": "STATION-SECOND-SERVICE-v1",
                 "input_digest": report["digest"], "target": target,
-                "control": {"subject": list(other), "finding": _match(control), **control},
+                "other": {"subject": list(other), "finding": _match(companion), **companion},
+                "control": {"finding": check, "input_digest": digest([left, right]), **control},
                 "finding": finding}
     return {**evidence, "claim": "MODEL ASSUMPTION", "evidence_digest": digest(evidence),
             "authority": "HUMAN_REVIEW_REQUIRED",
-            "proposed_change": "UPHOLD" if finding == "CHALLENGE_REPRODUCED" else "DEFER"}
+            "proposed_change": advice.get(finding)}

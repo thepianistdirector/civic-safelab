@@ -54,3 +54,10 @@ inconsistent interior revision blocks editing. A local writer with filesystem ac
 could truncate or replace history. The confirmation digest binds a diff to a revision,
 not a person's identity. This is a single-reviewer exercise, not access control. Use a
 private filesystem supporting hard links. Prior revisions remain readable by the owner.
+
+Review the action, revision, remaining capacity and next undo destination as well as
+the changed fields. RESTORE and a new decision can show the same remedy while leaving
+different histories. A null change is an inactive template, never a recommendation.
+At 63 actions the remaining slot is reserved for local recovery. At 64 actions no
+edit is possible. Both revisions still export a read-only report with a null proposal.
+Only three-digit snapshot filenames count as revisions. Keep other files separate.

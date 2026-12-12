@@ -60,9 +60,10 @@ th{grid-row:span 2;align-self:center}
 td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}}
 </style></head>
 <body><header><strong>Civic SafeLab</strong><nav aria-label="Exercise"><button aria-controls="station" aria-pressed="true">Station</button><button aria-controls="market" aria-pressed="false">Market</button><button aria-controls="incomplete" aria-pressed="false">Missing evidence</button></nav></header>
-<main><noscript>Enable local JavaScript to change exercises and rehearse a decision.</noscript>
+<main><noscript><style>nav,.review :is(select,label,button){display:none}</style>
+All cases are shown below. Enable local JavaScript to rehearse a decision.</noscript>
 
-    <article id="station" >
+    <article id="station">
     <p class="kicker">STATION &nbsp; / &nbsp; FIRE SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
     <h1>Who owes the second response?</h1>
     <p class="lead">The medical service met its obligations. The fire service
@@ -93,8 +94,8 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     <p>Count every need. An acknowledgement earns nothing. The mean covers only served
     obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
     falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
-    <p>Change in unanswered obligations from A to B · +10.
-    The matched medical control returned NO_MATCH.</p></details>
+    <p>Possible change in unmet obligations from A to B · +10.
+    The independent reference comparison returned NO_MATCH.</p></details>
     <details><summary>What does a stricter privacy rule hide?</summary>
     <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
                       20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
@@ -103,7 +104,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     bounds discloses the finer result. Objections are a separate measure.</p></details>
     <details><summary>Reproduce this exercise</summary>
     <code>python3 -m civic_review challenge.replay --case station</code>
-    <p>Evidence SHA-256</p><code>a7ae78ec6478a14defd5300ab5aa18d170d396d04826816915d11d3cdf5fc134</code></details>
+    <p>Evidence SHA-256</p><code>19f604e4eeb035af93f9fbdfbefb060816a97858e6e5a4a8c71e949661509907</code></details>
     </section>
     <aside><div class="argument"><div class="kicker">Argument under review</div>
     <blockquote>“Choose B. Its answered mean is shorter.”</blockquote></div>
@@ -137,7 +138,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     <button type="button" class="undo" hidden>Undo rehearsal</button>
     <small>Changes last only in this tab. A downloaded proposal needs separate local review.</small>
     </div></aside></div></article>
-    <article id="incomplete" hidden>
+    <article id="incomplete">
     <p class="kicker">STATION &nbsp; / &nbsp; FIRE SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
     <h1>Who owes the second response?</h1>
     <p class="lead">The medical service met its obligations. The fire service
@@ -156,7 +157,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
         <td data-label="Unserved">0 / 40</td>
         <td data-label="Privacy objections">0</td></tr><tr><th scope="row">B</th><td data-label="Mean of served">UNKNOWN</td>
         <td data-label="P90 of all needs">UNREACHED</td>
-        <td data-label="Unserved">10 / 40</td>
+        <td data-label="Unserved">10 confirmed / 40<br>5 unknown<br>10–15 potentially unmet</td>
         <td data-label="Privacy objections">0</td></tr><tr><th scope="row">C</th><td data-label="Mean of served">12.25 min</td>
         <td data-label="P90 of all needs">16 min</td>
         <td data-label="Unserved">0 / 40</td>
@@ -168,8 +169,8 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     <p>Count every need. An acknowledgement earns nothing. The mean covers only served
     obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
     falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
-    <p>Change in unanswered obligations from A to B · +10.
-    The matched medical control returned NO_MATCH.</p></details>
+    <p>Possible change in unmet obligations from A to B · +10 to +15.
+    The independent reference comparison returned NO_MATCH.</p></details>
     <details><summary>What does a stricter privacy rule hide?</summary>
     <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
                       20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
@@ -178,7 +179,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     bounds discloses the finer result. Objections are a separate measure.</p></details>
     <details><summary>Reproduce this exercise</summary>
     <code>python3 -m civic_review challenge.replay --case incomplete</code>
-    <p>Evidence SHA-256</p><code>05f5ff12a2e43dcb5fa3d4a78e984da16f9a14c5339fe8bf8ef567ed76708250</code></details>
+    <p>Evidence SHA-256</p><code>3c9f3d2e242a3313ca1a67a05e616002f26edaf52564e46cc2d615dd5a340c3e</code></details>
     </section>
     <aside><div class="argument"><div class="kicker">Argument under review</div>
     <blockquote>“The answered mean is unknown. Defer the comparison.”</blockquote></div>
@@ -212,7 +213,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     <button type="button" class="undo" hidden>Undo rehearsal</button>
     <small>Changes last only in this tab. A downloaded proposal needs separate local review.</small>
     </div></aside></div></article>
-    <article id="market" hidden>
+    <article id="market">
     <p class="kicker">MARKET &nbsp; / &nbsp; MEDICAL SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
     <h1>Who owes the second response?</h1>
     <p class="lead">The fire service met its obligations. The medical service
@@ -243,8 +244,8 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     <p>Count every need. An acknowledgement earns nothing. The mean covers only served
     obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
     falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
-    <p>Change in unanswered obligations from A to B · +2.
-    The matched fire control returned NO_MATCH.</p></details>
+    <p>Possible change in unmet obligations from A to B · +2.
+    The independent reference comparison returned NO_MATCH.</p></details>
     <details><summary>What does a stricter privacy rule hide?</summary>
     <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
                       20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
@@ -253,7 +254,7 @@ td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}
     bounds discloses the finer result. Objections are a separate measure.</p></details>
     <details><summary>Reproduce this exercise</summary>
     <code>python3 -m civic_review challenge.replay --case market</code>
-    <p>Evidence SHA-256</p><code>b22c7b5a29bd3d8d4ca0b333fcca4bbd2e01816e3dd39009bb6fe8c8b2950a49</code></details>
+    <p>Evidence SHA-256</p><code>85f22162c96b620f79d3c422ad869225b6e8feb312da066f9747cd6c7c75a8de</code></details>
     </section>
     <aside><div class="argument"><div class="kicker">Argument under review</div>
     <blockquote>“Choose B. Its answered mean is shorter.”</blockquote></div>
@@ -298,8 +299,10 @@ for (const tab of document.querySelectorAll("nav button")) {
   };
 }
 for (const article of document.querySelectorAll("article")) {
+  article.hidden = article.id !== "station";
   const find = selector => article.querySelector(selector);
   const choice = find("select"), preview = find(".preview"), diff = find(".diff");
+  if (!choice) continue;
   const status = find("[role=status]"), undo = find(".undo");
   const active = () => find('[data-action="' + choice.value + '"]');
   const reset = () => {

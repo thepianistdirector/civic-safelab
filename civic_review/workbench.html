@@ -60,7 +60,8 @@ th{grid-row:span 2;align-self:center}
 td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}}
 </style></head>
 <body><header><strong>Civic SafeLab</strong><nav aria-label="Exercise"><!-- cases --></nav></header>
-<main><noscript>Enable local JavaScript to change exercises and rehearse a decision.</noscript>
+<main><noscript><style>nav,.review :is(select,label,button){display:none}</style>
+All cases are shown below. Enable local JavaScript to rehearse a decision.</noscript>
 <!-- exercises --></main>
 <footer>MODEL ASSUMPTION · Fictional aggregates only · No field use · No live data or network access</footer>
 <script>
@@ -73,8 +74,10 @@ for (const tab of document.querySelectorAll("nav button")) {
   };
 }
 for (const article of document.querySelectorAll("article")) {
+  article.hidden = article.id !== "station";
   const find = selector => article.querySelector(selector);
   const choice = find("select"), preview = find(".preview"), diff = find(".diff");
+  if (!choice) continue;
   const status = find("[role=status]"), undo = find(".undo");
   const active = () => find('[data-action="' + choice.value + '"]');
   const reset = () => {

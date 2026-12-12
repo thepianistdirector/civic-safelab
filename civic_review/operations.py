@@ -9,6 +9,7 @@ def propose(case="station"):
     """Return advice for the opening revision only. No access to local files."""
     proposal = suggest(new(case))
     reason = {
+        "BOTH_SERVICES_REPRODUCED": "Both services leave unmet duties. Review both gaps.",
         "CHALLENGE_REPRODUCED": "The unanswered second obligation invalidates an answered-only comparison.",
         "INSUFFICIENT_EVIDENCE": "Some outcomes are unknown. Request evidence before a decision.",
         "CONTROL_FAILED": "A control failed. Stop and investigate the comparison.",

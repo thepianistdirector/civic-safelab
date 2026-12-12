@@ -1,7 +1,8 @@
 # Rehearse an appeal in a browser
 
 Download [second-response.html](second-response.html) as a file and open it locally
-in a browser that allows local HTML and JavaScript. There are no external assets or
+in a browser that allows local HTML. Without JavaScript all three cases are readable.
+Enable local JavaScript for the interactive rehearsal. There are no external assets or
 network requests. The file contains all three fictional teaching cases. Do not share
 it when the recipient should see only a selected excerpt.
 
