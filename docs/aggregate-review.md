@@ -29,7 +29,7 @@ Run each command separately. The two refusals intentionally exit with code 2 and
 | Command | Expected evidence |
 | --- | --- |
 | `python3 tools/review_counts.py --case forbidden --json` | REFUSED before aggregation because of an extra field |
-| `python3 tools/review_counts.py --case over-budget --json` | REFUSED for 17 windows against a limit of 16 |
+| `python3 tools/review_counts.py --case over-budget --json` | REFUSED with `window budget exceeded or malformed` (the fixture has 17 windows and the limit is 16) |
 | `python3 tools/review_counts.py --case empty --json` | NO WINDOWS, null bounds and three abstentions |
 
 Save the full output with the source commit, including failures. Each receipt identifies a public case and digests of the fixture and rulebook (SHA-256 over sorted, compact ASCII JSON). The CLI accepts no user datasets, URLs or paths. A digest is for reproducibility only. The source fixtures remain visible, so the exercise offers no secrecy or disposal guarantee.
