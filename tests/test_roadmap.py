@@ -1,6 +1,7 @@
 """Catch stale projections, lost prerequisites and recycled task IDs in CI."""
 import copy
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -87,16 +88,79 @@ class RoadmapTests(unittest.TestCase):
         self.assertIn("cannot validate the 30% target", roadmap)
         self.assertNotIn("police assistance obligations", roadmap)
 
-    def test_control_rehearsal_points_to_the_same_draft_as_the_download(self):
-        import re
+    def check_service_links(self, root, readme, charter):
+        """Accept one pinned checkout or a complete local exercise in both guides."""
+        repo = "https://github.com/thepianistdirector/civic-safelab"
+
+        def targets(text):
+            return [link for link in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
+                    if link.endswith(("second-response.html", "agent-review.md",
+                                      "portable-review.md"))
+                    or "/tree/" in link or link in (".", "..")]
+
+        first, second = targets(readme), targets(charter)
+        self.assertEqual(len(first), 2)
+        self.assertEqual(len(second), 4)
+        proof = "python3 -m unittest discover -s tests -p test_replay.py -k test_actual_control -v"
+        self.assertIn(f"```bash\n{proof}\n```", readme)
+        page = "second-response.html"
+        guides = ["agent-review.md", "portable-review.md"]
+        if "." in first:
+            self.assertCountEqual(first, ["docs/" + page, "."])
+            self.assertCountEqual(second, [page, "..", *guides])
+            for path in [page, *guides]:
+                self.assertTrue((root / "docs" / path).is_file(), path)
+            return "local"
+
+        pins = [link.rsplit("/", 1)[-1] for link in first if "/tree/" in link]
+        self.assertEqual(len(pins), 1)
+        self.assertRegex(pins[0], r"^[0-9a-f]{40}$")
+        checkout = f"{repo}/tree/{pins[0]}"
+        docs = f"{repo}/blob/{pins[0]}/docs/"
+        self.assertCountEqual(first, [docs + page, checkout])
+        self.assertCountEqual(second, [docs + page, checkout, *(docs + g for g in guides)])
+        return "pinned"
+
+    def test_control_rehearsal_matches_the_download(self):
         readme = (ROOT / "README.md").read_text()
         charter = (ROOT / "docs/service-charter.md").read_text()
-        links = r"/(?:blob|tree)/([0-9a-f]{40})(?:/docs/second-response.html)?\)"
-        pins = re.findall(links, charter)
-        self.assertEqual(len(pins), 2)
-        self.assertEqual(pins[0], pins[1])
-        self.assertEqual(re.findall(links, readme), pins)
-        self.assertIn("test_replay.py -k test_actual_control", readme)
+        if self.check_service_links(ROOT, readme, charter) == "local":
+            page = subprocess.check_output([sys.executable, "-m", "civic_review.workbench"],
+                                           cwd=ROOT, timeout=15)
+            self.assertEqual(page, (ROOT / "docs/second-response.html").read_bytes())
+            proof = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests",
+                                    "-p", "test_replay.py", "-k", "test_actual_control", "-v"],
+                                   cwd=ROOT, capture_output=True, text=True, check=True, timeout=30)
+            self.assertRegex(proof.stderr, r"Ran [1-9]\d* tests? in")
+
+    def test_service_link_transition_rejects_stale_or_missing_evidence(self):
+        from tempfile import TemporaryDirectory
+        repo = "https://github.com/thepianistdirector/civic-safelab"
+        sha = "a" * 40
+        docs, tree = f"{repo}/blob/{sha}/docs/", f"{repo}/tree/{sha}"
+        proof = "```bash\npython3 -m unittest discover -s tests -p test_replay.py -k test_actual_control -v\n```"
+        readme = f"[Exercise](docs/second-response.html) [Root](.)\n{proof}"
+        charter = ("[Exercise](second-response.html) [Root](..) "
+                   "[Agent](agent-review.md) [Exchange](portable-review.md)")
+        draft = readme.replace("](docs/", "](" + docs).replace("](.)", f"]({tree})")
+        pinned = (f"[Exercise]({docs}second-response.html) [Root]({tree}) "
+                  f"[Agent]({docs}agent-review.md) [Exchange]({docs}portable-review.md)")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(self.check_service_links(root, draft, pinned), "pinned")
+            (root / "docs").mkdir()
+            for name in ("agent-review.md", "portable-review.md"):
+                (root / "docs" / name).touch()
+            with self.assertRaises(AssertionError):
+                self.check_service_links(root, readme, charter)
+            (root / "docs/second-response.html").touch()
+            self.assertEqual(self.check_service_links(root, readme, charter), "local")
+            for left, right in [(draft, charter), (readme, pinned), (draft, pinned.replace(sha, "b" * 40)),
+                                (draft, pinned.replace(sha, "b" * 40, 1)),
+                                (draft.replace(sha, "main"), pinned.replace(sha, "main")),
+                                (readme.replace(proof, ""), charter)]:
+                with self.subTest(left=left, right=right), self.assertRaises(AssertionError):
+                    self.check_service_links(root, left, right)
 
     def test_author_family_is_excluded_from_required_reviewers(self):
         guide = (ROOT / "CONTRIBUTING.md").read_text()

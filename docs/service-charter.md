@@ -6,13 +6,16 @@ Privacy must be an enforceable right. A country would need public authority, ove
 and independent evidence to make such a guarantee. This project tests agreements
 with synthetic aggregate exercises only.
 
-[Download the draft exercise](https://github.com/thepianistdirector/civic-safelab/blob/7b9b4417686a01051159e5e6f32580a52b8ed054/docs/second-response.html)
+[Download the draft exercise](https://github.com/thepianistdirector/civic-safelab/blob/071eee9472f2a6b16b493f9ba70de908f43f267d/docs/second-response.html)
 using GitHub's raw file download. The commands below require the
-[pinned service checkout](https://github.com/thepianistdirector/civic-safelab/tree/7b9b4417686a01051159e5e6f32580a52b8ed054)
+[pinned service checkout](https://github.com/thepianistdirector/civic-safelab/tree/071eee9472f2a6b16b493f9ba70de908f43f267d)
 with Python 3.12. This charter and that code are separate proposals.
 Before integration, land the reviewed service stack through #29 and the aggregate
 example through #22. Replace draft links with repository-relative paths only once
 their files are present and check every command against the integration revision.
+Switch the download, checkout and guide links together. Link the repository root
+as `.` from the README and `..` from this charter. The local check regenerates the
+download in memory and runs the control tests against that same checkout.
 
 ## What a resident can demand
 
@@ -70,10 +73,10 @@ can return a versioned proposal. Only a person should approve a previewed diff
 through the separate local workflow. Preserve manual edits, reject a stale base
 and restore prior decisions without losing the record.
 
-- [Agent guide](https://github.com/thepianistdirector/civic-safelab/blob/7b9b4417686a01051159e5e6f32580a52b8ed054/docs/agent-review.md)
+- [Agent guide](https://github.com/thepianistdirector/civic-safelab/blob/071eee9472f2a6b16b493f9ba70de908f43f267d/docs/agent-review.md)
   covers the local read protocol. Codex, Claude Code, Antigravity and T3 Code are
   prospective clients. Named-client compatibility remains to be independently tested.
-- [Portable exchange](https://github.com/thepianistdirector/civic-safelab/blob/7b9b4417686a01051159e5e6f32580a52b8ed054/docs/portable-review.md)
+- [Portable exchange](https://github.com/thepianistdirector/civic-safelab/blob/071eee9472f2a6b16b493f9ba70de908f43f267d/docs/portable-review.md)
   supports a disconnected review with Markdown, selected JSON and an editable proposal.
   A future Earth comparison may receive approved fictional aggregates only.
   No other platform is required.
