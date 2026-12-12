@@ -51,3 +51,11 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
 - **Cross-family review:** Every PR requires green CI and cross-family approval bound to the pushed head SHA before merge.
 - **Spend & external actions:** Zero spend, no paid APIs, no external datasets, and no public posts or claims without explicit owner approval.
 - **Language:** Code, docs, issues, and commit messages are written in English.
+
+### Before any audit
+
+Use the trusted default checkout and the [review preflight](.github/review-bound.md).
+Do not launch an audit until `tools/review_bound.py preflight` confirms the active
+consumer, a successful owner probe, supported independent models, current CI and
+a new private receipt path. Stop on missing evidence or conflicting task rules.
+Run `verify` again immediately before integration. Preserve every historical verdict.
