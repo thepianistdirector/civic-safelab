@@ -83,7 +83,7 @@
           "requiresMerge": [],
           "scope": [
             "docs/privacy/",
-            "tests/"
+            "tests/test_privacy_contract.py"
           ],
           "excluded": [
             "LICENSE",

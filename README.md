@@ -28,7 +28,7 @@ Expect four event tests and two successful validators. The tests check six valid
 
 ## Try the separate aggregate exercise
 
-The [reviewer demo](https://github.com/thepianistdirector/civic-safelab/blob/bc5416f71c02f85b241e470e06cbc35b23d96b1a/docs/aggregate-review.md) is available in [draft #22](https://github.com/thepianistdirector/civic-safelab/pull/22), built on [the proposed rulebook](https://github.com/thepianistdirector/civic-safelab/pull/21). On that revision, run `python3 tools/review_counts.py` for a text decision or `python3 tools/review_counts.py --html > review.html` for an offline report.
+The [reviewer demo](https://github.com/thepianistdirector/civic-safelab/blob/7bd7b4129327476bfad67cc3fa62ec779ae0b5d4/docs/aggregate-review.md) is available in [draft #22](https://github.com/thepianistdirector/civic-safelab/pull/22), built on [the proposed rulebook](https://github.com/thepianistdirector/civic-safelab/pull/21). These commands require the linked draft checkout. They are absent from the audited main revision. From the draft root, run `python3 tools/review_counts.py` for a text decision or `python3 tools/review_counts.py --html > review.html` for an offline report.
 
 Four invented counts become two pairs of buckets. The mean could be anywhere from 15 to 24. “At least 20” returns **INSUFFICIENT EVIDENCE**. The example uses no simulator or external data.
 

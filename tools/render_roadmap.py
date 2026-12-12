@@ -1,11 +1,17 @@
 """Regenerate the calendar and quest guide from the two Tanduna projections."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- generated from tanduna/roadmap.json and tanduna/quarter-plan.json -->"
 END = "<!-- end generated calendar -->"
+
+
+# Pinned separately from generated output. Reconcile any change against the
+# publication and privacy review before updating this fingerprint.
+GATE_DIGEST = "f3e6e6c61c6d361f63100e8bcff3d7a63bb70a0515d9a78d70e1352a7cd30af1"
 
 
 def validate(plan):
@@ -27,11 +33,20 @@ def validate(plan):
         if not all(q[k] for k in ("first", "check", "scope", "excluded", "title", "size")):
             raise ValueError("incomplete brief")
         seen.add(q["id"])
+    inventory = sorted((q["id"], q["taskId"], sorted(q["dependsOn"]), q.get("hold"))
+                       for q in tasks)
+    wire = json.dumps(inventory, separators=(",", ":")).encode()
+    if hashlib.sha256(wire).hexdigest() != GATE_DIGEST:
+        raise ValueError("published dependencies or privacy holds changed")
     return ids
 
 
 def render(plan, roadmap):
     ids = validate(plan)
+    contracts = json.loads((ROOT / "plan/tasks.json").read_text())["tasks"]
+    parents = {t["id"]: t["ownedPaths"] for t in contracts}
+    briefs = json.loads((ROOT / "tanduna/quests.json").read_text())["quests"]
+    commands = {q["id"]: q["test_command"] for q in briefs}
     calendar = [START, roadmap["vision"], "## Quarterly targets"]
     for q in roadmap["quarters"]:
         calendar += [f"### {q['label']} · {q['theme']}", q["summary"],
@@ -61,6 +76,14 @@ def render(plan, roadmap):
                       "Change " + ", ".join(f"`{s}`" for s in q["scope"]) +
                       ". Exclude " + ", ".join(f"`{s}`" for s in q["excluded"]) + ".",
                       f"**Start** · {q['first']} **Check** · {q['check']}"]
+            parent = q["id"][:6]
+            paths = parents[parent]
+            if not all(any(path == root or (root.endswith("/") and path.startswith(root))
+                           for root in paths) for path in q["scope"]):
+                guide.append(f"> **Scope conflict** · Pause before editing. {parent} owns "
+                             + ", ".join(f"`{path}`" for path in paths)
+                             + ". Reconcile the child paths and test discovery with the parent."
+                             + (f" Parent check · `{commands[parent]}`" if parent in commands else ""))
             if q.get("hold"):
                 guide.append("> **HOLD** · " + q["hold"])
     calendar.append("## Longer horizon")
@@ -78,7 +101,11 @@ def main():
     calendar, guide = render(*(json.loads((ROOT / "tanduna" / name).read_text(encoding="utf-8"))
                                for name in ("quarter-plan.json", "roadmap.json")))
     path = ROOT / "ROADMAP.md"
-    before, rest = path.read_text(encoding="utf-8").split(START)
+    source = path.read_text(encoding="utf-8")
+    if (source.count(START) != 1 or source.count(END) != 1
+            or source.index(END) < source.index(START)):
+        raise SystemExit("Expected one ordered pair of calendar markers in ROADMAP.md")
+    before, rest = source.split(START)
     _, after = rest.split(END)
     for file, text in [(path, before + calendar + after), (ROOT / "tanduna/QUESTS.md", guide)]:
         if args.check:
