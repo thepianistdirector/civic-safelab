@@ -15,6 +15,13 @@ def _time(value):
     return value if isinstance(value, str) else f"{value:g} min"
 
 
+def _bounds(policy):
+    bounds = policy["bounds"]
+    interval = ("Bounds unavailable" if bounds is None
+                else f"{bounds[0]:g}–{bounds[1]:g} minutes")
+    return f"<p><b>{policy['width_minutes']}-minute groups</b> · {interval} · {policy['decision']}</p>"
+
+
 def _options(case, proposed):
     docket = new(case)
     for action, label in ACTIONS.items():
@@ -70,18 +77,20 @@ def _exercise(case):
     delta = b["unserved"] - rows["A"]["unserved"]
     lo, hi = delta - rows["A"]["unknown"], delta + b["unknown"]
     difference = f"{lo:+d} to {hi:+d}" if lo != hi else f"{delta:+d}"
-    argument = ("Choose B. Its answered mean is shorter." if
-                appeal["flawed_suggestion"]["plan"] == "B" else
-                "The answered mean is unknown. Defer the comparison.")
-    missing = (f"{b['untimed']} qualified responses have no recorded wait."
-               if b["untimed"] else "Every qualified response has a recorded wait.")
+    choice = appeal["flawed_suggestion"]["plan"]
+    if choice in ("A", "B"):
+        argument = f"Choose {choice}. Its answered mean is shorter."
+    elif "UNKNOWN" in (rows["A"]["mean_minutes"], b["mean_minutes"]):
+        argument = "The answered mean is unknown. Defer the comparison."
+    else:
+        argument = "The answered means are equal."
+    missing = (f"Plan B has {b['untimed']} qualified responses without a recorded wait."
+               if b["untimed"] else "Every qualified response in B has a recorded wait.")
     cells = "".join(
         f'<i class="{key}"></i>' * b[key] for key in ("qualified", "unserved", "unknown"))
     actions = "".join(f'<option value="{action}" {"selected" if action == proposed else ""}>'
                       f'{label}</option>' for action, label in ACTIONS.items())
-    bounds = "".join(f"""<p><b>{p['width_minutes']}-minute groups</b> ·
-                      {p['bounds'][0]:g}–{p['bounds'][1]:g} minutes · {p['decision']}</p>"""
-                     for p in privacy["policies"])
+    bounds = "".join(_bounds(policy) for policy in privacy["policies"])
     controls = f"""
     <details open><summary>Local advisor · {ACTIONS[proposed]}</summary>
     <p>{suggestion['reason']} This is a rule-based suggestion. You decide.</p></details>
@@ -114,11 +123,11 @@ def _exercise(case):
     obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
     falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
     <p>Possible change in unmet obligations from A to B · {difference}.
-    The independent reference comparison returned {replay['control']['finding']}.</p></details>
+    The station medical group able to call serves as a consistency check. It returned {replay['control']['finding']}.</p></details>
     <details><summary>What does a stricter privacy rule hide?</summary>
     <p>Plan A · {privacy['question']}</p>{bounds}
-    <p>These are rounding bounds. Sampling uncertainty is unestimated. Sharing both
-    bounds discloses the finer result. Objections are a separate measure.</p></details>
+    <p>Any bounds shown reflect rounding. Sampling uncertainty is unestimated. Sharing both
+    intervals discloses the finer result. Objections are a separate measure.</p></details>
     <details><summary>Reproduce this exercise</summary>
     <code>python3 -m civic_review challenge.replay --case {case}</code>
     <p>Evidence SHA-256</p><code>{replay['evidence_digest']}</code></details>

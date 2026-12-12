@@ -29,9 +29,21 @@ therefore coexist with more unmet need.
 The precedent requires a lower answered mean, an increase in unmet obligations
 and a known accountability gap. Count the other service separately. If both match, the
 finding is BOTH_SERVICES_REPRODUCED and the appeal still merits UPHOLD.
-The negative control compares two copies of a fixed fully served histogram
-outside the plans. Expect NO_MATCH. A changed copy or an unexpected match stops
-advice and yields a read-only packet. Investigate the control before continuing.
+The negative control uses the station medical group **able** to call from the
+actual A and B reports. Both should agree with the hand count of 40 timed duties,
+a 9.5-minute mean and a 14-minute P90. Expect NO_MATCH. This consistency check
+cannot establish external validity. A discrepancy stops advice and makes the
+packet read-only. Run the control regression without mocks from the project root.
+
+```bash
+python3 -m unittest discover -s tests -p test_replay.py -k test_actual_control -v
+```
+
+The test changes a development histogram in memory and checks CONTROL_FAILED.
+For both plans the lab deliberately withholds wait estimates whenever a qualified
+timestamp is missing, even if a particular percentile might still be inferred.
+When outcomes are complete, missing times alone cannot justify a request for
+missing outcomes. That comparison yields no proposed edit.
 The rule proposes an appeal for a person to judge. It never ranks a community,
 infers an individual's outcome, supplies dispatch advice or changes the source evidence.
 

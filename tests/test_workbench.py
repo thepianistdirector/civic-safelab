@@ -95,3 +95,25 @@ class WorkbenchTests(unittest.TestCase):
             self.assertIn("control failed", html)
             self.assertFalse(Page(html).links)
             self.assertNotIn("<select ", html)
+
+    def test_reference_time_missing_or_advantage_known(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+        for waits, untimed, expected in (([[12, 39]], 1, "The answered mean is unknown"),
+                                         ([[10, 40]], 0, "Choose A. Its answered mean is shorter."),
+                                         ([[18, 40]], 0, "The answered means are equal.")):
+            def reference(plan, group, case):
+                row = _group(plan, group, case)
+                if case == "station" and group == ("STATION", "FIRE", "UNABLE") and plan == "A":
+                    row.update(waits=waits, untimed=untimed)
+                return row
+            with self.subTest(waits=waits), patch("civic_review.ledger._group", reference):
+                article = render().split('<article id="station">')[1].split("</article>")[0]
+                self.assertIn(expected, article)
+                if untimed:
+                    self.assertEqual(article.count("Bounds unavailable"), 2)
+                    self.assertIn("INSUFFICIENT EVIDENCE", article)
+                    self.assertNotIn("<select", article)
+                    self.assertIn("wait times", article)
+                else:
+                    self.assertNotIn("mean is unknown", article)
