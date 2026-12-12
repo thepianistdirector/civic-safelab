@@ -1,9 +1,10 @@
 """Shared read operations. Callers can choose an exercise, never supply records."""
 from .analysis import equity_report, privacy_review
+from .appeals import challenge
 from .ledger import compare
 
 READS = {"service.compare": compare, "equity.report": equity_report,
-         "privacy.review": privacy_review}
+         "privacy.review": privacy_review, "appeal.review": challenge}
 CASES = ("station", "incomplete")
 
 
