@@ -74,9 +74,10 @@ def _exercise(case):
     outcome = appeal["evidence"]["other_obligation"]
     other_summary = (f"The {other} service met its obligations." if outcome == "FULFILLED"
                      else f"The {other} service · {outcome}.")
-    delta = b["unserved"] - rows["A"]["unserved"]
-    lo, hi = delta - rows["A"]["unknown"], delta + b["unknown"]
-    difference = f"{lo:+d} to {hi:+d}" if lo != hi else f"{delta:+d}"
+    lo, hi = replay["target"]["unserved_change_range"]
+    difference = f"{lo:+d} to {hi:+d}" if lo != hi else f"{lo:+d}"
+    acknowledged = ("all" if b["acknowledged"] == b["needed"]
+                    else f"{b['acknowledged']} of")
     choice = appeal["flawed_suggestion"]["plan"]
     if choice in ("A", "B"):
         argument = f"Choose {choice}. Its answered mean is shorter."
@@ -84,8 +85,12 @@ def _exercise(case):
         argument = "The answered mean is unknown. Defer the comparison."
     else:
         argument = "The answered means are equal."
-    missing = (f"Plan B has {b['untimed']} qualified responses without a recorded wait."
-               if b["untimed"] else "Every qualified response in B has a recorded wait.")
+    if not b["qualified"]:
+        missing = "Plan B has no confirmed qualified responses in this group."
+    elif b["untimed"]:
+        missing = f"Plan B has {b['untimed']} qualified responses without a recorded wait."
+    else:
+        missing = "Every qualified response in B has a recorded wait."
     cells = "".join(
         f'<i class="{key}"></i>' * b[key] for key in ("qualified", "unserved", "unknown"))
     actions = "".join(f'<option value="{action}" {"selected" if action == proposed else ""}>'
@@ -107,7 +112,7 @@ def _exercise(case):
     <p class="kicker">{district} &nbsp; / &nbsp; {service} SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
     <h1>Who owes the second response?</h1>
     <p class="lead">{other_summary} The {service.lower()} service
-    acknowledged all {b['needed']} needs. Did qualified help follow?</p>
+    acknowledged {acknowledged} {b['needed']} needs. Did qualified help follow?</p>
     <div class="layout"><section>
     <h2>Plan B <span>· service obligations</span></h2>
     <div class="strip" aria-hidden="true">{cells}</div>

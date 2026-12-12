@@ -52,6 +52,21 @@ def _delay(after, before):
     return UNKNOWN if isinstance(before, str) else after - before
 
 
+def unmet_comparison(before, row):
+    """Bound the change across all unresolved outcomes in both plans."""
+    reference = before["unserved"]
+    candidate = row["unserved"]
+    confirmed_change = candidate - reference
+    return {
+        "reference_unknown": before["unknown"],
+        "reference_unserved_range": [reference, reference + before["unknown"]],
+        "unserved_range": [candidate, candidate + row["unknown"]],
+        "unserved_change": confirmed_change,
+        "unserved_change_range": [confirmed_change - before["unknown"],
+                                  confirmed_change + row["unknown"]],
+    }
+
+
 def equity_report(case="station"):
     """equity.report v1. Compare matched groups against A, with no overall score."""
     report = compare(case)
@@ -66,12 +81,12 @@ def equity_report(case="station"):
         for row in plans[name]["groups"]:
             before = baseline[key(row)]
             change = {k + "_change": row[k] - before[k] for k in
-                      ("unserved", "unassigned", "false_referrals", "harms", "privacy_objections")}
+                      ("unassigned", "false_referrals", "harms", "privacy_objections")}
             for metric in ("served_p90", "need_p90"):
                 change[metric + "_change"] = _delay(row[metric], before[metric])
             comparisons.append({
                 **{k: row[k] for k in KEYS}, "plan": name, "needed": row["needed"],
-                "unserved_range": [row["unserved"], row["unserved"] + row["unknown"]],
+                **unmet_comparison(before, row),
                 "untimed": row["untimed"], "unknown": row["unknown"], **change,
             })
     return {"version": 1, "claim": "MODEL ASSUMPTION", "case": case,

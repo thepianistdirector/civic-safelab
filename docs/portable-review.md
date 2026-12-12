@@ -20,7 +20,8 @@ REQUIRE_ACCOUNTABILITY. This is a proposal. Read the diff before deciding.
 ## Send less and keep control
 
 Choose one section per export. **appeal** includes the unassigned count and the other
-obligation. **equity** includes the unmet range and aggregate harms. **privacy** includes
+obligation. **equity** includes the unmet ranges for A and B,
+the possible change from A to B and aggregate harms. **privacy** includes
 only the coarse finding on plan A. No section includes personal details, full histograms,
 the local action history or a precise mean. The selection is data minimization, not
 anonymization. A revision digest can link repeated exports of this public exercise.

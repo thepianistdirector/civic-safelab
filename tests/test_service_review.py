@@ -83,3 +83,22 @@ class ComparisonTests(unittest.TestCase):
                                  "--case", "incomplete", "--case=station"], capture_output=True)
         self.assertEqual(result.returncode, 2)
         self.assertFalse(result.stdout)
+
+    def test_unmet_change_bounds_include_both_plans(self):
+        from unittest.mock import patch
+
+        for baseline, candidate, bounds in ((5, 0, [-3, 2]), (0, 3, [2, 5]),
+                                            (5, 3, [-3, 5]), (0, 0, [2, 2])):
+            with self.subTest(baseline=baseline, candidate=candidate):
+                data = fixture()
+                a, b = (data["plans"][p]["groups"][0] for p in ("A", "B"))
+                a.update(unknown=baseline, waits=[[12, 40 - baseline]])
+                b.update(unknown=candidate, waits=[[12, 38 - candidate]],
+                         unserved=2, unassigned=2)
+                with patch("civic_review.ledger.fixture", return_value=data):
+                    row = equity_report()["comparisons"][0]
+                self.assertEqual(row["unserved_change"], 2)
+                self.assertEqual(row["reference_unknown"], baseline)
+                self.assertEqual(row["reference_unserved_range"], [0, baseline])
+                self.assertEqual(row["unserved_range"], [2, 2 + candidate])
+                self.assertEqual(row["unserved_change_range"], bounds)

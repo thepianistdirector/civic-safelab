@@ -117,3 +117,68 @@ class WorkbenchTests(unittest.TestCase):
                     self.assertIn("wait times", article)
                 else:
                     self.assertNotIn("mean is unknown", article)
+
+    def test_acknowledgement_uses_the_recorded_count(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def partial(plan, group, case):
+            row = _group(plan, group, case)
+            if case == "station" and plan == "B" and group == ("STATION", "FIRE", "UNABLE"):
+                row.update(acknowledged=30)
+            return row
+
+        with patch("civic_review.ledger._group", partial):
+            html = render()
+            article = html.split('<article id="station">')[1].split("</article>")[0]
+            self.assertIn("acknowledged 30 of 40 needs", article)
+            self.assertNotIn("acknowledged all 40", article)
+            self.assertIn("acknowledged all 40 needs", html.split('<article id="market">')[1])
+
+    def test_market_difference_includes_missing_reference_outcomes(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def uncertain(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "A" and group == ("MARKET", "MEDICAL", "UNABLE"):
+                row.update(unknown=5, waits=[[12, 35]])
+            return row
+
+        with patch("civic_review.ledger._group", uncertain):
+            article = render().split('<article id="market">')[1].split("</article>")[0]
+            self.assertIn("-3 to +2", article)
+            self.assertIn("5 unknown", article)
+            self.assertIn("Request more evidence", article)
+
+    def test_changed_control_bins_disable_the_workbench(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def changed(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "B" and group == ("STATION", "MEDICAL", "ABLE"):
+                row.update(waits=[[7, 15], [9, 15], [14, 10]])
+            return row
+
+        with patch("civic_review.ledger._group", changed):
+            html = render()
+            self.assertIn("CONTROL_FAILED", html)
+            self.assertFalse(Page(html).links)
+            self.assertNotIn("<select ", html)
+
+    def test_fully_unserved_group_does_not_imply_a_timed_response(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def unanswered(plan, group, case):
+            row = _group(plan, group, case)
+            if case == "station" and plan == "B" and group == ("STATION", "FIRE", "UNABLE"):
+                row.update(waits=[], unserved=40, unassigned=40)
+            return row
+
+        with patch("civic_review.ledger._group", unanswered):
+            article = render().split('<article id="station">')[1].split("</article>")[0]
+            self.assertIn("all 40 obligations are confirmed unserved", article)
+            self.assertNotIn("Every qualified response", article)
+            self.assertNotIn("<select", article)

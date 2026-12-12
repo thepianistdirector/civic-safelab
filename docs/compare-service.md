@@ -37,3 +37,13 @@ the narrower bound. A selective release must omit the fine answer as well as raw
 The time widths and question apply only to this development example. They set no real
 response target, formal privacy threshold or experimental budget. Summary data alone
 cannot establish anonymity or determine whether a programme should be adopted.
+
+## Read the change when outcomes are unresolved
+
+`unserved_change` compares confirmed counts only. Use `unserved_change_range` for
+the difference in total unmet need. Subtract the reference upper bound from the
+candidate lower bound, then the reference lower bound from the candidate upper
+bound. For example, if A has zero confirmed unmet needs and five unknown outcomes
+while B has two confirmed and none unknown, B minus A ranges from −3 to +2.
+Either plan could have more unmet needs. A missing time for confirmed assistance
+does not widen this range. These are possible counts, with no sampling assumption.

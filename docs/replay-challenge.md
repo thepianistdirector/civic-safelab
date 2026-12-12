@@ -31,7 +31,11 @@ and a known accountability gap. Count the other service separately. If both matc
 finding is BOTH_SERVICES_REPRODUCED and the appeal still merits UPHOLD.
 The negative control uses the station medical group **able** to call from the
 actual A and B reports. Both should agree with the hand count of 40 timed duties,
-a 9.5-minute mean and a 14-minute P90. Expect NO_MATCH. This consistency check
+a 9.5-minute mean and a 14-minute P90. Expect NO_MATCH.
+Check the digest of the two source histograms as well. Both must have 30 waits
+at eight minutes and 10 at fourteen. Replacing the first bin with 15 waits at
+seven minutes and 15 at nine preserves the mean and P90 but fails the control,
+even if both plans change. The report omits the source bins. This consistency check
 cannot establish external validity. A discrepancy stops advice and makes the
 packet read-only. Run the control regression without mocks from the project root.
 
@@ -44,6 +48,13 @@ For both plans the lab deliberately withholds wait estimates whenever a qualifie
 timestamp is missing, even if a particular percentile might still be inferred.
 When outcomes are complete, missing times alone cannot justify a request for
 missing outcomes. That comparison yields no proposed edit.
+An entirely unserved group has no answered mean, even with complete records.
+
+Read `unserved_change` as a difference of confirmed counts only. The
+`unserved_change_range` includes unresolved outcomes in both plans. With five
+unresolved needs in A and two confirmed unmet in B, the market difference
+could range from −3 to +2. The comparison must defer.
+
 The rule proposes an appeal for a person to judge. It never ranks a community,
 infers an individual's outcome, supplies dispatch advice or changes the source evidence.
 

@@ -1,6 +1,6 @@
 """Transfer a challenge between fictional groups, never an automatic ruling."""
-from .analysis import _delay
-from .ledger import UNKNOWN, compare, digest, subject
+from .analysis import _delay, unmet_comparison
+from .ledger import CONTROL_GROUP, UNKNOWN, compare, digest, subject
 
 
 def _rows(report, group):
@@ -13,10 +13,9 @@ def _rows(report, group):
 
 def _pair(a, b):
     return {
-        "reference_unknown": a["unknown"], "reference_untimed": a["untimed"],
+        **unmet_comparison(a, b), "reference_untimed": a["untimed"],
         "support": b["needed"], "unknown": b["unknown"], "untimed": b["untimed"],
         "unassigned": b["unassigned"], "P90_change": _delay(b["need_p90"], a["need_p90"]),
-        "unserved_change": b["unserved"] - a["unserved"],
         "answered_mean_lower": (UNKNOWN if UNKNOWN in (a["mean_minutes"], b["mean_minutes"])
                                 else b["mean_minutes"] < a["mean_minutes"]),
     }
@@ -33,14 +32,16 @@ def _match(row):
 
 def _control(report):
     # Neither service under appeal belongs to this able-to-call stratum.
-    group = ("STATION", "MEDICAL", "ABLE")
-    left, right = _rows(report, group)
+    left, right = _rows(report, CONTROL_GROUP)
     comparison = _pair(left, right)
     # Hand count for the unchanged reference: 30 at 8 minutes, 10 at 14.
     expected = (40, 40, 9.5, 14)
     observed = (left["needed"], left["timed"], left["mean_minutes"], left["need_p90"])
-    passed = left == right and observed == expected and _match(comparison) == "NO_MATCH"
-    return {"subject": list(group), "input_digest": digest([left, right]),
+    bins_digest = report["control_histogram_digest"]
+    expected_bins = [[8, 30], [14, 10]]
+    passed = (bins_digest == digest([expected_bins, expected_bins])
+              and left == right and observed == expected and _match(comparison) == "NO_MATCH")
+    return {"subject": list(CONTROL_GROUP), "input_digest": digest([left, right, bins_digest]),
             "finding": "NO_MATCH" if passed else "CONTROL_FAILED", **comparison}
 
 
@@ -80,4 +81,8 @@ def missing_reason(target):
         return "Some outcomes are unknown. Request evidence before a decision."
     if target["untimed"] or target["reference_untimed"]:
         return "All outcomes are known. Some qualified responses lack wait times."
+    for plan, field in (("A", "reference_unserved_range"), ("B", "unserved_range")):
+        if target["support"] and target[field][0] == target["support"]:
+            return (f"In plan {plan}, all {target['support']} obligations are confirmed unserved. "
+                    "There is no answered mean to compare.")
     return "There are too few timed responses to compare answered means."
