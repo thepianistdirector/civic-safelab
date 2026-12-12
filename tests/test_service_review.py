@@ -70,3 +70,16 @@ class ComparisonTests(unittest.TestCase):
             invoke("service.compare", {"device": "private"})
         with self.assertRaises(ValueError):
             invoke("write")
+
+    def test_reached_from_unreached_is_not_missing_data(self):
+        from civic_review.analysis import _delay
+        self.assertEqual(_delay(24, "UNREACHED"), "NEWLY_REACHED")
+        self.assertEqual(_delay(24, "UNKNOWN"), "UNKNOWN")
+
+    def test_case_cannot_be_overridden(self):
+        import subprocess
+        import sys
+        result = subprocess.run([sys.executable, "-m", "civic_review", "equity.report",
+                                 "--case", "incomplete", "--case=station"], capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(result.stdout)
