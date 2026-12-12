@@ -1,20 +1,8 @@
 """Run a fictional service review without a network, account or external dataset."""
-import argparse
+from .arguments import Once, Parser
 import json
 
 from .operations import CASES, READS, invoke
-
-
-class Once(argparse.Action):
-    def __call__(self, parser, namespace, values, option_string=None):
-        if getattr(namespace, self.dest, None) is not None:
-            parser.error("repeated option")
-        setattr(namespace, self.dest, values)
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message):
-        self.exit(2, "REFUSED. Use --help for the permitted operations and cases.\n")
 
 
 def main():
