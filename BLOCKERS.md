@@ -1,12 +1,10 @@
-# Blockers
+# Gates and unresolved decisions
 
-Items requiring Lucas Santana (owner) or external access. Newest first.
+## December 11, 2026
 
-## 2026-12-08 — Publish the Tanduna tasks and connect the repository
-Task/PR: `tanduna.com/p/civic-safelab`   Branch: `main`
-Blocked on: the nine task drafts (`CS-002`–`CS-010`) need the owner's approval in Tanduna's web publication flow; the GitHub repository must be connected to the Tanduna project (the MCP rejects it as "not connected to this project"); each task's permitted and recommended models are unset.
-Options: (a) Owner connects the repository and publishes the drafts in the web UI, choosing contributor models / (b) Keep GitHub `quest` issues as the only entry point.   Recommendation: (a).
-Evidence: `tanduna.tasks.list` shows 9 tasks with publication state `DRAFT`; `tanduna.tasks.set_requirements` returns completeness `INCOMPLETE` (repository, models).
+The earlier publication blocker is obsolete. The [project](https://tanduna.com/projects/civic-safelab) lists the repository, models and published quests. The public list cannot establish write permission. Preserve claims and wait for the prerequisite merges even where a badge says ready.
+
+Hold any quest asking for individual reconstruction, linkage, membership inference or traces. A predetermined performance advantage cannot serve as evidence. Preserve adverse results and obtain a compatible reviewed brief before proceeding. Keep retention, matching and support limits UNSET until reviewed.
 
 ## 2026-12-08 — Independent human privacy and sensing reviewer before Wave 4 / public claims
 Task/PR: [ROADMAP.md](ROADMAP.md) (Wave 4 entry & Wave 8 `CS-023`)   Branch: `main`

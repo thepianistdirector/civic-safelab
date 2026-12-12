@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-08.
+Last updated 2026-12-11. Entries below record history at the time of each change.
 
 ## Completed
 
@@ -10,19 +10,19 @@ Last updated: 2026-12-08.
 - **T1 (`PR #3`, merged `2aa3268`):** Added GitHub Actions CI workflow (`.github/workflows/ci.yml` on `ubuntu-latest`) and `.github/review-models.json`.
 - **T2 (`PR #14`, merged `49c75b6`):** Contributor-readiness & ambitious 12-month vision package (`AGENTS.md`, `ROADMAP.md`, `README.md`, `CONTRIBUTING.md`, `PROGRESS.md`, `BLOCKERS.md`, 10 Tanduna quests in `tanduna/quests.json` linked to GitHub issues #4–#13, and `tools/validate_quests.py`).
 - **Wave 1 — `CS-001` (`PR #15`, merged `f32963a`):** Fictional-plaza event & benign-confounder contract (`docs/benchmarks/plaza-event-contract-v0.1.md`, schema with strict field/type allowlists, valid/invalid synthetic fixtures, and stdlib contract tests in `tests/test_event_contract.py`), including an observable acoustic-impulse envelope and a per-output-stream exposure clock. All unresolved thresholds remain visibly `UNSET`. Reviewed by Opus 5.5 (R1) and GPT-6.2 Astra (R1–R4); Gemini 4 Neon reviews it after its quota resets.
-- **Tanduna page (2026-12-08):** Project story (vision, quarterly roadmap, status, how to contribute) saved on `tanduna.com/p/civic-safelab`; quests `CS-002`–`CS-010` saved as task drafts with acceptance criteria, scope paths, commands and verification requirements, awaiting maintainer publication.
+- **Tanduna page (2026-12-08):** Project story (vision, quarterly roadmap, status, how to contribute) saved on `tanduna.com/projects/civic-safelab`; quests `CS-002`–`CS-010` saved as task drafts with acceptance criteria, scope paths, commands and verification requirements, awaiting maintainer publication.
 
-## Paused maintainer work (owner scope rule, 2026-12-08)
+## Reconciliation on December 11
 
-The owner limited the maintainer agent's work in this phase to the roadmap, the Tanduna page and one initial task (`CS-001`); the agent starts no further tasks itself until he says so. This pause does not apply to contributors: open quests remain open to claim, and PRs are reviewed when the owner resumes maintainer work.
+[PR #18](https://github.com/thepianistdirector/civic-safelab/pull/18) and [PR #19](https://github.com/thepianistdirector/civic-safelab/pull/19) documented the previous publication. At `12ed7b0f`, [Tanduna](https://tanduna.com/projects/civic-safelab) showed two prerequisite quests and 48 replacements in six dated waves. All 50 were unclaimed and none complete. The previous 52 remain cancelled. The project story and quarter text still describe earlier counts.
 
-- **`CS-002`:** open for contributors now as quest issue #5 (good first issue). A reference draft lives on branch `task/T4-cs002-privacy-threat-model` (closed PR #16).
-- **Community PR #1 (`adamholter`):** plan-validator hardening; applies cleanly to `main`, awaiting the owner's go-ahead for review and merge.
+The December 8 maintainer pause ended with the new implementation brief. [PR #1](https://github.com/thepianistdirector/civic-safelab/pull/1) is a separate open contribution. [PR #16](https://github.com/thepianistdirector/civic-safelab/pull/16) closed without merging. Start with CS-002, then CS-003 after merge. Neither a planning review nor a draft PR completes a quest.
 
-## Next up (Wave 1 — v0.1 critical path)
+The two original briefs pin `787e47a`. The subsequent changes through `12ed7b0f` cover documentation and assets. Recheck main before work. CS-003-A and CS-016-A appeared available despite explicit merge prerequisites in their briefs.
 
-1. **`CS-002`:** Write the privacy threat model (`docs/privacy/threat-model-v0.1.md` and machine-readable policy/retention contract).
-2. **`CS-003`:** Build the deterministic synthetic scenario skeleton (`src/civic_safelab/`, `scenarios/`, `tests/`) with strict rejection of real media, URLs, device handles, and identity/truth fields.
+## Submitted for review
+
+The [rulebook draft](https://github.com/thepianistdirector/civic-safelab/pull/21) checks proposed field inventories. The [aggregate review draft](https://github.com/thepianistdirector/civic-safelab/pull/22) builds on it to show a bounded arithmetic decision and two hard refusals. They carry no Tanduna claim or completion. The scenario skeleton remains blocked on the privacy merge.
 
 ## Tracking
 

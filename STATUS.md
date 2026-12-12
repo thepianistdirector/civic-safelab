@@ -1,6 +1,6 @@
 # Current state
 
-Last updated: 2026-12-08. Maintainer: Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). This file is the mutable status authority; TASKS.md and plan/tasks.json are synchronized projections.
+Baseline rechecked 2026-12-11 at `12ed7b0f`. See [publication history](PROGRESS.md). Maintainer: Lucas Santana ([thepianistdirector](https://github.com/thepianistdirector)). This file is the mutable status authority; TASKS.md and plan/tasks.json are synchronized projections.
 
 ## Architecture foundation accepted
 
@@ -24,6 +24,8 @@ The active root accepted the three foundation tasks in dependency order under Lu
 These checks verify plan consistency and failure handling. They do not prove the architecture's scientific validity or any simulation result.
 
 ## Next work and limits
+
+The published CS-002 checks require a dedicated test. The synchronized scope includes that test and the privacy directory. This does not change completion or assignment.
 
 `CS-002` (Write the privacy threat model) is now the next eligible bounded packet (`CS-001` is `DONE`). Its work instructions, owned paths, acceptance, unresolved decisions and stop conditions are in [TASKS.md](TASKS.md). Tasks `CS-002` through `CS-024` remain **PLANNED**; no simulator execution or scientific result is claimed yet.
 

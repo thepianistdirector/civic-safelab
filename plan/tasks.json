@@ -72,7 +72,8 @@
         "CS-001"
       ],
       "ownedPaths": [
-        "docs/privacy/"
+        "docs/privacy/",
+        "tests/test_privacy_contract.py"
       ],
       "acceptance": "Define allowed features, retention limits, evaluator-only truth and reconstruction/linkability adversaries."
     },

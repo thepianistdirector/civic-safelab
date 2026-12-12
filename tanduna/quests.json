@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "civic-safelab",
   "repository": "https://github.com/thepianistdirector/civic-safelab",
-  "tandunaUrl": "https://tanduna.com/p/civic-safelab",
-  "visionSummary": "12-month goal (Waves 1-8): the open-source proving ground for zero-surveillance public-space hazard sensing with 100% self-contained synthetic worlds, adversarial privacy attacks, bounded search agents, local synthetic replay workbench, and reproducible evidence bundles.",
+  "tandunaUrl": "https://tanduna.com/projects/civic-safelab",
+  "visionSummary": "Can a civic reviewer defend a decision after exact counts disappear? Civic SafeLab will let reviewers repeat a fictional comparison, see which questions survive a privacy rule and explain when the only defensible answer is insufficient evidence.",
   "quests": [
     {
       "id": "CS-001",
@@ -54,14 +54,16 @@
       "objective": "Author the v0.1 synthetic privacy threat model (docs/privacy/threat-model-v0.1.md plus machine-readable policy/retention rules and valid/invalid policy fixtures under docs/privacy/) specifying allowed features per policy tier, retention ceilings, evaluator-only truth boundaries, export allowlists, and reconstruction/linkability adversary definitions.",
       "acceptance_criteria": [
         "docs/privacy/threat-model-v0.1.md defines data minimization, disassociability, retention/disposal, reconstruction resistance, export limitation, and adversary models aligned with ARCHITECTURE.md.",
-        "Machine-readable privacy policy manifest under docs/privacy/ enumerates allowed vs. prohibited fields and retention bounds for raw-synthetic, coarse-feature, and event-only policies.",
-        "Documented negative/invalid policy fixtures under docs/privacy/ cover actor handles, biometrics, real media paths, truth labels, and undeclared exports.",
-        "python3 tools/validate_plan.py and python3 tools/validate_quests.py exit 0."
+        "docs/privacy/privacy-policy-v0.1.schema.json enumerates allowed vs. prohibited fields and retention bounds for the raw_synthetic_baseline, coarse_features and event_only_fusion tiers.",
+        "docs/privacy/privacy-policy-examples-v0.1.json contains at least one valid fixture per policy tier and invalid fixtures covering actor handles, biometrics, real media paths, truth labels, and undeclared exports.",
+        "tests/test_privacy_contract.py (standard library only) asserts every valid fixture passes and every invalid fixture is rejected with its expected reason.",
+        "python3 tools/validate_plan.py, python3 tools/validate_quests.py and the unittest suite exit 0 in CI."
       ],
       "scope_paths": [
-        "docs/privacy/"
+        "docs/privacy/",
+        "tests/test_privacy_contract.py"
       ],
-      "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py",
+      "test_command": "python3 tools/validate_plan.py && python3 tools/validate_quests.py && PYTHONPATH=src python3 -m unittest discover -s tests -p \"test_*.py\" -v",
       "expected_deliverable": "PR adding docs/privacy/threat-model-v0.1.md and machine-readable privacy policy rules/fixtures under docs/privacy/.",
       "github_issue": "https://github.com/thepianistdirector/civic-safelab/issues/5"
     },
