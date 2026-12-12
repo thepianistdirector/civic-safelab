@@ -56,6 +56,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
 
 Use the trusted default checkout and the [review preflight](.github/review-bound.md).
 Do not launch an audit until `tools/review_bound.py preflight` confirms the active
-consumer, a successful owner probe, supported independent models, current CI and
-a new private receipt path. Stop on missing evidence or conflicting task rules.
+default-branch comment reader, a real status for this head and description,
+a successful owner probe, supported independent models, current CI and a new
+private receipt path. Only verified original owner comments can supply evidence.
+Dispatch is probe-only. Stop on missing evidence or conflicting task rules.
 Run `verify` again immediately before integration. Preserve every historical verdict.

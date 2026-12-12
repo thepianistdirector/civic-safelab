@@ -146,9 +146,10 @@ def get(path):
     return json.loads(subprocess.check_output(["gh", "api", url], timeout=20))
 
 
-def publish(head, state):
+def publish(head, state, detail):
     run = int(os.environ["GITHUB_RUN_ID"])
     subprocess.run(["gh", "api", "--method", "POST", f"repos/{REPO}/statuses/{head}",
+                    "-f", "description=" + detail,
                     "-f", "context=review-bound", "-f", "state=" + state,
                     "-f", f"target_url=https://github.com/{REPO}/actions/runs/{run}"],
                    check=True, stdout=subprocess.DEVNULL, timeout=20)
@@ -158,7 +159,7 @@ def common_base(read, base, head):
     return read(f"compare/{base}...{head}")["merge_base_commit"]["sha"]
 
 
-def snapshot(number, read):
+def snapshot(number, read, *, exact=False):
     require(type(number) is int and number > 0, "missing PR")
     repo = read("")
     require(repo["default_branch"] == "main" and repo["owner"]["type"] == "User")
@@ -182,6 +183,11 @@ def snapshot(number, read):
              and j["head_sha"] == head] == ["success"], "missing successful validation")
     binding = dict(pr=number, authorId=pr["user"]["id"], target=pr["base"]["ref"],
                    head=head, base=base, mergeBase=merge_base, policy=policy, ci=ci["id"])
+    if exact:
+        branch = quote(pr["head"]["ref"], safe="/")
+        require(read("git/ref/heads/" + branch)["object"]["sha"] == head, "source moved")
+        require(type(pr["body"]) is str, "missing PR description")
+        binding["body"] = hashlib.sha256(pr["body"].encode("utf-8")).hexdigest()
     return repo, binding
 
 
@@ -192,22 +198,22 @@ def trusted_models(policy, read):
     return data["models"]
 
 
-def prepare(payload, read):
+def prepare(payload, read, *, exact=False):
     fields(payload, "fingerprint record")
     plan = {k: payload["record"].get(k) for k in PLAN.split()}
     require(fingerprint(plan) == payload["fingerprint"], "plan changed")
-    repo, live = snapshot(plan["binding"]["pr"], read)
+    repo, live = snapshot(plan["binding"]["pr"], read, exact=exact)
     models = trusted_models(live["policy"], read)
     check_plan(plan, live, models)
     return repo, live, models
 
 
-def consume(event, env, read, write):
-    """Only a first-party owner event on the default branch may publish a decision."""
+def consume(event, env, read, write, *, exact=False):
+    """Keep the offline receipt validator. The workflow exposes only the probe."""
     require(env["GITHUB_EVENT_NAME"] == "repository_dispatch" and env["GITHUB_REPOSITORY"] == REPO)
     require(env["GITHUB_RUN_ATTEMPT"] == "1" and event["action"] in (PROBE, SUBMIT))
     payload = event["client_payload"]
-    repo, live, models = prepare(payload, read)
+    repo, live, models = prepare(payload, read, exact=exact)
     owner, sender = repo["owner"], event["sender"]
     require(event["repository"]["id"] == repo["id"] and sender["type"] == "User"
             and sender["id"] == owner["id"] and sender["login"] == owner["login"]
@@ -240,9 +246,9 @@ def attest_run(read, owner, policy, run_id, action, token):
             "review consumer did not run")
 
 
-def preflight(payload, run_id, out, read):
+def preflight(payload, run_id, out, read, *, exact=False):
     fields(payload["record"], PLAN)
-    repo, live, _ = prepare(payload, read)
+    repo, live, _ = prepare(payload, read, exact=exact)
     attest_run(read, repo["owner"]["id"], live["policy"], run_id, PROBE, payload["fingerprint"])
     require(not out.resolve().is_relative_to(ROOT), "receipt must be outside the checkout")
     receipt = dict(probe=run_id, plan=payload["record"])
@@ -262,6 +268,11 @@ def verify(payload, run_id, read):
             "current review-bound status missing")
 
 
+def planned_model(value):
+    name, separator, effort = value.partition("@")
+    return dict(model=name, effort=effort if separator else "high")
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="mode", required=True)
@@ -276,21 +287,35 @@ def main():
         if name == "preflight":
             cmd.add_argument("receipt", type=Path)
     args = parser.parse_args()
+    # Isolated mode omits the checkout from the import search path.
+    sys.path.insert(0, str(ROOT))
+    sys.modules["tools.review_bound"] = sys.modules[__name__]
+    from tools import review_comments
     if args.mode == "consume":
         event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        consume(event, os.environ, get, publish)
+        if os.environ["GITHUB_EVENT_NAME"] == "repository_dispatch":
+            require(event["action"] == PROBE, "dispatch is probe-only")
+            consume(event, os.environ, get, None, exact=True)
+        else:
+            review_comments.event(event, os.environ, get, publish)
     elif args.mode == "plan":
-        _, live = snapshot(args.number, get)
-        author, *reviewers = [dict(model=m, effort="high") for m in args.models]
+        _, live = snapshot(args.number, get, exact=True)
+        author, *reviewers = map(planned_model, args.models)
+        models = trusted_models(live["policy"], get)
+        declared, body = review_comments.declaration(get(f"pulls/{args.number}"), models)
+        require(declared == author and body == live["body"], "author or description changed")
         data = dict(binding=live, author=author, reviewers=reviewers)
-        check_plan(data, live, trusted_models(live["policy"], get))
+        check_plan(data, live, models)
         print(canonical(dict(fingerprint=fingerprint(data), record=data)))
     else:
         payload = json.loads(args.plan.read_text(encoding="utf-8"))
+        fields(payload, "fingerprint record")
+        require(fingerprint(payload["record"]) == payload["fingerprint"])
+        owner_id = int(subprocess.check_output(["gh", "api", "user", "--jq", ".id"], timeout=20))
+        submission = args.run if args.mode == "verify" else None
+        review_comments.precheck(payload["record"], get, owner_id, submission)
         if args.mode == "preflight":
-            preflight(payload, args.run, args.receipt, get)
-        else:
-            verify(payload, args.run, get)
+            preflight(payload, args.run, args.receipt, get, exact=True)
 
 
 if __name__ == "__main__":

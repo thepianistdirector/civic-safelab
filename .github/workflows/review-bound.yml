@@ -1,9 +1,14 @@
 name: Review bound
-run-name: ${{ github.event.action }} ${{ github.event.client_payload.fingerprint }}
+run-name: ${{ github.event_name == 'repository_dispatch' && format('{0} {1}', github.event.action, github.event.client_payload.fingerprint) || 'Review current evidence' }}
 
 on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_run:
+    workflows: [CI, Review metadata]
+    types: [completed]
   repository_dispatch:
-    types: [review-bound-probe, review-bound]
+    types: [review-bound-probe]
 
 permissions:
   contents: read
@@ -11,14 +16,19 @@ permissions:
   pull-requests: read
   statuses: write
 
+concurrency:
+  group: review-bound-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     if: >-
       github.repository == 'thepianistdirector/civic-safelab' &&
       github.ref == 'refs/heads/main' &&
-      github.actor == github.repository_owner &&
-      github.triggering_actor == github.repository_owner &&
-      github.run_attempt == 1
+      (github.event_name != 'repository_dispatch' ||
+        (github.actor == github.repository_owner &&
+         github.triggering_actor == github.repository_owner &&
+         github.run_attempt == 1))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,8 +38,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             tools/review_bound.py
+            tools/review_comments.py
+            .github/grouped-reviews.json
           sparse-checkout-cone-mode: false
-      - name: Check the owner receipt against live GitHub data
+      - name: Read owner comments and current GitHub data
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I tools/review_bound.py consume
