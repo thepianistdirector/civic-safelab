@@ -1,6 +1,7 @@
 """An offline appeal is a review of a fictional agreement, never an intervention."""
 from .analysis import equity_report, privacy_review
-from .ledger import UNKNOWN, compare, digest
+from .ledger import UNKNOWN, compare, digest, subject
+from .precedent import replay
 
 CHANGES = {
     "UPHOLD": {"disposition": "UPHOLD_APPEAL", "remedy": "REQUIRE_ACCOUNTABILITY"},
@@ -12,21 +13,24 @@ CHANGES = {
 LIMIT = 64
 
 
-def _focus(row):
-    return (row["district"], row["call"]) == ("STATION", "UNABLE")
+def _focus(row, case):
+    district, _, call = subject(case)
+    return (row["district"], row["call"]) == (district, call)
 
 
 def challenge(case="station"):
     """Recreate a deliberately bad two-plan argument and the resident's objection."""
     ledger = compare(case)
     plans = ledger["plans"]
-    fire = {key: next(g for g in value["groups"] if _focus(g) and g["service"] == "FIRE")
-            for key, value in plans.items()}
-    other = next(g for g in plans["B"]["groups"] if _focus(g) and g["service"] == "MEDICAL")
+    service = subject(case)[1]
+    focus = {key: next(g for g in value["groups"]
+                       if _focus(g, case) and g["service"] == service)
+             for key, value in plans.items()}
+    other = next(g for g in plans["B"]["groups"] if _focus(g, case) and g["service"] != service)
     change = next(c for c in equity_report(case)["comparisons"]
-                  if _focus(c) and c["service"] == "FIRE" and c["plan"] == "B")
+                  if _focus(c, case) and c["service"] == service and c["plan"] == "B")
     coarse = privacy_review(case)["policies"][1]
-    means = {p: fire[p]["mean_minutes"] for p in ("A", "B")}
+    means = {p: focus[p]["mean_minutes"] for p in ("A", "B")}
     choice = "ABSTAIN" if UNKNOWN in means.values() else min(means, key=means.get)
     return {
         "case": case, "version": 1, "claim": "MODEL ASSUMPTION", "outcome": "OPEN",
@@ -35,10 +39,10 @@ def challenge(case="station"):
                               "fault": "Ignores obligations that never received help."},
         "appeal": "Count the second service even when the first one fulfilled its duty.",
         "evidence": {
-            "gap": fire["B"]["unassigned"], "needed": fire["B"]["needed"],
-            "unmet_range": change["unserved_range"], "coverage_p90": fire["B"]["need_p90"],
+            "gap": focus["B"]["unassigned"], "needed": focus["B"]["needed"],
+            "unmet_range": change["unserved_range"], "coverage_p90": focus["B"]["need_p90"],
             "other_obligation": "FULFILLED" if other["qualified"] == other["needed"] else UNKNOWN,
-            "privacy_objections_C": fire["C"]["privacy_objections"],
+            "privacy_objections_C": focus["C"]["privacy_objections"],
             "coarse_finding": coarse["decision"],
         },
         "review": "Independent panel. Record a remedy or request further evidence.",
@@ -85,9 +89,7 @@ def suggest(docket, change=None):
     """Local deterministic critique. Compatible agents may propose the same schema."""
     current(docket)
     if change is None:
-        evidence = challenge(docket["case"])["evidence"]
-        lo, hi = evidence["unmet_range"]
-        change = "UPHOLD" if lo == hi and evidence["gap"] else "DEFER"
+        change = replay(docket["case"])["proposed_change"]
     proposal = {"version": 1, "base": digest(docket), "change": change}
     preview(docket, proposal)
     return proposal

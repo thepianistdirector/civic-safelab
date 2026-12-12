@@ -12,6 +12,15 @@ COUNTS = ("needed", "acknowledged", "unserved", "unassigned", "unknown", "untime
           "false_referrals", "privacy_objections", "harms")
 GROUPS = tuple(product(DISTRICTS, SERVICES, CALLS))
 UNKNOWN = "UNKNOWN"
+CASES = ("station", "incomplete", "market")
+
+
+def subject(case):
+    if type(case) is not str or case not in CASES:
+        raise ValueError("unknown exercise")
+    if case == "market":
+        return ("MARKET", "MEDICAL", "UNABLE")
+    return ("STATION", "FIRE", "UNABLE")
 
 
 def digest(value):
@@ -25,7 +34,7 @@ def _group(plan, group, case):
     row.update(needed=40, acknowledged=40, unserved=0, unassigned=0, unknown=0,
                untimed=0, false_referrals=0, privacy_objections=0, harms=0,
                waits=[[8, 30], [14, 10]])
-    if group == ("STATION", "FIRE", "UNABLE"):
+    if group == subject(case):
         if plan == "A":
             row.update(waits=[[12, 10], [18, 10], [24, 10], [29, 10]])
         elif plan == "B":
@@ -33,14 +42,16 @@ def _group(plan, group, case):
                        unassigned=10, false_referrals=2, harms=1)
             if case == "incomplete":
                 row.update(waits=[[12, 10], [18, 10]], untimed=5, unknown=5)
+            if case == "market":
+                row.update(waits=[[12, 12], [18, 14], [24, 12]], unserved=2,
+                           unassigned=2, false_referrals=1, harms=0)
         else:
             row.update(waits=[[11, 30], [16, 10]], privacy_objections=4)
     return row
 
 
 def fixture(case="station"):
-    if case not in ("station", "incomplete"):
-        raise ValueError("unknown exercise")
+    subject(case)
     return {"case": case, "plans": {
         p: {"budget": 100, "groups": [_group(p, group, case) for group in GROUPS]}
         for p in PLANS}}
@@ -86,8 +97,7 @@ def _validate_row(row):
 
 def validate(data):
     _shape(data, ("case", "plans"))
-    if data["case"] not in ("station", "incomplete"):
-        raise ValueError("unknown exercise")
+    subject(data["case"])
     _shape(data["plans"], PLANS)
     reference = None
     for plan in data["plans"].values():

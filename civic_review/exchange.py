@@ -8,8 +8,8 @@ import tempfile
 from .arguments import Parser
 from .analysis import equity_report, privacy_review
 from .appeals import CHANGES, LIMIT, challenge, current, decide, new, preview, suggest
-from .ledger import digest
-from .operations import CASES
+from .ledger import CASES, digest, subject
+from .precedent import replay
 
 SECTIONS = ("appeal", "equity", "privacy")
 MAX_BYTES = 4096
@@ -75,8 +75,8 @@ def _section(docket, section):
         return {k: info[k] for k in ("gap", "needed", "other_obligation", "unmet_range")}
     if section == "equity":
         rows = equity_report(case)["comparisons"]
-        b = next(r for r in rows if r["plan"] == "B" and r["district"] == "STATION"
-                 and r["call"] == "UNABLE" and r["service"] == "FIRE")
+        b = next(r for r in rows if r["plan"] == "B"
+                 and (r["district"], r["service"], r["call"]) == subject(case))
         return {k: b[k] for k in ("unserved_range", "needed", "untimed", "unknown",
                                   "false_referrals_change", "harms_change")}
     raise ValueError("unknown selection")
@@ -86,14 +86,16 @@ def package(docket, section):
     """Export an allowed excerpt and one editable return proposal, never a docket."""
     state = current(docket)
     evidence = _section(docket, section)
-    choices = ("PRIVACY", "DEFER", "UPHOLD") if section == "privacy" else (
-        ("DEFER", "PRIVACY") if docket["case"] == "incomplete" else ("UPHOLD", "DEFER"))
+    choices = (("PRIVACY", "DEFER") if section == "privacy" else
+               (replay(docket["case"])["proposed_change"], "DEFER", "PRIVACY"))
     action = next(c for c in choices if CHANGES[c]["disposition"] != state["disposition"])
     proposal = suggest(docket, action)
-    report = {"version": 1, "scope": "fictional station exercise", "section": section,
+    group = subject(docket["case"])
+    report = {"version": 1, "scope": "fictional service exercise", "section": section,
+              "subject": list(group),
               "claim": "MODEL ASSUMPTION", "base": proposal["base"], "evidence": evidence}
-    focus = ("Plan A, fire obligation, unable to call." if section == "privacy"
-             else "Plan B, fire obligation, unable to call. Changes are relative to A.")
+    plan = "Plan A" if section == "privacy" else "Plan B compared with A"
+    focus = plan + " · " + " / ".join(group)
     lines = ["# Second service review", "", "Fictional aggregates only. MODEL ASSUMPTION.",
              "", focus, "", *[f"- {k.replace('_', ' ')} — {v}" for k, v in evidence.items()],
              "", "Edit only `change` in proposal.json. Return that file for human review.",

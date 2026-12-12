@@ -8,6 +8,7 @@ from .operations import CASES, READS, invoke
 
 VERSIONS = ("2025-11-25", "2025-06-18")
 HELP = {
+    "challenge.replay": "Check a prior fictional appeal against the current group and a control.",
     "service.compare": "Inspect aggregate obligations in three equal-cost fictional plans.",
     "equity.report": "Compare each fictional group with plan A, including unknown outcomes.",
     "privacy.review": "Review the information lost by grouping invented minutes.",
