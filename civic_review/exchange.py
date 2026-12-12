@@ -77,7 +77,8 @@ def _section(docket, section):
         rows = equity_report(case)["comparisons"]
         b = next(r for r in rows if r["plan"] == "B"
                  and (r["district"], r["service"], r["call"]) == subject(case))
-        return {k: b[k] for k in ("unserved_range", "needed", "untimed", "unknown",
+        return {k: b[k] for k in ("unserved_range", "reference_unserved_range",
+                                  "unserved_change_range", "needed", "untimed", "unknown",
                                   "false_referrals_change", "harms_change")}
     raise ValueError("unknown selection")
 

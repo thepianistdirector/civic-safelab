@@ -117,10 +117,14 @@ class ReplayTests(unittest.TestCase):
                 self.assertIsNone(response["proposal"])
                 self.assertIn("wait times", response["reason"])
                 self.assertNotIn("unknown", response["reason"])
-                for section in ("appeal", "equity"):
+                for section in ("appeal", "equity", "privacy"):
                     files = package(new(), section)
                     self.assertIsNone(json.loads(files["proposal.json"]))
-                    self.assertIn("wait times", files["REVIEW.md"])
+                    if section == "privacy":
+                        self.assertIn("Insufficient evidence", files["REVIEW.md"])
+                        self.assertNotIn("wait times", files["REVIEW.md"])
+                    else:
+                        self.assertIn("wait times", files["REVIEW.md"])
                     self.assertNotIn("DEFER", files["REVIEW.md"])
 
     def test_equal_answered_means_do_not_favour_a(self):
@@ -135,3 +139,82 @@ class ReplayTests(unittest.TestCase):
 
         with patch("civic_review.ledger._group", tie):
             self.assertEqual(challenge()["flawed_suggestion"]["plan"], "ABSTAIN")
+
+    def test_unknown_reference_can_reverse_the_market_difference(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def uncertain(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "A" and group == ("MARKET", "MEDICAL", "UNABLE"):
+                row.update(waits=[[12, 35]], unknown=5)
+            return row
+
+        with patch("civic_review.ledger._group", uncertain):
+            result = invoke("challenge.replay", "market")
+            self.assertEqual(result["finding"], "INSUFFICIENT_EVIDENCE")
+            self.assertEqual(result["proposed_change"], "DEFER")
+            self.assertEqual(result["target"]["unserved_change"], 2)
+            self.assertEqual(result["target"]["unserved_change_range"], [-3, 2])
+            self.assertEqual(result["other"]["unserved_change_range"], [0, 0])
+            files = package(new("market"), "equity")
+            self.assertEqual(json.loads(files["report.json"])["evidence"]
+                             ["unserved_change_range"], [-3, 2])
+
+    def test_actual_control_detects_equal_summaries_with_different_bins(self):
+        from civic_review.ledger import _compare_fixture, fixture
+        from civic_review.precedent import _replay_report
+
+        clean = _compare_fixture(fixture())
+        expected = _replay_report(clean)["control"]["input_digest"]
+        for changed in ("A", "B", "AB"):
+            with self.subTest(changed=changed):
+                data = fixture()
+                for plan in changed:
+                    group = next(r for r in data["plans"][plan]["groups"]
+                                 if (r["district"], r["service"], r["call"]) ==
+                                 ("STATION", "MEDICAL", "ABLE"))
+                    group["waits"] = [[7, 15], [9, 15], [14, 10]]
+                report = _compare_fixture(data)
+                self.assertEqual(clean["plans"], report["plans"])
+                result = _replay_report(report)
+                self.assertEqual(result["finding"], "CONTROL_FAILED")
+                self.assertNotEqual(result["control"]["input_digest"], expected)
+                self.assertIsNone(result["proposed_change"])
+
+    def test_failed_source_control_stops_every_export(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def changed(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "B" and group == ("STATION", "MEDICAL", "ABLE"):
+                row["waits"] = [[7, 15], [9, 15], [14, 10]]
+            return row
+
+        with patch("civic_review.ledger._group", changed):
+            self.assertIsNone(invoke("appeal.propose")["proposal"])
+            for section in ("appeal", "equity", "privacy"):
+                with self.subTest(section=section):
+                    files = package(new(), section)
+                    self.assertIsNone(json.loads(files["proposal.json"]))
+                    self.assertIn("control failed", files["REVIEW.md"])
+                    self.assertIn("read-only", files["REVIEW.md"])
+                    self.assertNotIn("Edit only", files["REVIEW.md"])
+
+    def test_no_answer_is_different_from_missing_outcomes(self):
+        from unittest.mock import patch
+        from civic_review.ledger import _group
+
+        def unanswered(plan, group, case):
+            row = _group(plan, group, case)
+            if plan == "B" and group == ("STATION", "FIRE", "UNABLE"):
+                row.update(waits=[], unserved=40, unassigned=40)
+            return row
+
+        with patch("civic_review.ledger._group", unanswered):
+            response = invoke("appeal.propose")
+            self.assertIsNone(response["proposal"])
+            self.assertIn("all 40 obligations are confirmed unserved", response["reason"])
+            self.assertNotIn("unknown", response["reason"])
+            self.assertIn(response["reason"], package(new(), "equity")["REVIEW.md"])

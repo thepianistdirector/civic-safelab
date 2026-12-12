@@ -13,6 +13,7 @@ COUNTS = ("needed", "acknowledged", "unserved", "unassigned", "unknown", "untime
 GROUPS = tuple(product(DISTRICTS, SERVICES, CALLS))
 UNKNOWN = "UNKNOWN"
 CASES = ("station", "incomplete", "market")
+CONTROL_GROUP = ("STATION", "MEDICAL", "ABLE")
 
 
 def subject(case):
@@ -151,12 +152,19 @@ def compare(case="station"):
 def _compare_fixture(data):
     validate(data)
     case = data["case"]
+    # Bind the fixed public control before reducing bins to summary statistics.
+    control_bins = [
+        next(row["waits"] for row in data["plans"][name]["groups"]
+             if tuple(row[k] for k in KEYS) == CONTROL_GROUP)
+        for name in ("A", "B")
+    ]
     results = {}
     for name, plan in data["plans"].items():
         groups = [measure(row) for row in plan["groups"]]
         totals = {k: sum(row[k] for row in groups) for k in (*COUNTS, "qualified", "timed")}
         results[name] = {"budget": plan["budget"], "groups": groups, "totals": totals}
     return {"case": case, "digest": digest(data), "plans": results, "version": 1,
+            "control_histogram_digest": digest(control_bins),
             "scope": "fictional obligations only", "claim": "MODEL ASSUMPTION",
             "sampling_interval": "NOT ESTIMATED"}
 
