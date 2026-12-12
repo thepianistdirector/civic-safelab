@@ -1,13 +1,8 @@
 """Run a fictional service review without a network, account or external dataset."""
-import argparse
 import json
 
+from .arguments import Parser
 from .operations import CASES, READS, invoke
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message):
-        self.exit(2, "REFUSED. Use --help for the permitted operations and cases.\n")
 
 
 def main():

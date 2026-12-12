@@ -1,0 +1,162 @@
+"""Private local review files and a deliberately smaller, portable exchange."""
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+
+from .arguments import Parser
+from .analysis import equity_report, privacy_review
+from .appeals import CHANGES, LIMIT, challenge, current, decide, new, preview, suggest
+from .ledger import digest
+from .operations import CASES
+
+SECTIONS = ("appeal", "equity", "privacy")
+MAX_BYTES = 4096
+
+
+def _unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate key")
+    return result
+
+
+def decode(data):
+    if len(data) > MAX_BYTES:
+        raise ValueError("too large")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=_unique)
+
+
+def encode(value):
+    return json.dumps(value, allow_nan=False, sort_keys=True, indent=2) + "\n"
+
+
+def _save(folder, docket):
+    """Make each revision visible in one step, never replace another writer's file."""
+    target = folder / f"{len(docket['history']):03d}.json"
+    with tempfile.NamedTemporaryFile(dir=folder, mode="w", encoding="utf-8") as temp:
+        temp.write(encode(docket))
+        temp.flush()
+        os.fsync(temp.fileno())
+        os.link(temp.name, target)
+
+
+def read(folder):
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("invalid directory")
+    files = sorted(folder.glob("*.json"))
+    if not 1 <= len(files) <= LIMIT + 1:
+        raise ValueError("invalid revision count")
+    previous = None
+    for i, path in enumerate(files):
+        if path.name != f"{i:03d}.json" or path.is_symlink() or not path.is_file():
+            raise ValueError("invalid snapshot")
+        with path.open("rb") as stream:
+            docket = decode(stream.read(MAX_BYTES + 1))
+        current(docket)
+        if len(docket["history"]) != i:
+            raise ValueError("wrong revision")
+        if previous is not None and {**docket, "history": docket["history"][:-1]} != previous:
+            raise ValueError("broken history")
+        previous = docket
+    return previous
+
+
+def _section(docket, section):
+    case = docket["case"]
+    if section == "privacy":
+        strict = privacy_review(case)["policies"][1]
+        return {"question": "Does A reach a mean of 20 minutes in the reference group?",
+                "rounding_bounds_minutes": strict["bounds"], "decision": strict["decision"],
+                "sampling_interval": "NOT ESTIMATED"}
+    if section == "appeal":
+        info = challenge(case)["evidence"]
+        return {k: info[k] for k in ("gap", "needed", "other_obligation", "unmet_range")}
+    if section == "equity":
+        rows = equity_report(case)["comparisons"]
+        b = next(r for r in rows if r["plan"] == "B" and r["district"] == "STATION"
+                 and r["call"] == "UNABLE" and r["service"] == "FIRE")
+        return {k: b[k] for k in ("unserved_range", "needed", "untimed", "unknown",
+                                  "false_referrals_change", "harms_change")}
+    raise ValueError("unknown selection")
+
+
+def package(docket, section):
+    """Export an allowed excerpt and one editable return proposal, never a docket."""
+    state = current(docket)
+    evidence = _section(docket, section)
+    choices = ("PRIVACY", "DEFER", "UPHOLD") if section == "privacy" else (
+        ("DEFER", "PRIVACY") if docket["case"] == "incomplete" else ("UPHOLD", "DEFER"))
+    action = next(c for c in choices if CHANGES[c]["disposition"] != state["disposition"])
+    proposal = suggest(docket, action)
+    report = {"version": 1, "scope": "fictional station exercise", "section": section,
+              "claim": "MODEL ASSUMPTION", "base": proposal["base"], "evidence": evidence}
+    focus = ("Plan A, fire obligation, unable to call." if section == "privacy"
+             else "Plan B, fire obligation, unable to call. Changes are relative to A.")
+    lines = ["# Second service review", "", "Fictional aggregates only. MODEL ASSUMPTION.",
+             "", focus, "", *[f"- {k.replace('_', ' ')} — {v}" for k, v in evidence.items()],
+             "", "Edit only `change` in proposal.json. Return that file for human review.",
+             "UPHOLD requests accountability. DEFER requests more evidence. "
+             "PRIVACY requests a disclosure review. No choice changes the ledger.",
+             "", f"Report digest `{digest(report)}`", ""]
+    return {"REVIEW.md": "\n".join(lines), "report.json": encode(report),
+            "proposal.json": encode(proposal)}
+
+
+def run(args):
+    folder = args.folder
+    if args.action == "start":
+        docket = new(args.case)
+        folder.mkdir(mode=0o700)
+        _save(folder, docket)
+    else:
+        docket = read(folder)
+    if args.action == "propose":
+        return suggest(docket, args.change)
+    if args.action == "export":
+        files = package(docket, args.section)
+        args.destination.mkdir(mode=0o700)
+        for name, content in files.items():
+            with (args.destination / name).open("x", encoding="utf-8", newline="\n") as f:
+                f.write(content)
+        return {"section": args.section, "files": list(files)}
+    if args.action in ("apply", "preview"):
+        proposal = decode(sys.stdin.buffer.read(MAX_BYTES + 1))
+        diff = preview(docket, proposal)
+        confirmation = digest({"proposal": proposal, "diff": diff})
+        if args.action == "preview":
+            return {"changes": diff, "confirmation": confirmation}
+        if args.confirm != confirmation:
+            raise ValueError("review changed")
+        docket = decide(docket, proposal, confirm=True)
+        _save(folder, docket)
+    return {"current": current(docket), "revision": len(docket["history"]),
+            "base": digest(docket)}
+
+
+def main():
+    parser = Parser(description=__doc__, allow_abbrev=False)
+    sub = parser.add_subparsers(dest="action", required=True)
+    for action in ("start", "show", "propose", "preview", "apply", "export"):
+        cmd = sub.add_parser(action, allow_abbrev=False)
+        cmd.add_argument("folder", type=Path)
+        if action == "start":
+            cmd.add_argument("--case", choices=CASES, default="station")
+        if action == "propose":
+            cmd.add_argument("change", choices=[*CHANGES, "RESTORE"])
+        if action == "export":
+            cmd.add_argument("destination", type=Path)
+            cmd.add_argument("--section", choices=SECTIONS, default="appeal")
+        if action == "apply":
+            cmd.add_argument("--confirm", required=True)
+    try:
+        print(encode(run(parser.parse_args())), end="")
+    except (ValueError, OSError, RecursionError) as error:
+        reason = ("stale proposal, prepare a fresh diff" if str(error) == "stale proposal"
+                  else "check the selection, folder, proposal and revision")
+        parser.exit(2, f"REFUSED. {reason}.\n")
+
+
+if __name__ == "__main__":
+    main()
