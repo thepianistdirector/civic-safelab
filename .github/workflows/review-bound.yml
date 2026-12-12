@@ -1,0 +1,48 @@
+name: Review bound
+run-name: ${{ github.event_name == 'repository_dispatch' && format('{0} {1}', github.event.action, github.event.client_payload.fingerprint) || 'Review current evidence' }}
+
+on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_run:
+    workflows: [CI, Review metadata]
+    types: [completed]
+  repository_dispatch:
+    types: [review-bound-probe]
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  statuses: write
+
+concurrency:
+  # Never let a newer pending run replace a record-removal notification.
+  group: review-bound-${{ (github.event.action == 'edited' || github.event.action == 'deleted') && github.run_id || github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'thepianistdirector/civic-safelab' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'repository_dispatch' ||
+        (github.actor == github.repository_owner &&
+         github.triggering_actor == github.repository_owner &&
+         github.run_attempt == 1))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            tools/review_bound.py
+            tools/review_comments.py
+            .github/grouped-reviews.json
+          sparse-checkout-cone-mode: false
+      - name: Read owner comments and current GitHub data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/review_bound.py consume
