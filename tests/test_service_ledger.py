@@ -83,3 +83,11 @@ class LedgerTests(unittest.TestCase):
     def test_replay(self):
         self.assertEqual(compare(), compare())
         self.assertNotEqual(compare()["digest"], compare("incomplete")["digest"])
+
+    def test_reachable_coverage_with_one_missing_timestamp(self):
+        row = fixture()["plans"]["A"]["groups"][0]
+        row.update(waits=[[12, 39]], untimed=1)
+        result = measure(row)
+        self.assertEqual((result["qualified"], result["unserved"], result["unknown"]), (40, 0, 0))
+        for metric in ("mean_minutes", "served_p90", "need_p90"):
+            self.assertEqual(result[metric], "UNKNOWN")

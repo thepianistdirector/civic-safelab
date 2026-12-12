@@ -19,10 +19,16 @@ from civic_review.appeals import current, decide, new, preview, suggest
 
 docket = new()
 advice = suggest(docket)
-print(preview(docket, advice))
-reviewed = decide(docket, advice, confirm=True)
+view = preview(docket, advice)
+print(view)
+# Stop here until you have checked the action, base, changes and undo destination.
+reviewed = decide(docket, advice, confirm=view["confirmation"])
 print(current(reviewed))
-recovered = decide(reviewed, suggest(reviewed, "RESTORE"), confirm=True)
+undo = suggest(reviewed, "RESTORE")
+recovery = preview(reviewed, undo)
+print(recovery)
+# Confirm only after checking this separate preview.
+recovered = decide(reviewed, undo, confirm=recovery["confirmation"])
 assert current(recovered) == current(docket)
 assert len(recovered["history"]) == 2
 ```
@@ -32,5 +38,9 @@ A reviewer can independently propose PRIVACY or update the document format with
 TEXT_ONLY. Recreate any stale proposal against the current revision and review again.
 RESTORE undoes the last active edit. It appends a record so earlier proposals remain
 stale even if the display looks identical. The exercise allows 64 recorded actions.
+The final slot is reserved for a single RESTORE. Check remaining capacity and the
+next undo destination before confirming. At the cap the docket is read-only.
+Start a separate docket to continue. The advisor returns None when no further
+edit is recommended or the recovery reserve has been reached.
 Keep prior versions when starting a new review. This local history is not a signature,
 authorization service or proof of who supplied a change.

@@ -47,6 +47,8 @@ def privacy_review(case="station"):
 def _delay(after, before):
     if isinstance(after, str):
         return after
+    if before == "UNREACHED":
+        return "NEWLY_REACHED"
     return UNKNOWN if isinstance(before, str) else after - before
 
 
