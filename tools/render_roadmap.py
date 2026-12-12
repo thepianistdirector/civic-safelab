@@ -103,6 +103,8 @@ def render(plan, roadmap):
                       ". Exclude " + ", ".join(f"`{s}`" for s in q["excluded"]) + ".",
                       f"**Start** · {q['first']} **Check** · {q['check']}"]
             parent = q["id"][:6]
+            if parent not in parents:
+                raise ValueError(f"missing parent contract for {q['id']}")
             paths = parents[parent]
             if not all(any(path == root or (root.endswith("/") and path.startswith(root))
                            for root in paths) for path in q["scope"]):
@@ -124,8 +126,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    calendar, guide = render(*(json.loads((ROOT / "tanduna" / name).read_text(encoding="utf-8"))
-                               for name in ("quarter-plan.json", "roadmap.json")))
+    try:
+        calendar, guide = render(*(json.loads((ROOT / "tanduna" / name).read_text(encoding="utf-8"))
+                                   for name in ("quarter-plan.json", "roadmap.json")))
+    except ValueError as exc:
+        parser.error(str(exc))
     path = ROOT / "ROADMAP.md"
     source = path.read_text(encoding="utf-8")
     if (source.count(START) != 1 or source.count(END) != 1

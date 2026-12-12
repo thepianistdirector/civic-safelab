@@ -5,7 +5,7 @@ The medical service meets its duty. The fire service acknowledges 40 obligations
 leaves 10 unserved. Its average wait looks better because only answered cases appear
 in the mean. Can you overturn the recommendation?
 
-[Get the offline exercise](https://github.com/thepianistdirector/civic-safelab/blob/e98c4d88b4f1386f6a7396b1b605bc6f3492d937/docs/second-response.html) · [Service charter](docs/service-charter.md) · [Review the roadmap](ROADMAP.md) · [Tanduna](https://tanduna.com/projects/civic-safelab)
+[Get the offline exercise](https://github.com/thepianistdirector/civic-safelab/blob/7b9b4417686a01051159e5e6f32580a52b8ed054/docs/second-response.html) · [Service charter](docs/service-charter.md) · [Review the roadmap](ROADMAP.md) · [Tanduna](https://tanduna.com/projects/civic-safelab)
 
 ## Try the proposed service review
 
@@ -15,7 +15,7 @@ privacy objection and undo the decision. Select **Missing evidence** to see why 
 advisor defers. The examples are fictional. The advisor uses local rules.
 
 The runnable service code is in [draft #29](https://github.com/thepianistdirector/civic-safelab/pull/29)
-and its prerequisite drafts. On [that revision](https://github.com/thepianistdirector/civic-safelab/tree/e98c4d88b4f1386f6a7396b1b605bc6f3492d937)
+and its prerequisite drafts. On [that revision](https://github.com/thepianistdirector/civic-safelab/tree/7b9b4417686a01051159e5e6f32580a52b8ed054)
 with Python 3.12, try the same challenge offline.
 
 ```bash
@@ -27,8 +27,17 @@ python3 -m civic_review appeal.propose --case incomplete
 Expect two unmet obligations, an indeterminate answer after stricter grouping and a
 DEFER proposal. **First contribution** · Give the [six proposed rehearsals](tanduna/QUESTS.md)
 a second reading. Try to construct a fictional case in which the other service
-also fails. Both gaps still support the appeal. Separately, change one copy of the
-fixed control histogram and verify that the advisor stops offering edits. Keep private records and real cases out of the exercise.
+also fails. Both gaps still support the appeal.
+
+From the linked service draft, run the following test. It changes one plan's
+station medical histogram for the group able to call. That group should be
+unchanged. Check that the discrepancy stops advice with `CONTROL_FAILED`.
+
+```bash
+python3 -m unittest discover -s tests -p test_replay.py -k test_actual_control -v
+```
+
+Keep private records and real cases out of the exercise.
 
 By 2036, the goal is equal access to prompt, qualified help nationwide for people who
 cannot call, with enforceable privacy rights. This lab rehearses agreements using

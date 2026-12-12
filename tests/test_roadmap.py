@@ -86,3 +86,37 @@ class RoadmapTests(unittest.TestCase):
         roadmap = (ROOT / "ROADMAP.md").read_text()
         self.assertIn("cannot validate the 30% target", roadmap)
         self.assertNotIn("police assistance obligations", roadmap)
+
+    def test_control_rehearsal_points_to_the_same_draft_as_the_download(self):
+        import re
+        readme = (ROOT / "README.md").read_text()
+        charter = (ROOT / "docs/service-charter.md").read_text()
+        links = r"/(?:blob|tree)/([0-9a-f]{40})(?:/docs/second-response.html)?\)"
+        pins = re.findall(links, charter)
+        self.assertEqual(len(pins), 2)
+        self.assertEqual(pins[0], pins[1])
+        self.assertEqual(re.findall(links, readme), pins)
+        self.assertIn("test_replay.py -k test_actual_control", readme)
+
+    def test_author_family_is_excluded_from_required_reviewers(self):
+        guide = (ROOT / "CONTRIBUTING.md").read_text()
+        policy = json.loads((ROOT / ".github/review-models.json").read_text())
+        families = set(policy["models"].values())
+        for author in families:
+            reviewers = ", ".join(sorted(families - {author}))
+            self.assertIn(f"| {author} | {reviewers} |", guide)
+        self.assertIn("exact head SHA", guide)
+
+    def test_missing_parent_is_reported_before_rendering(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        plan = json.loads((ROOT / "tanduna/quarter-plan.json").read_text())
+        roadmap = json.loads((ROOT / "tanduna/roadmap.json").read_text())
+        with TemporaryDirectory() as tmp, patch.object(render_roadmap, "ROOT", Path(tmp)):
+            for name in ("plan/tasks.json", "tanduna/quests.json"):
+                target = Path(tmp) / name
+                target.parent.mkdir()
+                target.write_text((ROOT / name).read_text())
+            (Path(tmp) / "plan/tasks.json").write_text('{"tasks":[]}')
+            with self.assertRaisesRegex(ValueError, "missing parent contract for CS-002"):
+                render_roadmap.render(plan, roadmap)
