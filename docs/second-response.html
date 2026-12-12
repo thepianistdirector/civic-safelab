@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Second response · Civic SafeLab</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#192e35;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+main,footer,header{width:min(1140px,92%);margin:auto}
+header,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:20px 0;border-bottom:1px solid #b8c4bf}
+header strong{font-size:1.3rem;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+header strong:before{content:"";width:23px;height:23px;border:6px double #176760;transform:rotate(45deg)}
+button,select{font:inherit;padding:10px 15px;cursor:pointer;border-radius:5px;border:1px solid #a5b3ae;background:white;color:inherit}
+button{font-weight:650}
+button:hover,select:hover{border-color:#12665b}
+:focus-visible{outline:3px solid #cf6016;outline-offset:3px}
+button:disabled,select:disabled{cursor:default}
+nav button{font-size:.9rem;padding:9px 13px}
+[aria-pressed=true],.preview,.accept{background:#115d55;color:white;border-color:#115d55}
+article{padding:22px 0}
+.kicker,caption,small,footer,label,[role=status]{font-size:.82rem}
+.kicker{font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#17665c}
+h1,blockquote{font:normal clamp(2rem,4.4vw,3.75rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.25em 0}
+h2{font-size:1.15rem;margin:0}
+h2 span,caption,small,footer{font-weight:400;color:#465b62}
+p{margin:10px 0 16px}.lead{font-size:1.1rem;margin-bottom:26px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(315px,1fr);gap:4%;align-items:start}
+section{min-width:0}.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:14px}
+i{background:#186d62;height:21px;border-radius:2px}
+.unserved{background:repeating-linear-gradient(-45deg,#a44423 0 4px,#fae1c7 4px 6px)}
+.unknown{background:transparent;border:2px dotted #55646a}
+.legend{font-size:.88rem;flex-wrap:wrap;margin:10px 0 24px}.legend b:first-child{color:#17665c}.legend b:nth-child(2){color:#9b3716}
+.evidence{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:.9rem}
+td,th{padding:11px 9px;border-bottom:1px solid #c4cdc7}
+td{white-space:nowrap}thead{font-size:.8rem}tbody tr:nth-child(2){background:#fce8d1}
+caption{text-align:left;border-bottom:1px solid #a4b4ad;padding:6px 0}
+details{border-top:1px solid #c5cfc8;padding:13px 0}
+summary{cursor:pointer;font-weight:650;color:#155b55}
+code{display:block;margin-top:12px;overflow-wrap:anywhere}
+aside{background:#fff;border:1px solid #c9d2cc;border-radius:10px;overflow:hidden}
+.argument{background:#173b43;color:white;padding:22px 26px}
+.argument .kicker{color:#a9e6d1}blockquote{font-size:1.66rem;line-height:1.2}
+.review{padding:21px 26px}.review details{font-size:.94rem}.review details p{margin-bottom:2px}
+label{display:block;font-weight:650;margin:5px 0}
+.review button,select{width:100%;margin-bottom:10px}
+a{color:#115d55;font-weight:650}
+[role=status]{font-weight:700;margin:6px 0 10px}
+.change{overflow-wrap:anywhere;font-size:.86rem}
+small{display:block}footer{border-top:1px solid #a4b4ad;padding:18px 0 26px}
+@media(max-width:800px){.layout{display:block}aside{margin-top:20px}header{flex-direction:column;align-items:start}nav{flex-wrap:wrap}nav button{padding:8px;font-size:.82rem}.review,.argument{padding:18px}.strip{gap:2px}.legend{font-size:.8rem}td,th{padding:8px 5px}}
+@media(max-width:490px){
+table,tbody,caption{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{display:grid;grid-template-columns:2rem 1fr 1fr;border-bottom:1px solid #c4cdc7}
+th,td{border:0;white-space:normal;font-size:.9rem;padding:5px}
+th{grid-row:span 2;align-self:center}
+td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}}
+</style></head>
+<body><header><strong>Civic SafeLab</strong><nav aria-label="Exercise"><button aria-controls="station" aria-pressed="true">Station</button><button aria-controls="market" aria-pressed="false">Market</button><button aria-controls="incomplete" aria-pressed="false">Missing evidence</button></nav></header>
+<main><noscript>Enable local JavaScript to change exercises and rehearse a decision.</noscript>
+
+    <article id="station" >
+    <p class="kicker">STATION &nbsp; / &nbsp; FIRE SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
+    <h1>Who owes the second response?</h1>
+    <p class="lead">The medical service met its obligations. The fire service
+    acknowledged all 40 needs. Did qualified help follow?</p>
+    <div class="layout"><section>
+    <h2>Plan B <span>· service obligations</span></h2>
+    <div class="strip" aria-hidden="true"><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i></div>
+    <div class="legend"><b>30 received help</b>
+    <b>10 unserved</b><b>0 unknown</b></div>
+    <div class="evidence" tabindex="0" role="region" aria-label="Comparison of three plans">
+    <table><caption>Equal budgets · 100 fictional units per plan</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Mean of served</th>
+    <th scope="col">P90 of all needs</th><th scope="col">Unserved</th>
+    <th scope="col">Objections</th></tr></thead><tbody><tr><th scope="row">A</th><td data-label="Mean of served">20.75 min</td>
+        <td data-label="P90 of all needs">29 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">B</th><td data-label="Mean of served">18 min</td>
+        <td data-label="P90 of all needs">UNREACHED</td>
+        <td data-label="Unserved">10 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">C</th><td data-label="Mean of served">12.25 min</td>
+        <td data-label="P90 of all needs">16 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">4</td></tr></tbody></table></div>
+    <p>10 obligations lack an accountable service.
+    Every qualified response has a recorded wait.
+    Plan B includes 2 false referrals and 1 recorded harms.</p>
+    <details><summary>Why can the average mislead?</summary>
+    <p>Count every need. An acknowledgement earns nothing. The mean covers only served
+    obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
+    falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
+    <p>Change in unanswered obligations from A to B · +10.
+    The matched medical control returned NO_MATCH.</p></details>
+    <details><summary>What does a stricter privacy rule hide?</summary>
+    <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
+                      20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
+                      15–24 minutes · INSUFFICIENT EVIDENCE</p>
+    <p>These are rounding bounds. Sampling uncertainty is unestimated. Sharing both
+    bounds discloses the finer result. Objections are a separate measure.</p></details>
+    <details><summary>Reproduce this exercise</summary>
+    <code>python3 -m civic_review challenge.replay --case station</code>
+    <p>Evidence SHA-256</p><code>a7ae78ec6478a14defd5300ab5aa18d170d396d04826816915d11d3cdf5fc134</code></details>
+    </section>
+    <aside><div class="argument"><div class="kicker">Argument under review</div>
+    <blockquote>“Choose B. Its answered mean is shorter.”</blockquote></div>
+    <div class="review">
+    <h2>Resident appeal</h2><p>Count the second service even when the first one fulfilled its duty.</p>
+    <details open><summary>Local advisor · Uphold the appeal</summary>
+    <p>The unanswered second obligation invalidates an answered-only comparison. This is a rule-based suggestion. You decide.</p></details>
+    <label for="choice-station">Your proposed response</label>
+    <select id="choice-station"><option value="UPHOLD" selected>Uphold the appeal</option><option value="DEFER" >Request more evidence</option><option value="PRIVACY" >Open a privacy review</option></select>
+    <button class="preview" type="button">Preview change →</button>
+    <div class="diff" hidden>
+        <div class="option" data-action="UPHOLD" >
+          <p class="change">OPEN → UPHOLD_APPEAL</p>
+          <p>Remedy · require accountability</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="station-proposal.json" href="data:application/json,%7B%22base%22%3A%20%229e485e504af559b5b1ad66effd601eb85ba5e2a9833ba393ee979aec4a5a17f6%22%2C%20%22change%22%3A%20%22UPHOLD%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="DEFER" hidden>
+          <p class="change">OPEN → DEFER_FOR_EVIDENCE</p>
+          <p>Remedy · request missing outcomes</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="station-proposal.json" href="data:application/json,%7B%22base%22%3A%20%229e485e504af559b5b1ad66effd601eb85ba5e2a9833ba393ee979aec4a5a17f6%22%2C%20%22change%22%3A%20%22DEFER%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="PRIVACY" hidden>
+          <p class="change">OPEN → PRIVACY_REVIEW</p>
+          <p>Remedy · review disclosure</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="station-proposal.json" href="data:application/json,%7B%22base%22%3A%20%229e485e504af559b5b1ad66effd601eb85ba5e2a9833ba393ee979aec4a5a17f6%22%2C%20%22change%22%3A%20%22PRIVACY%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div></div>
+    <div role="status" aria-live="polite">OPEN · No decision recorded</div>
+    <button type="button" class="undo" hidden>Undo rehearsal</button>
+    <small>Changes last only in this tab. A downloaded proposal needs separate local review.</small>
+    </div></aside></div></article>
+    <article id="incomplete" hidden>
+    <p class="kicker">STATION &nbsp; / &nbsp; FIRE SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
+    <h1>Who owes the second response?</h1>
+    <p class="lead">The medical service met its obligations. The fire service
+    acknowledged all 40 needs. Did qualified help follow?</p>
+    <div class="layout"><section>
+    <h2>Plan B <span>· service obligations</span></h2>
+    <div class="strip" aria-hidden="true"><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unserved"></i><i class="unknown"></i><i class="unknown"></i><i class="unknown"></i><i class="unknown"></i><i class="unknown"></i></div>
+    <div class="legend"><b>25 received help</b>
+    <b>10 unserved</b><b>5 unknown</b></div>
+    <div class="evidence" tabindex="0" role="region" aria-label="Comparison of three plans">
+    <table><caption>Equal budgets · 100 fictional units per plan</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Mean of served</th>
+    <th scope="col">P90 of all needs</th><th scope="col">Unserved</th>
+    <th scope="col">Objections</th></tr></thead><tbody><tr><th scope="row">A</th><td data-label="Mean of served">20.75 min</td>
+        <td data-label="P90 of all needs">29 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">B</th><td data-label="Mean of served">UNKNOWN</td>
+        <td data-label="P90 of all needs">UNREACHED</td>
+        <td data-label="Unserved">10 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">C</th><td data-label="Mean of served">12.25 min</td>
+        <td data-label="P90 of all needs">16 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">4</td></tr></tbody></table></div>
+    <p>10 obligations lack an accountable service.
+    5 qualified responses have no recorded wait.
+    Plan B includes 2 false referrals and 1 recorded harms.</p>
+    <details><summary>Why can the average mislead?</summary>
+    <p>Count every need. An acknowledgement earns nothing. The mean covers only served
+    obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
+    falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
+    <p>Change in unanswered obligations from A to B · +10.
+    The matched medical control returned NO_MATCH.</p></details>
+    <details><summary>What does a stricter privacy rule hide?</summary>
+    <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
+                      20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
+                      15–24 minutes · INSUFFICIENT EVIDENCE</p>
+    <p>These are rounding bounds. Sampling uncertainty is unestimated. Sharing both
+    bounds discloses the finer result. Objections are a separate measure.</p></details>
+    <details><summary>Reproduce this exercise</summary>
+    <code>python3 -m civic_review challenge.replay --case incomplete</code>
+    <p>Evidence SHA-256</p><code>05f5ff12a2e43dcb5fa3d4a78e984da16f9a14c5339fe8bf8ef567ed76708250</code></details>
+    </section>
+    <aside><div class="argument"><div class="kicker">Argument under review</div>
+    <blockquote>“The answered mean is unknown. Defer the comparison.”</blockquote></div>
+    <div class="review">
+    <h2>Resident appeal</h2><p>Count the second service even when the first one fulfilled its duty.</p>
+    <details open><summary>Local advisor · Request more evidence</summary>
+    <p>Some outcomes are unknown. Request evidence before a decision. This is a rule-based suggestion. You decide.</p></details>
+    <label for="choice-incomplete">Your proposed response</label>
+    <select id="choice-incomplete"><option value="UPHOLD" >Uphold the appeal</option><option value="DEFER" selected>Request more evidence</option><option value="PRIVACY" >Open a privacy review</option></select>
+    <button class="preview" type="button">Preview change →</button>
+    <div class="diff" hidden>
+        <div class="option" data-action="UPHOLD" hidden>
+          <p class="change">OPEN → UPHOLD_APPEAL</p>
+          <p>Remedy · require accountability</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="incomplete-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22cf4226986c682c3732d0a6ff108acf5e4af279fd1bc7a8128a2419a8d31cd6d0%22%2C%20%22change%22%3A%20%22UPHOLD%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="DEFER" >
+          <p class="change">OPEN → DEFER_FOR_EVIDENCE</p>
+          <p>Remedy · request missing outcomes</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="incomplete-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22cf4226986c682c3732d0a6ff108acf5e4af279fd1bc7a8128a2419a8d31cd6d0%22%2C%20%22change%22%3A%20%22DEFER%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="PRIVACY" hidden>
+          <p class="change">OPEN → PRIVACY_REVIEW</p>
+          <p>Remedy · review disclosure</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="incomplete-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22cf4226986c682c3732d0a6ff108acf5e4af279fd1bc7a8128a2419a8d31cd6d0%22%2C%20%22change%22%3A%20%22PRIVACY%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div></div>
+    <div role="status" aria-live="polite">OPEN · No decision recorded</div>
+    <button type="button" class="undo" hidden>Undo rehearsal</button>
+    <small>Changes last only in this tab. A downloaded proposal needs separate local review.</small>
+    </div></aside></div></article>
+    <article id="market" hidden>
+    <p class="kicker">MARKET &nbsp; / &nbsp; MEDICAL SERVICE &nbsp; / &nbsp; UNABLE TO CALL</p>
+    <h1>Who owes the second response?</h1>
+    <p class="lead">The fire service met its obligations. The medical service
+    acknowledged all 40 needs. Did qualified help follow?</p>
+    <div class="layout"><section>
+    <h2>Plan B <span>· service obligations</span></h2>
+    <div class="strip" aria-hidden="true"><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="qualified"></i><i class="unserved"></i><i class="unserved"></i></div>
+    <div class="legend"><b>38 received help</b>
+    <b>2 unserved</b><b>0 unknown</b></div>
+    <div class="evidence" tabindex="0" role="region" aria-label="Comparison of three plans">
+    <table><caption>Equal budgets · 100 fictional units per plan</caption>
+    <thead><tr><th scope="col">Plan</th><th scope="col">Mean of served</th>
+    <th scope="col">P90 of all needs</th><th scope="col">Unserved</th>
+    <th scope="col">Objections</th></tr></thead><tbody><tr><th scope="row">A</th><td data-label="Mean of served">20.75 min</td>
+        <td data-label="P90 of all needs">29 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">B</th><td data-label="Mean of served">18 min</td>
+        <td data-label="P90 of all needs">24 min</td>
+        <td data-label="Unserved">2 / 40</td>
+        <td data-label="Privacy objections">0</td></tr><tr><th scope="row">C</th><td data-label="Mean of served">12.25 min</td>
+        <td data-label="P90 of all needs">16 min</td>
+        <td data-label="Unserved">0 / 40</td>
+        <td data-label="Privacy objections">4</td></tr></tbody></table></div>
+    <p>2 obligations lack an accountable service.
+    Every qualified response has a recorded wait.
+    Plan B includes 1 false referrals and 0 recorded harms.</p>
+    <details><summary>Why can the average mislead?</summary>
+    <p>Count every need. An acknowledgement earns nothing. The mean covers only served
+    obligations. P90 asks when nine in ten needs received help. UNREACHED means coverage
+    falls short even under optimistic assumptions. UNKNOWN means the evidence is incomplete.</p>
+    <p>Change in unanswered obligations from A to B · +2.
+    The matched fire control returned NO_MATCH.</p></details>
+    <details><summary>What does a stricter privacy rule hide?</summary>
+    <p>Plan A · Is the mean qualified wait at least 20 minutes?</p><p><b>2-minute groups</b> ·
+                      20.5–21.5 minutes · SUPPORTED</p><p><b>10-minute groups</b> ·
+                      15–24 minutes · INSUFFICIENT EVIDENCE</p>
+    <p>These are rounding bounds. Sampling uncertainty is unestimated. Sharing both
+    bounds discloses the finer result. Objections are a separate measure.</p></details>
+    <details><summary>Reproduce this exercise</summary>
+    <code>python3 -m civic_review challenge.replay --case market</code>
+    <p>Evidence SHA-256</p><code>b22c7b5a29bd3d8d4ca0b333fcca4bbd2e01816e3dd39009bb6fe8c8b2950a49</code></details>
+    </section>
+    <aside><div class="argument"><div class="kicker">Argument under review</div>
+    <blockquote>“Choose B. Its answered mean is shorter.”</blockquote></div>
+    <div class="review">
+    <h2>Resident appeal</h2><p>Count the second service even when the first one fulfilled its duty.</p>
+    <details open><summary>Local advisor · Uphold the appeal</summary>
+    <p>The unanswered second obligation invalidates an answered-only comparison. This is a rule-based suggestion. You decide.</p></details>
+    <label for="choice-market">Your proposed response</label>
+    <select id="choice-market"><option value="UPHOLD" selected>Uphold the appeal</option><option value="DEFER" >Request more evidence</option><option value="PRIVACY" >Open a privacy review</option></select>
+    <button class="preview" type="button">Preview change →</button>
+    <div class="diff" hidden>
+        <div class="option" data-action="UPHOLD" >
+          <p class="change">OPEN → UPHOLD_APPEAL</p>
+          <p>Remedy · require accountability</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="market-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22e3d3de84fb932d3d2911f9b1920d75b5294594952ec0c4697424eed8797eef05%22%2C%20%22change%22%3A%20%22UPHOLD%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="DEFER" hidden>
+          <p class="change">OPEN → DEFER_FOR_EVIDENCE</p>
+          <p>Remedy · request missing outcomes</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="market-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22e3d3de84fb932d3d2911f9b1920d75b5294594952ec0c4697424eed8797eef05%22%2C%20%22change%22%3A%20%22DEFER%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div>
+        <div class="option" data-action="PRIVACY" hidden>
+          <p class="change">OPEN → PRIVACY_REVIEW</p>
+          <p>Remedy · review disclosure</p>
+          <button class="accept" type="button">Confirm in rehearsal</button>
+          <a download="market-proposal.json" href="data:application/json,%7B%22base%22%3A%20%22e3d3de84fb932d3d2911f9b1920d75b5294594952ec0c4697424eed8797eef05%22%2C%20%22change%22%3A%20%22PRIVACY%22%2C%20%22version%22%3A%201%7D">Save proposal</a>
+        </div></div>
+    <div role="status" aria-live="polite">OPEN · No decision recorded</div>
+    <button type="button" class="undo" hidden>Undo rehearsal</button>
+    <small>Changes last only in this tab. A downloaded proposal needs separate local review.</small>
+    </div></aside></div></article></main>
+<footer>MODEL ASSUMPTION · Fictional aggregates only · No field use · No live data or network access</footer>
+<script>
+for (const tab of document.querySelectorAll("nav button")) {
+  tab.onclick = () => {
+    for (const other of document.querySelectorAll("nav button")) {
+      other.setAttribute("aria-pressed", String(other === tab));
+      document.getElementById(other.getAttribute("aria-controls")).hidden = other !== tab;
+    }
+  };
+}
+for (const article of document.querySelectorAll("article")) {
+  const find = selector => article.querySelector(selector);
+  const choice = find("select"), preview = find(".preview"), diff = find(".diff");
+  const status = find("[role=status]"), undo = find(".undo");
+  const active = () => find('[data-action="' + choice.value + '"]');
+  const reset = () => {
+    choice.disabled = false;
+    diff.hidden = undo.hidden = true;
+    preview.hidden = false;
+    status.textContent = "OPEN · No decision recorded";
+  };
+  choice.onchange = reset;
+  preview.onclick = () => {
+    for (const item of article.querySelectorAll(".option")) item.hidden = item !== active();
+    diff.hidden = false;
+    preview.hidden = true;
+    status.textContent = "Preview only · Check the remedy before confirming";
+    active().querySelector("button").focus();
+  };
+  for (const accept of article.querySelectorAll(".accept")) {
+    accept.onclick = () => {
+      if (diff.hidden || !active().contains(accept)) return;
+      choice.disabled = true;
+      diff.hidden = true;
+      undo.hidden = false;
+      status.textContent = "Rehearsal · " + active().querySelector(".change").textContent;
+      undo.focus();
+    };
+  }
+  undo.onclick = () => { reset(); choice.focus(); };
+}
+</script></body></html>

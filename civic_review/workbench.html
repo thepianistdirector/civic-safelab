@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Second response · Civic SafeLab</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#192e35;background:#f6f5ef;font:16px/1.5 system-ui,sans-serif}
+main,footer,header{width:min(1140px,92%);margin:auto}
+header,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:20px 0;border-bottom:1px solid #b8c4bf}
+header strong{font-size:1.3rem;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+header strong:before{content:"";width:23px;height:23px;border:6px double #176760;transform:rotate(45deg)}
+button,select{font:inherit;padding:10px 15px;cursor:pointer;border-radius:5px;border:1px solid #a5b3ae;background:white;color:inherit}
+button{font-weight:650}
+button:hover,select:hover{border-color:#12665b}
+:focus-visible{outline:3px solid #cf6016;outline-offset:3px}
+button:disabled,select:disabled{cursor:default}
+nav button{font-size:.9rem;padding:9px 13px}
+[aria-pressed=true],.preview,.accept{background:#115d55;color:white;border-color:#115d55}
+article{padding:22px 0}
+.kicker,caption,small,footer,label,[role=status]{font-size:.82rem}
+.kicker{font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:#17665c}
+h1,blockquote{font:normal clamp(2rem,4.4vw,3.75rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.25em 0}
+h2{font-size:1.15rem;margin:0}
+h2 span,caption,small,footer{font-weight:400;color:#465b62}
+p{margin:10px 0 16px}.lead{font-size:1.1rem;margin-bottom:26px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(315px,1fr);gap:4%;align-items:start}
+section{min-width:0}.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:14px}
+i{background:#186d62;height:21px;border-radius:2px}
+.unserved{background:repeating-linear-gradient(-45deg,#a44423 0 4px,#fae1c7 4px 6px)}
+.unknown{background:transparent;border:2px dotted #55646a}
+.legend{font-size:.88rem;flex-wrap:wrap;margin:10px 0 24px}.legend b:first-child{color:#17665c}.legend b:nth-child(2){color:#9b3716}
+.evidence{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:.9rem}
+td,th{padding:11px 9px;border-bottom:1px solid #c4cdc7}
+td{white-space:nowrap}thead{font-size:.8rem}tbody tr:nth-child(2){background:#fce8d1}
+caption{text-align:left;border-bottom:1px solid #a4b4ad;padding:6px 0}
+details{border-top:1px solid #c5cfc8;padding:13px 0}
+summary{cursor:pointer;font-weight:650;color:#155b55}
+code{display:block;margin-top:12px;overflow-wrap:anywhere}
+aside{background:#fff;border:1px solid #c9d2cc;border-radius:10px;overflow:hidden}
+.argument{background:#173b43;color:white;padding:22px 26px}
+.argument .kicker{color:#a9e6d1}blockquote{font-size:1.66rem;line-height:1.2}
+.review{padding:21px 26px}.review details{font-size:.94rem}.review details p{margin-bottom:2px}
+label{display:block;font-weight:650;margin:5px 0}
+.review button,select{width:100%;margin-bottom:10px}
+a{color:#115d55;font-weight:650}
+[role=status]{font-weight:700;margin:6px 0 10px}
+.change{overflow-wrap:anywhere;font-size:.86rem}
+small{display:block}footer{border-top:1px solid #a4b4ad;padding:18px 0 26px}
+@media(max-width:800px){.layout{display:block}aside{margin-top:20px}header{flex-direction:column;align-items:start}nav{flex-wrap:wrap}nav button{padding:8px;font-size:.82rem}.review,.argument{padding:18px}.strip{gap:2px}.legend{font-size:.8rem}td,th{padding:8px 5px}}
+@media(max-width:490px){
+table,tbody,caption{display:block}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{display:grid;grid-template-columns:2rem 1fr 1fr;border-bottom:1px solid #c4cdc7}
+th,td{border:0;white-space:normal;font-size:.9rem;padding:5px}
+th{grid-row:span 2;align-self:center}
+td:before{content:attr(data-label);display:block;color:#465b62;font-size:.78rem}}
+</style></head>
+<body><header><strong>Civic SafeLab</strong><nav aria-label="Exercise"><!-- cases --></nav></header>
+<main><noscript>Enable local JavaScript to change exercises and rehearse a decision.</noscript>
+<!-- exercises --></main>
+<footer>MODEL ASSUMPTION · Fictional aggregates only · No field use · No live data or network access</footer>
+<script>
+for (const tab of document.querySelectorAll("nav button")) {
+  tab.onclick = () => {
+    for (const other of document.querySelectorAll("nav button")) {
+      other.setAttribute("aria-pressed", String(other === tab));
+      document.getElementById(other.getAttribute("aria-controls")).hidden = other !== tab;
+    }
+  };
+}
+for (const article of document.querySelectorAll("article")) {
+  const find = selector => article.querySelector(selector);
+  const choice = find("select"), preview = find(".preview"), diff = find(".diff");
+  const status = find("[role=status]"), undo = find(".undo");
+  const active = () => find('[data-action="' + choice.value + '"]');
+  const reset = () => {
+    choice.disabled = false;
+    diff.hidden = undo.hidden = true;
+    preview.hidden = false;
+    status.textContent = "OPEN · No decision recorded";
+  };
+  choice.onchange = reset;
+  preview.onclick = () => {
+    for (const item of article.querySelectorAll(".option")) item.hidden = item !== active();
+    diff.hidden = false;
+    preview.hidden = true;
+    status.textContent = "Preview only · Check the remedy before confirming";
+    active().querySelector("button").focus();
+  };
+  for (const accept of article.querySelectorAll(".accept")) {
+    accept.onclick = () => {
+      if (diff.hidden || !active().contains(accept)) return;
+      choice.disabled = true;
+      diff.hidden = true;
+      undo.hidden = false;
+      status.textContent = "Rehearsal · " + active().querySelector(".change").textContent;
+      undo.focus();
+    };
+  }
+  undo.onclick = () => { reset(); choice.focus(); };
+}
+</script></body></html>
