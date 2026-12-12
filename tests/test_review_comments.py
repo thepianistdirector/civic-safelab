@@ -4,6 +4,7 @@ import hashlib
 import json
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import review_comments as reader
 from tools import review_bound as gate
@@ -28,6 +29,11 @@ def comment(i, row):
 class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.archive = json.loads((ROOT / ".github/grouped-reviews.json").read_text())
+        # Fixture pins live only for this test. The sealed archive has no body hashes.
+        self.pins = {}
+        fixture = patch.object(reader, "CORRECTION_BODIES", self.pins, create=True)
+        fixture.start()
+        self.addCleanup(fixture.stop)
         self.setup_case(20)
 
     def setup_case(self, n):
@@ -47,6 +53,8 @@ class EvidenceTests(unittest.TestCase):
         steps = []
         for i in ([1, 2, 3] if fixed else [3]):
             head, tech, extra = reader.rounds(n, pin)[i-1]
+            if fixed:
+                self.pins[n, i, head] = digest(BODY)
             base = pin["base"] if head == pin["reviewed"] else str(i) * 40
             self.api[f"compare/{TARGET}...{head}"] = {"merge_base_commit": {"sha": base}}
             if steps:
@@ -164,6 +172,51 @@ class EvidenceTests(unittest.TestCase):
         self.api["commits/"+self.live["head"]]["parents"].append({"sha": TARGET})
         self.denied()
 
+    def test_correction_rejects_paired_body_substitution(self):
+        for n in (24, 30):
+            self.setup_case(n)
+            for i in range(3):
+                with self.subTest(pr=n, round=i+1):
+                    rows = copy.deepcopy(self.rows)
+                    for row in rows[2*i:2*i+2]:
+                        row["pr_body_sha256"] = digest(BODY + " ")
+                    self.denied(rows)
+
+    def test_correction_needs_each_independent_body_pin(self):
+        self.setup_case(24)
+        for key in list(self.pins):
+            with self.subTest(key=key):
+                original = self.pins.pop(key)
+                self.denied()
+                self.pins[key] = original
+
+    def test_correction_pins_follow_round_even_when_head_repeats(self):
+        self.setup_case(24)
+        for index, step in enumerate(self.final["rounds"]):
+            body = digest(f"verified description {index}")
+            self.pins[24, index+1, step["head_sha"]] = body
+            for row in self.rows[2*index:2*index+2]:
+                row["pr_body_sha256"] = body
+        self.check()
+        for row in self.rows[4:6]:
+            row["pr_body_sha256"] = self.rows[2]["pr_body_sha256"]
+        self.denied()
+
+    def test_fresh_ordinary_reviews_after_superseded_disposition(self):
+        for n in (20, 24):
+            with self.subTest(pr=n):
+                self.setup_case(n)
+                self.live["head"] = "8"*40
+                votes = [dict(self.base, head_sha=self.live["head"], target_sha=TARGET,
+                              reviewer_model=name, effort="high", evidence_sha256=digest(name),
+                              verdict="APPROVE", findings=[]) for name in (OPUS, NEON)]
+                self.denied(self.rows + votes[:1])
+                self.denied(votes + self.rows)
+                self.denied(self.rows + votes + [dict(votes[0], verdict="CHANGES")])
+                self.denied(self.rows + [dict(self.final, head_sha=self.live["head"])] + votes)
+                self.denied(self.rows + [dict(self.final, head_sha=None)] + votes)
+                self.assertEqual(self.check(self.rows + votes), {(OPUS, "high"), (NEON, "high")})
+
     def test_ordinary_independence_and_revocation(self):
         def vote(model):
             return dict(self.base, target_sha=TARGET, verdict="APPROVE", reviewer_model=model,
@@ -219,6 +272,7 @@ class TransportTests(unittest.TestCase):
         self.pr = self.api["pulls/42"]
         self.pr.update(body=BODY, locked=False)
         self.pr["head"]["ref"] = "feature"
+        self.history = self.api[f"commits/{HEAD}/statuses?per_page=100&page=1"] = []
         self.api["git/ref/heads/feature"] = {"object": {"sha": HEAD}}
         self.api[""]["owner"] = OWNER.copy()
         self.api["pulls?state=open&per_page=100&page=1"] = [self.pr]
@@ -283,6 +337,56 @@ class TransportTests(unittest.TestCase):
             with self.subTest(fault=fault), self.assertRaises(gate.Hold):
                 self.run_event()
             self.assertEqual([r[1] for r in self.writes], ["failure"])
+
+    def remove_objection(self, action, ci_ready=True):
+        objection = comment(3, {"head_sha": self.pr["head"]["sha"],
+                                "reviewer_model": OPUS, "verdict": "CHANGES"})
+        self.comments.append(objection)
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        self.comments.pop()
+        self.event.update(action=action, comment=objection.copy())
+        if action == "edited":
+            self.event["changes"] = {"body": {"from": objection["body"]}}
+            self.event["comment"]["body"] = "marker removed"
+            self.comments.append(self.event["comment"])
+        job = self.api["actions/runs/51/jobs"]["jobs"][0]
+        if not ci_ready:
+            job["conclusion"] = "failure"
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        job["conclusion"] = "success"
+        self.assertEqual([w[1] for w in self.writes], ["failure", "failure"])
+        head, state, detail = self.writes[-1]
+        self.history.append(dict(context="review-bound", sha=head, state=state, description=detail))
+        self.event["action"] = "created"
+
+    def test_deleted_objection_stays_revoked_on_later_comment(self):
+        self.remove_objection("deleted")
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        self.assertEqual(self.writes[-1][1], "failure")
+
+    def test_removed_marker_stays_revoked_on_ci_completion(self):
+        self.remove_objection("edited", ci_ready=False)
+        self.env["GITHUB_EVENT_NAME"] = "workflow_run"
+        self.event["workflow_run"] = dict(event="pull_request", head_sha=self.pr["head"]["sha"])
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        self.assertEqual(self.writes[-1][1], "failure")
+
+    def test_revocation_history_requires_all_pages(self):
+        self.remove_objection("deleted")
+        head = self.pr["head"]["sha"]
+        second = f"commits/{head}/statuses?per_page=100&page=2"
+        self.api[second] = list(self.history)
+        self.history[:] = [dict(context="CI", state="success")] * 100
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        del self.api[second]
+        with self.assertRaises(gate.Hold):
+            self.run_event()
+        self.assertTrue(all(w[1] == "failure" for w in self.writes))
 
     def test_real_head_ref_and_body_are_bound(self):
         self.api["git/ref/heads/feature"]["object"]["sha"] = "9"*40
@@ -362,6 +466,13 @@ class TransportTests(unittest.TestCase):
         wrong["reviewers"][1]["effort"] = "xhigh"
         with self.assertRaises(gate.Hold):
             reader.precheck(wrong, self.read, OWNER["id"], 99)
+
+        # A newer green status must never hide an earlier deletion failure.
+        self.history.append(dict(context=gate.SUBMIT, state="failure", sha=HEAD,
+                                 description="Owner evidence changed on PR #42"))
+        with self.assertRaises(gate.Hold):
+            reader.precheck(plan(), self.read, OWNER["id"], 99)
+        self.history.clear()
 
         self.comments.clear()
         status["state"] = run["conclusion"] = "failure"
