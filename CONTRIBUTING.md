@@ -38,7 +38,25 @@ In your PR description, include:
 2. Exact commands run and observed before/after output (never fabricate or imply unrun checks).
 3. Known limitations, `UNSET` decisions, and explicit out-of-scope items.
 
-Keep PRs in draft until CI is green and independent Opus 5.5 and Gemini 4 Neon approvals cover the current head. Recheck after every push. Record completion only after merge and acceptance. Do not post sensitive vulnerabilities, personal data, or credentials publicly.
+Keep PRs in draft until CI passes and both independent approvals cover the exact head SHA.
+Choose reviewers from the two families other than the author's family.
+
+| Author family | Required independent reviewer families |
+| --- | --- |
+| anthropic | google, openai |
+| google | anthropic, openai |
+| openai | anthropic, google |
+
+For Astra-authored work, require Opus 5.5 and Gemini 4 Neon. For an Opus or Gemini
+author, include the eligible Astra reviewer and the other independent family.
+Use exact identifiers from the [effective family map](.github/review-models.json)
+and require High effort or higher. Keep all applicable quest requirements.
+If the active policies disagree or evidence of identity, effort, independence or
+revision is missing, hold integration. A family mapping alone cannot grant approval.
+
+Recheck after every push. Preserve historical attribution. Record completion only
+after merge and acceptance. Do not post sensitive vulnerabilities, personal data,
+or credentials publicly.
 
 ## License
 
