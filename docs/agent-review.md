@@ -35,8 +35,9 @@ and the checkout as the working directory. Use an already authorized client only
 Codex, Claude Code, Antigravity and T3 Code are prospective clients where supported.
 No named client compatibility or provider inference is claimed. The server supports
 initialize, notifications/initialized, ping, tools/list and tools/call. It advertises
-no file, resource, network or write tools. One line may contain at most 4096 bytes
-including the newline. No batch or custom dataset support.
+no file, resource, network or write tools. Each input line may contain at most 4096 bytes
+including the newline. Responses can be larger. Read through the newline, including
+the full structured comparison and its text representation. No batch or custom dataset support.
 
 ```bash
 python3 -m civic_review.protocol mcp <<'JSON'

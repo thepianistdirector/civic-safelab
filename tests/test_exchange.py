@@ -83,3 +83,37 @@ class ExchangeTests(unittest.TestCase):
         first.write_text("secret")
         self.run_cli("show", self.d, error=True)
         self.assertEqual(first.read_text(), "secret")
+
+    def test_repeat_options_are_refused_and_sidecars_are_ignored(self):
+        self.run_cli("start", self.root / "other", "--case", "incomplete",
+                     "--case", "station", error=True)
+        self.run_cli("export", self.d, self.root / "out", "--section", "privacy",
+                     "--section=appeal", error=True)
+        (self.d / "._000.json").write_text("sidecar")
+        self.assertEqual(self.run_cli("show", self.d)["revision"], 0)
+
+    def test_export_never_manufactures_a_change(self):
+        from civic_review.appeals import new
+        from civic_review.exchange import package
+        for case, action, section in (("station", "UPHOLD", "appeal"),
+                                      ("incomplete", "DEFER", "equity"),
+                                      ("station", "PRIVACY", "privacy")):
+            docket = dict(new(case), history=[action])
+            files = package(docket, section)
+            self.assertIsNone(json.loads(files["proposal.json"])["change"])
+            self.assertIn("current_disposition", json.loads(files["report.json"]))
+        full = dict(new(), history=["UPHOLD", "DEFER"] * 32)
+        files = package(full, "appeal")
+        self.assertIn("read-only", files["REVIEW.md"])
+        self.assertIsNone(json.loads(files["proposal.json"]))
+
+    def test_cli_preview_matches_python_and_is_bound_to_action(self):
+        from civic_review.appeals import new, preview, suggest
+        docket = new()
+        for action in ("UPHOLD", "DEFER"):
+            self.apply(json.dumps(self.run_cli("propose", self.d, action)))
+            docket["history"].append(action)
+        for action in ("RESTORE", "UPHOLD"):
+            offer = suggest(docket, action)
+            shown = self.run_cli("preview", self.d, stdin=json.dumps(offer))
+            self.assertEqual(shown, preview(docket, offer))
