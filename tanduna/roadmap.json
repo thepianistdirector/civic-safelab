@@ -1,26 +1,29 @@
 {
-  "vision": "Can a civic reviewer defend a decision after exact counts disappear? Civic SafeLab will let reviewers repeat a fictional comparison, see which questions survive a privacy rule and explain when the only defensible answer is insufficient evidence.",
+  "vision": "By 2036, people who cannot call for help should have the same chance of prompt, qualified aid nationwide as people who can describe an emergency. Residents should have enforceable privacy rights and a way to challenge an unanswered obligation. Civic SafeLab rehearses this guarantee with fictional aggregates. It cannot deliver services or confer legal rights.",
   "horizons": [
     {
       "label": "5 years",
-      "summary": "By 2031, independent groups can audit a shared simulation catalogue.",
+      "summary": "By 2031, 1,000 communities could challenge a programme and seek suspension through independent oversight.",
       "goals": [
-        "Target more than 50 fictional settings and cross-country replication of published bundles.",
+        "Seek a 50% reduction in the longest waits in underserved areas. Any field evidence requires separate authorization and independent assessment.",
+        "Target independent evaluation of more than 50 fictional benchmark settings and cross-country replication of published bundles.",
         "Test whether a civic reader can explain a refusal and a tradeoff in five minutes."
       ]
     },
     {
       "label": "3 years",
-      "summary": "By 2029, independent maintainers can challenge a result without the original author.",
+      "summary": "By 2029, 30 jurisdictions could compare cross-agency commitments across languages.",
       "goals": [
-        "Target 20 fictional settings and eight event families with matched benign cases.",
+        "Publish translated obligations, review outcomes and reusable fictional challenges without identifiable records.",
+        "Target 20 independently evaluated fictional benchmark settings and eight event families with matched benign cases.",
         "Track third-party reproductions and disagreements in an accessible register with separate error and privacy measures."
       ]
     },
     {
       "label": "12 months",
-      "summary": "By November 2027, a reviewer can reproduce a comparison, challenge it and share the limits.",
+      "summary": "In the first year, a resident should be able to challenge a misleading comparison and see a second community repeat the challenge.",
       "goals": [
+        "Test a target of 30% shorter 90th-percentile waits in rehearsal without increasing unmet need or privacy harms.",
         "Reproduce one difficult decision. Rebuild the same input digest and show a benign look-alike beside a scripted event.",
         "Find where the comparison breaks. Show worst-condition errors, support and intervals. Withhold under-supported estimates and preserve failed controls.",
         "Test whether less information suffices. Register the proposed gain, allowed inventory and falsifier before each run. Stop on any budget breach.",
@@ -32,9 +35,12 @@
     {
       "label": "Q1 · Dec 2026–Feb 2027",
       "status": "now",
-      "theme": "Reproduce one difficult decision",
-      "summary": "Target v0.1 by March 1. Compare a controlled synthetic reference, coarse buckets and event-only fusion on identical fictional plaza inputs.",
+      "theme": "Challenge an unanswered request",
+      "summary": "Rehearse a fictional station where two services owe assistance and one leaves a gap.",
       "goals": [
+        "Name each accountable service or mark the gap. Give a resident a reasoned appeal and show its outcome.",
+        "Overturn an agent’s misleading mean-only recommendation. Preserve the missing-evidence case and explain how a coarser rule changes one answer.",
+        "Target v0.1 by March 1. Compare a controlled synthetic reference, coarse buckets and event-only fusion on identical fictional plaza inputs.",
         "Rebuild the same input digest and show a benign look-alike beside a scripted event.",
         "Explain one refusal and one UNKNOWN. Reject planted truth fields before a policy sees them.",
         "Show misses, false alarms per exposure hour, delay, abstentions, retained fields, bytes and duration separately, with denominators and uncertainty. Stop if required limits are UNSET."
@@ -43,9 +49,12 @@
     {
       "label": "Q2 · Mar–May 2027",
       "status": "next",
-      "theme": "Find where the comparison breaks",
-      "summary": "Target v0.2. A reviewer can challenge apparent differences across a plaza, a corridor and a fictional hall after the independent evaluation gate.",
+      "theme": "Make a service comparison portable",
+      "summary": "Rehearse fire, medical and police assistance obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.",
       "goals": [
+        "Keep every service denominator visible by fictional district, language and ability to call. No operational advice or response design.",
+        "Run the same read operations in two independently supported clients. Match their receipts and reject a write attempt.",
+        "Target v0.2. A reviewer can challenge apparent differences across a plaza, a corridor and a fictional hall after the independent evaluation gate.",
         "Show worst-condition errors, support and intervals. Withhold under-supported estimates and preserve failed controls.",
         "Require independent privacy review and verified isolation before any protected evaluation. Keep discovery on development fixtures.",
         "Compare registered aggregate disclosure probes against controls without reconstructing people or paths."
@@ -54,9 +63,12 @@
     {
       "label": "Q3 · Jun–Aug 2027",
       "status": "later",
-      "theme": "Test whether less information suffices",
-      "summary": "Target v0.3. A reviewer can compare a bounded search with fixed baselines under identical declared budgets.",
+      "theme": "Put a regional investment on trial",
+      "summary": "Independent panels compare three plans under identical declared budgets.",
       "goals": [
+        "Compare waits from need to qualified help, unserved obligations, false referrals, objections and harms. Record minority decisions and failures.",
+        "Switch assistants midway. Disconnect, exchange a selective packet, reject a stale return, keep a manual change and demonstrate recovery.",
+        "Target v0.3. A reviewer can compare a bounded search with fixed baselines under identical declared budgets.",
         "Register the proposed gain, allowed inventory and falsifier before each run. Stop on any budget breach.",
         "Show all attempts, including failures, and retain ties on the privacy–utility frontier.",
         "Require fresh independent confirmation for any selected design. Report insufficient evidence when confirmation is unavailable."
@@ -65,9 +77,12 @@
     {
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
-      "theme": "Hand a decision to another reviewer",
-      "summary": "Target v1.0 research preview. A second team can inspect an offline, keyboard-readable aggregate replay and verify a minimal evidence bundle.",
+      "theme": "Give another community the evidence",
+      "summary": "Target a publicly reviewable service charter and a 30% reduction in 90th-percentile waits in rehearsal.",
       "goals": [
+        "Reject the target if unserved cases or privacy harms rise in any matched service or district. Withhold a verdict on missing evidence.",
+        "An independent contributor adds a fictional obligation and reproduces both the challenge and the counterexample. Check the CS-022 reproduction criteria in the service charter.",
+        "Target v1.0 research preview. A second team can inspect an offline, keyboard-readable aggregate replay and verify a minimal evidence bundle.",
         "Reconcile every miss, false alarm and UNKNOWN with a text table. Reject a changed byte and verify cache disposal.",
         "Require two independent reproductions on unseen fictional cases and an external privacy, harms and usefulness review.",
         "Publish only after unresolved material issues are cleared and maintainers approve the exact bundle. No field use."

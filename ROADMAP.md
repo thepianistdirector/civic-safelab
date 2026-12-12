@@ -1,6 +1,6 @@
 # Civic SafeLab roadmap
 
-**Targets for December 2026 through November 2027.** [Current evidence](STATUS.md) covers the foundation and CS-001. The only runnable product checks on the audited main revision are contract and planning tests. No comparison has run.
+**First year after adoption.** The existing December 2026–November 2027 dates are planning references. [Current evidence](STATUS.md) covers the foundation and CS-001. The only runnable product checks on the audited main revision are contract and planning tests. The [service charter](docs/service-charter.md) links to a separate development rehearsal. No formal comparison has run on main.
 
 [Review the 50 quest briefs](tanduna/QUESTS.md) · [Contribute](CONTRIBUTING.md) · [Public project](https://tanduna.com/projects/civic-safelab)
 
@@ -8,43 +8,71 @@ The contract wave and six delivery waves group demos. They cannot grant early en
 
 <!-- generated from tanduna/roadmap.json and tanduna/quarter-plan.json -->
 
-Can a civic reviewer defend a decision after exact counts disappear? Civic SafeLab will let reviewers repeat a fictional comparison, see which questions survive a privacy rule and explain when the only defensible answer is insufficient evidence.
+By 2036, people who cannot call for help should have the same chance of prompt, qualified aid nationwide as people who can describe an emergency. Residents should have enforceable privacy rights and a way to challenge an unanswered obligation. Civic SafeLab rehearses this guarantee with fictional aggregates. It cannot deliver services or confer legal rights.
 
 ## Quarterly targets
 
-### Q1 · Dec 2026–Feb 2027 · Reproduce one difficult decision
+### Q1 · Dec 2026–Feb 2027 · Challenge an unanswered request
 
-Target v0.1 by March 1. Compare a controlled synthetic reference, coarse buckets and event-only fusion on identical fictional plaza inputs.
+Rehearse a fictional station where two services owe assistance and one leaves a gap.
 
+- Name each accountable service or mark the gap. Give a resident a reasoned appeal and show its outcome.
+- Overturn an agent’s misleading mean-only recommendation. Preserve the missing-evidence case and explain how a coarser rule changes one answer.
+- Target v0.1 by March 1. Compare a controlled synthetic reference, coarse buckets and event-only fusion on identical fictional plaza inputs.
 - Rebuild the same input digest and show a benign look-alike beside a scripted event.
 - Explain one refusal and one UNKNOWN. Reject planted truth fields before a policy sees them.
 - Show misses, false alarms per exposure hour, delay, abstentions, retained fields, bytes and duration separately, with denominators and uncertainty. Stop if required limits are UNSET.
 
-### Q2 · Mar–May 2027 · Find where the comparison breaks
+### Q2 · Mar–May 2027 · Make a service comparison portable
 
-Target v0.2. A reviewer can challenge apparent differences across a plaza, a corridor and a fictional hall after the independent evaluation gate.
+Rehearse fire, medical and police assistance obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.
 
+- Keep every service denominator visible by fictional district, language and ability to call. No operational advice or response design.
+- Run the same read operations in two independently supported clients. Match their receipts and reject a write attempt.
+- Target v0.2. A reviewer can challenge apparent differences across a plaza, a corridor and a fictional hall after the independent evaluation gate.
 - Show worst-condition errors, support and intervals. Withhold under-supported estimates and preserve failed controls.
 - Require independent privacy review and verified isolation before any protected evaluation. Keep discovery on development fixtures.
 - Compare registered aggregate disclosure probes against controls without reconstructing people or paths.
 
-### Q3 · Jun–Aug 2027 · Test whether less information suffices
+### Q3 · Jun–Aug 2027 · Put a regional investment on trial
 
-Target v0.3. A reviewer can compare a bounded search with fixed baselines under identical declared budgets.
+Independent panels compare three plans under identical declared budgets.
 
+- Compare waits from need to qualified help, unserved obligations, false referrals, objections and harms. Record minority decisions and failures.
+- Switch assistants midway. Disconnect, exchange a selective packet, reject a stale return, keep a manual change and demonstrate recovery.
+- Target v0.3. A reviewer can compare a bounded search with fixed baselines under identical declared budgets.
 - Register the proposed gain, allowed inventory and falsifier before each run. Stop on any budget breach.
 - Show all attempts, including failures, and retain ties on the privacy–utility frontier.
 - Require fresh independent confirmation for any selected design. Report insufficient evidence when confirmation is unavailable.
 
-### Q4 · Sep–Nov 2027 · Hand a decision to another reviewer
+### Q4 · Sep–Nov 2027 · Give another community the evidence
 
-Target v1.0 research preview. A second team can inspect an offline, keyboard-readable aggregate replay and verify a minimal evidence bundle.
+Target a publicly reviewable service charter and a 30% reduction in 90th-percentile waits in rehearsal.
 
+- Reject the target if unserved cases or privacy harms rise in any matched service or district. Withhold a verdict on missing evidence.
+- An independent contributor adds a fictional obligation and reproduces both the challenge and the counterexample. Check the CS-022 reproduction criteria in the service charter.
+- Target v1.0 research preview. A second team can inspect an offline, keyboard-readable aggregate replay and verify a minimal evidence bundle.
 - Reconcile every miss, false alarm and UNKNOWN with a text table. Reject a changed byte and verify cache disposal.
 - Require two independent reproductions on unseen fictional cases and an external privacy, harms and usefulness review.
 - Publish only after unresolved material issues are cleared and maintainers approve the exact bundle. No field use.
 
-## Q1 demonstrations
+## Six proposed service rehearsals
+
+Each wave targets two weeks after adoption. Follow the [charter](docs/service-charter.md) and [proposed checks](tanduna/QUESTS.md).
+
+**1. Who owes the second response?** Name both obligations, expose UNASSIGNED, count the unserved obligations and refuse double credit. Ask an agent to explain the denominator.
+
+**2. Can a person who cannot call still count?** Keep both call conditions. Show 10–15 potentially unmet out of 40 and withhold the wait estimate. Check ABSTAIN for the misleading comparison and DEFER for the appeal proposal.
+
+**3. Catch the misleading recommendation** The agent must expose the ten missing obligations. A person previews a remedy, records a decision and restores the opening state.
+
+**4. Challenge a disclosure** Preserve SUPPORTED and INSUFFICIENT EVIDENCE. Return a privacy objection in an editable packet. Review the diff and reject a stale return.
+
+**5. Compare equal-cost plans without hiding a district** Separate all-need P90, unserved share, harm, false referrals and privacy objections. Ask a second client to reproduce the adverse row.
+
+**6. Can a second community overturn the recommendation?** Match both digests. Show why 24 minutes at P90 still leaves two unmet obligations. Refuse a failed control and record a reasoned disagreement.
+
+## Existing Q1 demonstration calendar
 
 **Prerequisite contracts** (2 quests). Reject a hidden answer, then replay one tiny scene.
 
@@ -62,9 +90,9 @@ Target v1.0 research preview. A second team can inspect an offline, keyboard-rea
 
 ## Longer horizon
 
-By 2031, independent groups can audit a shared simulation catalogue. Target more than 50 fictional settings and cross-country replication of published bundles. Test whether a civic reader can explain a refusal and a tradeoff in five minutes.
+By 2031, 1,000 communities could challenge a programme and seek suspension through independent oversight. Seek a 50% reduction in the longest waits in underserved areas. Any field evidence requires separate authorization and independent assessment. Target independent evaluation of more than 50 fictional benchmark settings and cross-country replication of published bundles. Test whether a civic reader can explain a refusal and a tradeoff in five minutes.
 
-By 2029, independent maintainers can challenge a result without the original author. Target 20 fictional settings and eight event families with matched benign cases. Track third-party reproductions and disagreements in an accessible register with separate error and privacy measures.
+By 2029, 30 jurisdictions could compare cross-agency commitments across languages. Publish translated obligations, review outcomes and reusable fictional challenges without identifiable records. Target 20 independently evaluated fictional benchmark settings and eight event families with matched benign cases. Track third-party reproductions and disagreements in an accessible register with separate error and privacy measures.
 
 <!-- end generated calendar -->
 

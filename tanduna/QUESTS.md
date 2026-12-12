@@ -14,6 +14,60 @@ python3 tools/validate_quests.py
 PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
+## Proposed two-week service rehearsals
+
+These proposals await review and publication. Related IDs point to existing methods only. Keep their published scope, holds and prerequisites intact. Use the pinned [service draft](../docs/service-charter.md) for commands. Review the work already present before proposing an extension. Each rehearsal builds on the preceding review.
+
+### Rehearsal 1 · Who owes the second response?
+
+**Start** · Inspect two duties and one acknowledgement without qualified help. **Check** · Name both obligations, expose UNASSIGNED, count the unserved obligations and refuse double credit. Ask an agent to explain the denominator.
+
+**Scope** · docs/service-ledger.md and tests/test_service_ledger.py **Exclude** · Individual histories, live calls and agency routing.
+
+`python3 -m civic_review service.compare` · Related method · CS-009-A
+
+### Rehearsal 2 · Can a person who cannot call still count?
+
+**Start** · Separate unknown outcomes from known help missing a time. **Check** · Keep both call conditions. Show 10–15 potentially unmet out of 40 and withhold the wait estimate. Check ABSTAIN for the misleading comparison and DEFER for the appeal proposal.
+
+**Scope** · civic_review/ledger.py and tests/test_service_ledger.py **Exclude** · Real profiles, identifying attributes and geographic data.
+
+`python3 -m civic_review appeal.review --case incomplete` · Related method · CS-012-B
+
+### Rehearsal 3 · Catch the misleading recommendation
+
+**Start** · Reproduce the argument that the answered mean favours B over A. **Check** · The agent must expose the ten missing obligations. A person previews a remedy, records a decision and restores the opening state.
+
+**Scope** · civic_review/appeals.py and tests/test_appeal.py **Exclude** · Automated plan selection or changing service records.
+
+`python3 -m civic_review appeal.review` · Related method · CS-009-E
+
+### Rehearsal 4 · Challenge a disclosure
+
+**Start** · Try to defend a 20-minute mean using two bucket widths. **Check** · Preserve SUPPORTED and INSUFFICIENT EVIDENCE. Return a privacy objection in an editable packet. Review the diff and reject a stale return.
+
+**Scope** · civic_review/analysis.py, civic_review/exchange.py and tests/test_exchange.py **Exclude** · Personal records, raw exports and unapproved limits.
+
+`python3 -m civic_review privacy.review` · Related method · CS-009-J
+
+### Rehearsal 5 · Compare equal-cost plans without hiding a district
+
+**Start** · Compare A, B and C with the same budgets and needs. **Check** · Separate all-need P90, unserved share, harm, false referrals and privacy objections. Ask a second client to reproduce the adverse row.
+
+**Scope** · civic_review/analysis.py and tests/test_service_review.py **Exclude** · Composite scores and claims about real services.
+
+`python3 -m civic_review equity.report` · Related method · CS-009-D
+
+### Rehearsal 6 · Can a second community overturn the recommendation?
+
+**Start** · Hand the fictional market case to a second reviewer offline. **Check** · Match both digests. Show why 24 minutes at P90 still leaves two unmet obligations. Refuse a failed control and record a reasoned disagreement.
+
+**Scope** · docs/replay-challenge.md and tests/test_replay.py **Exclude** · Frozen inputs, evaluator edits and claims of independent validation.
+
+`python3 -m civic_review challenge.replay --case market` · Related method · CS-009-G
+
+## Published quest index
+
 ## Prerequisite contracts
 
 Reject a hidden answer, then replay one tiny scene.

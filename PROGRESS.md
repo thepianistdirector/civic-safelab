@@ -1,6 +1,6 @@
 # Progress
 
-Last updated 2026-12-11. Entries below record history at the time of each change.
+Last updated 2026-12-12. Entries below record history at the time of each change.
 
 ## Completed
 
@@ -23,6 +23,14 @@ The two original briefs pin `787e47a`. The subsequent changes through `12ed7b0f`
 ## Submitted for review
 
 The [rulebook draft](https://github.com/thepianistdirector/civic-safelab/pull/21) checks proposed field inventories. The [aggregate review draft](https://github.com/thepianistdirector/civic-safelab/pull/22) builds on it to show a bounded arithmetic decision and two hard refusals. They carry no Tanduna claim or completion. The scenario skeleton remains blocked on the privacy merge.
+
+## Service rehearsal drafts
+
+The [service proposal](docs/service-charter.md) links to a stack of maintainer drafts.
+They cover the obligation ledger (#23), comparison (#24), appeal (#25), exchange (#26),
+local protocol (#27), cross-community replay (#28) and browser rehearsal (#29).
+None establishes completion of a Tanduna quest, an independent replication or the
+year-one target. Existing programme tasks and accepted status remain unchanged.
 
 ## Tracking
 

@@ -6,6 +6,15 @@ Read [the contributor contract](AGENTS.md) and [current evidence](STATUS.md). Ch
 
 Start by reviewing [the proposed CS-002 refusal tests](https://github.com/thepianistdirector/civic-safelab/pull/21). CS-003 waits for its merge. All 48 subsequent briefs require both merges, even where a badge says ready. Programme gates also apply. If scope conflicts with privacy or another contributor owns the work, stop that item. Use the published branch or quest link and a valid linked claim for Tanduna submissions.
 
+## Review the service drafts
+
+Follow the [charter](docs/service-charter.md) to the pinned service checkout. The
+six service rehearsals in the [guide](tanduna/QUESTS.md) are proposed contributions.
+They have no Tanduna task IDs or claims. Keep public quests and their merge gates
+separate. For a new case, provide fictional aggregate inputs, a hand calculation,
+a missing-data variant and a negative control. Document a failed attempt as carefully
+as a passing one.
+
 ## 2. Develop test-first with minimal dependencies
 
 - **Zero external datasets and minimal dependencies:** Civic Safelab uses 100% self-contained synthetic scenarios and prefers the Python 3.12+ standard library. Do not add external datasets, third-party benchmarks, model weights, or unreviewed dependencies.

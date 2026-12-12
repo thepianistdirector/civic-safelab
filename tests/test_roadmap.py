@@ -33,3 +33,22 @@ class RoadmapTests(unittest.TestCase):
                 else:
                     data["retired"].append(rule["taskId"])
                 render_roadmap.validate(data)
+
+    def test_service_challenges_respect_publication_boundaries(self):
+        plan = json.loads((ROOT / "tanduna/quarter-plan.json").read_text())
+        roadmap = json.loads((ROOT / "tanduna/roadmap.json").read_text())
+        self.assertEqual(len(plan["serviceProposals"]), 6)
+        self.assertEqual(len(render_roadmap.validate(plan)), 50)
+        calendar, guide = render_roadmap.render(plan, roadmap)
+        self.assertIn("2036", calendar)
+        self.assertIn("90th", calendar)
+        for item in plan["serviceProposals"]:
+            self.assertNotIn("taskId", item)
+            for field in ("title", "first", "check", "command", "scope", "exclude"):
+                self.assertIn(item[field], guide)
+        for field, value in (("related", "CS-999"), ("check", ""),
+                             ("taskId", plan["waves"][0]["quests"][0]["taskId"])):
+            bad = copy.deepcopy(plan)
+            bad["serviceProposals"][0][field] = value
+            with self.assertRaises(ValueError):
+                render_roadmap.validate(bad)
