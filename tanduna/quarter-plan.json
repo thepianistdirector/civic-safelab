@@ -1498,5 +1498,61 @@
       "start": "2027-02-16",
       "end": "2027-03-01"
     }
+  ],
+  "serviceProposals": [
+    {
+      "title": "Who owes the second response?",
+      "related": "CS-009-A",
+      "scope": "docs/service-ledger.md and tests/test_service_ledger.py",
+      "exclude": "Individual histories, live calls and agency routing.",
+      "first": "Inspect two duties and one acknowledgement without qualified help.",
+      "check": "Name both obligations, expose UNASSIGNED, count the unserved obligations and refuse double credit. Ask an agent to explain the denominator.",
+      "command": "python3 -m civic_review service.compare\npython3 -m unittest discover -s tests -p test_service_ledger.py -v"
+    },
+    {
+      "title": "Can a person who cannot call still count?",
+      "related": "CS-012-B",
+      "scope": "civic_review/ledger.py and tests/test_service_ledger.py",
+      "exclude": "Real profiles, identifying attributes and geographic data.",
+      "first": "Separate unknown outcomes from known help missing a time.",
+      "check": "Keep both call conditions. Show 10–15 potentially unmet out of 40 and withhold the wait estimate. Check ABSTAIN for the misleading comparison and DEFER for the appeal proposal.",
+      "command": "python3 -m civic_review service.compare --case incomplete\npython3 -m civic_review appeal.review --case incomplete\npython3 -m civic_review appeal.propose --case incomplete"
+    },
+    {
+      "title": "Catch the misleading recommendation",
+      "related": "CS-009-E",
+      "scope": "civic_review/appeals.py and tests/test_appeal.py",
+      "exclude": "Automated plan selection or changing service records.",
+      "first": "Reproduce the argument that the answered mean favours B over A.",
+      "check": "The agent must expose the ten missing obligations. A person previews a remedy, records a decision and restores the opening state.",
+      "command": "python3 -m civic_review appeal.review\npython3 -m civic_review appeal.propose\npython3 -m unittest discover -s tests -p test_appeal.py -v\npython3 -m unittest discover -s tests -p test_exchange.py -v"
+    },
+    {
+      "title": "Challenge a disclosure",
+      "related": "CS-009-J",
+      "scope": "civic_review/analysis.py, civic_review/exchange.py and tests/test_exchange.py",
+      "exclude": "Personal records, raw exports and unapproved limits.",
+      "first": "Try to defend a 20-minute mean using two bucket widths.",
+      "check": "Preserve SUPPORTED and INSUFFICIENT EVIDENCE. Return a privacy objection in an editable packet. Review the diff and reject a stale return.",
+      "command": "python3 -m civic_review privacy.review\npython3 -m unittest discover -s tests -p test_exchange.py -v"
+    },
+    {
+      "title": "Compare equal-cost plans without hiding a district",
+      "related": "CS-009-D",
+      "scope": "civic_review/analysis.py and tests/test_service_review.py",
+      "exclude": "Composite scores and claims about real services.",
+      "first": "Compare A, B and C with the same budgets and needs.",
+      "check": "Separate all-need P90, unserved share, harm, false referrals and privacy objections. Ask a second client to reproduce the adverse row.",
+      "command": "python3 -m civic_review service.compare\npython3 -m civic_review equity.report\npython3 -m unittest discover -s tests -p test_service_review.py -v"
+    },
+    {
+      "title": "Can a second community overturn the recommendation?",
+      "related": "CS-009-G",
+      "scope": "docs/replay-challenge.md and tests/test_replay.py",
+      "exclude": "Frozen inputs, evaluator edits and claims of independent validation.",
+      "first": "Hand the fictional market case to a second reviewer offline.",
+      "check": "Match both digests. Show why 24 minutes at P90 still leaves two unmet obligations. Refuse a failed control and record a reasoned disagreement.",
+      "command": "python3 -m civic_review challenge.replay --case station\npython3 -m civic_review challenge.replay --case market\npython3 -m civic_review challenge.replay --case incomplete\npython3 -m unittest discover -s tests -p test_replay.py -v"
+    }
   ]
 }

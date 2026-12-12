@@ -3,7 +3,7 @@
   "project": "civic-safelab",
   "repository": "https://github.com/thepianistdirector/civic-safelab",
   "tandunaUrl": "https://tanduna.com/projects/civic-safelab",
-  "visionSummary": "Can a civic reviewer defend a decision after exact counts disappear? Civic SafeLab will let reviewers repeat a fictional comparison, see which questions survive a privacy rule and explain when the only defensible answer is insufficient evidence.",
+  "visionSummary": "By 2036, people who cannot call for help should have the same chance of prompt, qualified aid nationwide as people who can describe an emergency. Residents should have enforceable privacy rights and a way to challenge an unanswered obligation. Civic SafeLab rehearses this guarantee with fictional aggregates. It cannot deliver services or confer legal rights.",
   "quests": [
     {
       "id": "CS-001",
