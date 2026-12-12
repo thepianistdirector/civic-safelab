@@ -52,3 +52,37 @@ class RoadmapTests(unittest.TestCase):
             bad["serviceProposals"][0][field] = value
             with self.assertRaises(ValueError):
                 render_roadmap.validate(bad)
+
+    def test_deleting_a_published_edge_or_hold_is_not_a_regeneration(self):
+        for code, key in (("CS-003-B", "dependsOn"), ("CS-009-B", "hold")):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                plan = json.loads((ROOT / "tanduna/quarter-plan.json").read_text())
+                quest = next(q for w in plan["waves"] for q in w["quests"] if q["id"] == code)
+                quest[key] = [] if key == "dependsOn" else ""
+                render_roadmap.validate(plan)
+
+    def test_scope_mismatches_are_visible(self):
+        text = (ROOT / "tanduna/QUESTS.md").read_text()
+        rule = text.split("### [CS-002]")[1].split("###")[0]
+        self.assertIn("tests/test_privacy_contract.py", rule)
+        self.assertNotIn("`tests/`", rule)
+        world = text.split("### [CS-004-A]")[1].split("###")[0]
+        self.assertIn("Scope conflict", world)
+        self.assertIn("src/world/", world)
+        self.assertIn("src/civic_safelab/world/", world)
+        self.assertIn("discover -s src/world", world)
+
+    def test_rehearsal_proof_and_target_boundaries(self):
+        plan = json.loads((ROOT / "tanduna/quarter-plan.json").read_text())
+        checks = [p["command"] for p in plan["serviceProposals"]]
+        for index, required in enumerate([["service.compare"], ["appeal.review", "appeal.propose"],
+                                          ["test_appeal.py", "test_exchange.py"],
+                                          ["privacy.review", "test_exchange.py"],
+                                          ["service.compare", "equity.report"],
+                                          ["market", "incomplete", "test_replay.py"]]):
+            for operation in required:
+                with self.subTest(index=index, operation=operation):
+                    self.assertIn(operation, checks[index])
+        roadmap = (ROOT / "ROADMAP.md").read_text()
+        self.assertIn("cannot validate the 30% target", roadmap)
+        self.assertNotIn("police assistance obligations", roadmap)

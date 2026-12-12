@@ -25,7 +25,7 @@ Rehearse a fictional station where two services owe assistance and one leaves a 
 
 ### Q2 · Mar–May 2027 · Make a service comparison portable
 
-Rehearse fire, medical and police assistance obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.
+Rehearse fictional fire and medical service obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.
 
 - Keep every service denominator visible by fictional district, language and ability to call. No operational advice or response design.
 - Run the same read operations in two independently supported clients. Match their receipts and reject a write attempt.
@@ -47,7 +47,7 @@ Independent panels compare three plans under identical declared budgets.
 
 ### Q4 · Sep–Nov 2027 · Give another community the evidence
 
-Target a publicly reviewable service charter and a 30% reduction in 90th-percentile waits in rehearsal.
+Target a public service charter. The hand-built examples cannot validate the 30% target for shorter 90th-percentile waits in rehearsal.
 
 - Reject the target if unserved cases or privacy harms rise in any matched service or district. Withhold a verdict on missing evidence.
 - An independent contributor adds a fictional obligation and reproduces both the challenge and the counterexample. Check the CS-022 reproduction criteria in the service charter.
@@ -90,7 +90,7 @@ Each wave targets two weeks after adoption. Follow the [charter](docs/service-ch
 
 ## Longer horizon
 
-By 2031, 1,000 communities could challenge a programme and seek suspension through independent oversight. Seek a 50% reduction in the longest waits in underserved areas. Any field evidence requires separate authorization and independent assessment. Target independent evaluation of more than 50 fictional benchmark settings and cross-country replication of published bundles. Test whether a civic reader can explain a refusal and a tradeoff in five minutes.
+The civic ambition for 2031 is that 1,000 communities could challenge a programme and seek suspension through independent oversight. A 50% reduction in the longest waits in underserved areas is a public policy ambition outside the software plan. It would require separate authority and independent field evidence. Target independent evaluation of more than 50 fictional benchmark settings and cross-country replication of published bundles. Test whether a civic reader can explain a refusal and a tradeoff in five minutes.
 
 By 2029, 30 jurisdictions could compare cross-agency commitments across languages. Publish translated obligations, review outcomes and reusable fictional challenges without identifiable records. Target 20 independently evaluated fictional benchmark settings and eight event families with matched benign cases. Track third-party reproductions and disagreements in an accessible register with separate error and privacy measures.
 

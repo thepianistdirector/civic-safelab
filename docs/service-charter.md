@@ -6,10 +6,13 @@ Privacy must be an enforceable right. A country would need public authority, ove
 and independent evidence to make such a guarantee. This project tests agreements
 with synthetic aggregate exercises only.
 
-[Download the draft exercise](https://github.com/thepianistdirector/civic-safelab/blob/0478b1b23ac86c9c0da8b93fda37539a98d9127f/docs/second-response.html)
+[Download the draft exercise](https://github.com/thepianistdirector/civic-safelab/blob/e98c4d88b4f1386f6a7396b1b605bc6f3492d937/docs/second-response.html)
 using GitHub's raw file download. The commands below require the
-[pinned service checkout](https://github.com/thepianistdirector/civic-safelab/tree/0478b1b23ac86c9c0da8b93fda37539a98d9127f)
+[pinned service checkout](https://github.com/thepianistdirector/civic-safelab/tree/e98c4d88b4f1386f6a7396b1b605bc6f3492d937)
 with Python 3.12. This charter and that code are separate proposals.
+Before integration, land the reviewed service stack through #29 and the aggregate
+example through #22. Replace draft links with repository-relative paths only once
+their files are present and check every command against the integration revision.
 
 ## What a resident can demand
 
@@ -28,7 +31,7 @@ with Python 3.12. This charter and that code are separate proposals.
    Repeated failures should give elected bodies and independent panels a documented
    basis for suspension under applicable law. No software decision suspends a service.
 
-Emergency call centres, fire, medical and police services, authorized partners,
+Community service panels, fire and medical service reviewers,
 residents and advocates are intended reviewers of fictional agreements. The current
 exercise has two services. Additional service categories are targets only. No real
 feeds, surveillance, operational detection, individual tracking, live response or
@@ -48,7 +51,7 @@ python3 -m civic_review challenge.replay --case market
 | Exercise | Apparent improvement | Reason to challenge |
 | --- | --- | --- |
 | Station | B's mean among served obligations falls from 20.75 to 18 minutes. | Ten of forty fire obligations are unserved. The all-need P90 is UNREACHED. |
-| Market | B's all-need P90 improves from 29 to 24 minutes. | Two medical obligations still lack qualified help. The other service is a negative control. |
+| Market | B's all-need P90 improves from 29 to 24 minutes. | Two medical obligations still lack qualified help. Check the other duty separately from the fixed negative control. |
 | Incomplete station | An answered-only argument might ignore missing records. | Ten unmet, five unresolved and five qualified without a recorded time. Defer the wait comparison. |
 | Privacy | Plan C has shorter waits. | Four additional objections require separate review. An objection and a proven harm are different measures. |
 
@@ -67,10 +70,10 @@ can return a versioned proposal. Only a person should approve a previewed diff
 through the separate local workflow. Preserve manual edits, reject a stale base
 and restore prior decisions without losing the record.
 
-- [Agent guide](https://github.com/thepianistdirector/civic-safelab/blob/0478b1b23ac86c9c0da8b93fda37539a98d9127f/docs/agent-review.md)
+- [Agent guide](https://github.com/thepianistdirector/civic-safelab/blob/e98c4d88b4f1386f6a7396b1b605bc6f3492d937/docs/agent-review.md)
   covers the local read protocol. Codex, Claude Code, Antigravity and T3 Code are
   prospective clients. Named-client compatibility remains to be independently tested.
-- [Portable exchange](https://github.com/thepianistdirector/civic-safelab/blob/0478b1b23ac86c9c0da8b93fda37539a98d9127f/docs/portable-review.md)
+- [Portable exchange](https://github.com/thepianistdirector/civic-safelab/blob/e98c4d88b4f1386f6a7396b1b605bc6f3492d937/docs/portable-review.md)
   supports a disconnected review with Markdown, selected JSON and an editable proposal.
   A future Earth comparison may receive approved fictional aggregates only.
   No other platform is required.
@@ -82,7 +85,10 @@ and restore prior decisions without losing the record.
 ## Decide what counts as evidence
 
 The year-one **target** is at least 30% shorter 90th-percentile time from need to
-qualified help in rehearsal. Before comparison, register the baseline, scenarios,
+qualified help in rehearsal. The hand-built cases cannot validate the 30% target.
+Plan C reaches 16 minutes instead of 29 by construction. It provides no estimate
+of an improvement. The target cannot supply an acceptance threshold. Keep limits
+UNSET pending independent review. Before comparison, register the baseline, scenarios,
 equal resource budgets, service definitions, support, missingness rules, uncertainty
 method and thresholds. Compare the same obligation mix, preserving district, service,
 language and ability-to-call strata. Do not drop unserved cases to compute the tail.

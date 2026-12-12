@@ -5,7 +5,7 @@ The medical service meets its duty. The fire service acknowledges 40 obligations
 leaves 10 unserved. Its average wait looks better because only answered cases appear
 in the mean. Can you overturn the recommendation?
 
-[Get the offline exercise](https://github.com/thepianistdirector/civic-safelab/blob/0478b1b23ac86c9c0da8b93fda37539a98d9127f/docs/second-response.html) · [Service charter](docs/service-charter.md) · [Review the roadmap](ROADMAP.md) · [Tanduna](https://tanduna.com/projects/civic-safelab)
+[Get the offline exercise](https://github.com/thepianistdirector/civic-safelab/blob/e98c4d88b4f1386f6a7396b1b605bc6f3492d937/docs/second-response.html) · [Service charter](docs/service-charter.md) · [Review the roadmap](ROADMAP.md) · [Tanduna](https://tanduna.com/projects/civic-safelab)
 
 ## Try the proposed service review
 
@@ -15,7 +15,7 @@ privacy objection and undo the decision. Select **Missing evidence** to see why 
 advisor defers. The examples are fictional. The advisor uses local rules.
 
 The runnable service code is in [draft #29](https://github.com/thepianistdirector/civic-safelab/pull/29)
-and its prerequisite drafts. On [that revision](https://github.com/thepianistdirector/civic-safelab/tree/0478b1b23ac86c9c0da8b93fda37539a98d9127f)
+and its prerequisite drafts. On [that revision](https://github.com/thepianistdirector/civic-safelab/tree/e98c4d88b4f1386f6a7396b1b605bc6f3492d937)
 with Python 3.12, try the same challenge offline.
 
 ```bash
@@ -27,8 +27,8 @@ python3 -m civic_review appeal.propose --case incomplete
 Expect two unmet obligations, an indeterminate answer after stricter grouping and a
 DEFER proposal. **First contribution** · Give the [six proposed rehearsals](tanduna/QUESTS.md)
 a second reading. Try to construct a fictional case in which the other service
-also fails. The advisor should withhold its suggestion to uphold the appeal when
-the negative control fails. Keep private records and real cases out of the exercise.
+also fails. Both gaps still support the appeal. Separately, change one copy of the
+fixed control histogram and verify that the advisor stops offering edits. Keep private records and real cases out of the exercise.
 
 By 2036, the goal is equal access to prompt, qualified help nationwide for people who
 cannot call, with enforceable privacy rights. This lab rehearses agreements using
@@ -59,7 +59,7 @@ Expect four event tests and two successful validators. The tests check six valid
 
 ## Try the separate aggregate exercise
 
-The [reviewer demo](https://github.com/thepianistdirector/civic-safelab/blob/bc5416f71c02f85b241e470e06cbc35b23d96b1a/docs/aggregate-review.md) is available in [draft #22](https://github.com/thepianistdirector/civic-safelab/pull/22), built on [the proposed rulebook](https://github.com/thepianistdirector/civic-safelab/pull/21). On that revision, run `python3 tools/review_counts.py` for a text decision or `python3 tools/review_counts.py --html > review.html` for an offline report.
+The [reviewer demo](https://github.com/thepianistdirector/civic-safelab/blob/7bd7b4129327476bfad67cc3fa62ec779ae0b5d4/docs/aggregate-review.md) is available in [draft #22](https://github.com/thepianistdirector/civic-safelab/pull/22), built on [the proposed rulebook](https://github.com/thepianistdirector/civic-safelab/pull/21). These commands require the linked draft checkout. They are absent from the audited main revision. From the draft root, run `python3 tools/review_counts.py` for a text decision or `python3 tools/review_counts.py --html > review.html` for an offline report.
 
 Four invented counts become two pairs of buckets. The mean could be anywhere from 15 to 24. “At least 20” returns **INSUFFICIENT EVIDENCE**. The example uses no simulator or external data.
 

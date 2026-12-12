@@ -3,9 +3,9 @@
   "horizons": [
     {
       "label": "5 years",
-      "summary": "By 2031, 1,000 communities could challenge a programme and seek suspension through independent oversight.",
+      "summary": "The civic ambition for 2031 is that 1,000 communities could challenge a programme and seek suspension through independent oversight.",
       "goals": [
-        "Seek a 50% reduction in the longest waits in underserved areas. Any field evidence requires separate authorization and independent assessment.",
+        "A 50% reduction in the longest waits in underserved areas is a public policy ambition outside the software plan. It would require separate authority and independent field evidence.",
         "Target independent evaluation of more than 50 fictional benchmark settings and cross-country replication of published bundles.",
         "Test whether a civic reader can explain a refusal and a tradeoff in five minutes."
       ]
@@ -23,7 +23,7 @@
       "label": "12 months",
       "summary": "In the first year, a resident should be able to challenge a misleading comparison and see a second community repeat the challenge.",
       "goals": [
-        "Test a target of 30% shorter 90th-percentile waits in rehearsal without increasing unmet need or privacy harms.",
+        "Hand-built examples cannot validate the 30% target. Independently test the hypothesis of shorter 90th-percentile waits in rehearsal without increasing unmet need or privacy harms.",
         "Reproduce one difficult decision. Rebuild the same input digest and show a benign look-alike beside a scripted event.",
         "Find where the comparison breaks. Show worst-condition errors, support and intervals. Withhold under-supported estimates and preserve failed controls.",
         "Test whether less information suffices. Register the proposed gain, allowed inventory and falsifier before each run. Stop on any budget breach.",
@@ -50,7 +50,7 @@
       "label": "Q2 · Mar–May 2027",
       "status": "next",
       "theme": "Make a service comparison portable",
-      "summary": "Rehearse fire, medical and police assistance obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.",
+      "summary": "Rehearse fictional fire and medical service obligations across 1,000 fictional public places, including cases where nobody can call. These generated service exercises are separate from independently evaluated benchmark settings.",
       "goals": [
         "Keep every service denominator visible by fictional district, language and ability to call. No operational advice or response design.",
         "Run the same read operations in two independently supported clients. Match their receipts and reject a write attempt.",
@@ -78,7 +78,7 @@
       "label": "Q4 · Sep–Nov 2027",
       "status": "later",
       "theme": "Give another community the evidence",
-      "summary": "Target a publicly reviewable service charter and a 30% reduction in 90th-percentile waits in rehearsal.",
+      "summary": "Target a public service charter. The hand-built examples cannot validate the 30% target for shorter 90th-percentile waits in rehearsal.",
       "goals": [
         "Reject the target if unserved cases or privacy harms rise in any matched service or district. Withhold a verdict on missing evidence.",
         "An independent contributor adds a fictional obligation and reproduces both the challenge and the counterexample. Check the CS-022 reproduction criteria in the service charter.",
